@@ -19,7 +19,7 @@ tags:
 ---
 # Enemy AI Change Rules
 
-How to tune, modify and extend enemy behaviour (`Assets/Scripts/Entities/Enemy`) without breaking its structure. Code style: [[Knowledge/Rules/Code Rules]]. Ownership and spawning: [[Knowledge/Architecture/Systems/Enemy System]]. Hits and defense: [[Knowledge/Architecture/Systems/Hitbox System]].
+How to tune, modify and extend enemy behaviour (`Assets/Scripts/Gameplay/Enemy`) without breaking its structure. Code style: [[Knowledge/Rules/Code Rules]]. Ownership and spawning: [[Knowledge/Architecture/Systems/Enemy System]]. Hits and defense: [[Knowledge/Architecture/Systems/Hitbox System]].
 
 Ported from the Empire at War vault on 2026-12-15 and translated from RTS fleet AI to per-enemy melee AI. Class names checked against live source on that date.
 
