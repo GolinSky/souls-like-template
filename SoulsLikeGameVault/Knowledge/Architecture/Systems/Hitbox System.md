@@ -69,19 +69,19 @@ The architecture is built upon a fundamental architectural separation:
 
 | Component / Type | Namespace | File Location | Responsibility |
 |---|---|---|---|
-| `MeleeHitboxController` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/MeleeHitboxController.cs` | Trigger collider contact layer, debug visualizer, entity deduplication per attack instance. |
+| `MeleeHitboxController` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/MeleeHitboxController.cs` | Trigger collider contact layer, debug visualizer, entity deduplication per attack instance. |
 | `ResolveMeleeHitCommand` | `SoulsLike.Gameplay.Entities` | `Assets/Scripts/Gameplay/Entities/EntityCommands/ResolveMeleeHitCommand.cs` | Target-owned command executing the 8-step hit resolution cascade and calculating relative hit direction. |
-| `CombatDefenseComponent` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs` | Unity/entity adapter for defense: guard-angle geometry, health gating, capability registration, and hit-result notification. |
-| `CombatDefenseModel` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseModel.cs` | Actor-owned mutable defense state, meter rules, and three explicitly clocked ITimer instances. |
-| `CombatDefenseData` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseData.cs` | Per-prefab authored guard, poise, stance, and critical-opportunity values. |
-| `PlayerMeleeCombatRelay` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/PlayerMeleeCombatRelay.cs` | Player combat facade resolving equipped weapon runtime, assembling `MeleeAttackData`, opening/closing hitboxes, and handling attacker recoil. |
-| `PlayerMeleeAttackStateBehaviour` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/PlayerMeleeAttackStateBehaviour.cs` | Animator SMB driving player active hitbox windows, attack SFX timings, and hyper-armor poise bonuses. |
+| `CombatDefenseComponent` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/CombatDefenseComponent.cs` | Unity/entity adapter for defense: guard-angle geometry, health gating, capability registration, and hit-result notification. |
+| `CombatDefenseModel` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/CombatDefenseModel.cs` | Actor-owned mutable defense state, meter rules, and three explicitly clocked ITimer instances. |
+| `CombatDefenseData` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/CombatDefenseData.cs` | Per-prefab authored guard, poise, stance, and critical-opportunity values. |
+| `PlayerMeleeCombatRelay` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/PlayerMeleeCombatRelay.cs` | Player combat facade resolving equipped weapon runtime, assembling `MeleeAttackData`, opening/closing hitboxes, and handling attacker recoil. |
+| `PlayerMeleeAttackStateBehaviour` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/PlayerMeleeAttackStateBehaviour.cs` | Animator SMB driving player active hitbox windows, attack SFX timings, and hyper-armor poise bonuses. |
 | `EnemyActionExecutor` | `SoulsLike.Gameplay.Enemy` | `Assets/Scripts/Gameplay/Enemy/EnemyActionExecutor.cs` | Enemy combat controller driving action phases (Windup, Active, Recovery), combos, hitbox lifecycle, and hit reactions. |
 | `EnemyActionStateBehaviour` | `SoulsLike.Gameplay.Enemy` | `Assets/Scripts/Gameplay/Enemy/EnemyActionStateBehaviour.cs` | Animator SMB driving enemy active hitbox windows, combo queue windows, recovery timings, and hyper armor. |
-| `ParryWindowStateBehaviour` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/ParryWindowStateBehaviour.cs` | Animator SMB setting `CombatDefenseComponent.IsParryWindowActive` during authored parry frames. |
-| `CriticalAttackController` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/CriticalAttackController.cs` | Evaluates riposte and backstab criteria, aligns attacker/victim transforms, caches lethal preview, and orchestrates synchronized criticals. |
+| `ParryWindowStateBehaviour` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/ParryWindowStateBehaviour.cs` | Animator SMB setting `CombatDefenseComponent.IsParryWindowActive` during authored parry frames. |
+| `CriticalAttackController` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/CriticalAttackController.cs` | Evaluates riposte and backstab criteria, aligns attacker/victim transforms, caches lethal preview, and orchestrates synchronized criticals. |
 | `CriticalTargetCommand` | `SoulsLike.Gameplay.Entities` | `Assets/Scripts/Gameplay/Entities/EntityCommands/CriticalTargetCommand.cs` | Victim entity command exposing critical eligibility, damage preview/apply, and victim animation binding. |
-| `CriticalDamageStateBehaviour` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Entities/Combat/CriticalDamageStateBehaviour.cs` | Animator SMB applying cached critical damage at the authored impact progress (`impactNormalizedTime = 0.22f`). |
+| `CriticalDamageStateBehaviour` | `SoulsLike.Gameplay.Combat` | `Assets/Scripts/Gameplay/Combat/CriticalDamageStateBehaviour.cs` | Animator SMB applying cached critical damage at the authored impact progress (`impactNormalizedTime = 0.22f`). |
 
 ---
 

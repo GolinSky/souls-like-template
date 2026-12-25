@@ -28,7 +28,7 @@ tags:
 
 The system coordinates between three primary components:
 - **`CameraService`** ([`Assets/Scripts/Services/CameraService/CameraService.cs`](../../../../Assets/Scripts/Services/CameraService/CameraService.cs)): Manages Cinemachine 3 virtual cameras, rig blending, look pitch/yaw, vertical follow smoothing with airborne lag, and target look-at tracking.
-- **`TargetingService`** ([`Assets/Scripts/Services/Targeting/TargetingService.cs`](../../../../Assets/Scripts/Services/Targeting/TargetingService.cs)): Manages spatial target acquisition and validity checking across `EntityType.Enemy` actors within $20.0\text{m}$.
+- **`TargetingService`** ([`Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs`](../../../../Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs)): Manages spatial target acquisition and validity checking across `EntityType.Enemy` actors within $20.0\text{m}$.
 - **`MovementComponent`** ([`Assets/Scripts/Components/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs)): Governs motor physics, ground probing, directional facing, and speed scaling in both `Free` and `LockedOn` modes.
 
 ```mermaid
@@ -124,7 +124,7 @@ To keep jumping and landing readable without jarring camera snaps, [`CameraServi
 ## 5. Transition Logic & Break Conditions
 
 ### 5.1 Lock-On Acquisition (`OnLockOnButtonPressed`)
-1. [`PlayerController.HandleLockOnInput`](../../../../Assets/Scripts/Gameplay/Character/PlayerController.cs) invokes [`TargetingService.TryAcquireTarget`](../../../../Assets/Scripts/Services/Targeting/TargetingService.cs).
+1. [`PlayerController.HandleLockOnInput`](../../../../Assets/Scripts/Gameplay/Character/PlayerController.cs) invokes [`TargetingService.TryAcquireTarget`](../../../../Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs).
 2. `TargetingService` iterates all registered `EntityType.Enemy` candidates within `MAX_LOCK_ON_DISTANCE = 20.0m` and selects the closest alive entity.
 3. **On Success**:
    - `Character.SetLockOnTarget(true, entityId)` engages locked movement and target-facing orientation.

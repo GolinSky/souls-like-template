@@ -144,7 +144,7 @@ Owns Animator playback and observed timing. Its existing callback into Character
 
 `CharacterAnimatorParameters` holds animator identifiers and right-attack trigger mapping. After a controller swap, receiver initialization precedes parameter restoration. A loadout without an animation profile restores the original prefab controller; an already-active default controller is left running.
 
-### 6.3 `AttackComponent` (`Assets/Scripts/Components/Attack/AttackComponent.cs`)
+### 6.3 `AttackComponent` (`Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs`)
 
 Owns weapon/combo context and attack resolution. `ResolveAttack(in CharacterAction)` reads its own context; callers no longer fetch that context only to pass it back.
 
@@ -152,7 +152,7 @@ Owns weapon/combo context and attack resolution. `ResolveAttack(in CharacterActi
 
 Owns slots, active selections, and swap timing. It publishes `SlotChanged` followed by `LoadoutChanged`. Character subscribes to loadout changes and applies presentation/weapon updates once, including one explicit initial application. Equipment does not inject or call Character. Character removes its subscription on disposal.
 
-### 6.5 `CombatDefenseComponent` & `CriticalAttackController` (`Assets/Scripts/Entities/Combat/`)
+### 6.5 `CombatDefenseComponent` & `CriticalAttackController` (`Assets/Scripts/Gameplay/Combat/`)
 
 Keep defense, hit reactions, and synchronized critical execution ownership. Critical eligibility must be updated after state-machine ticking and before current-frame action submission.
 

@@ -33,7 +33,7 @@ aliases:
 - **Action State Machine & Buffer**: [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) and [`CharacterAction.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs)
 - **Animation Presentation Bridge**: [`Assets/Scripts/Components/Animator/AnimatorComponent.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorComponent.cs) and [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs)
 - **Locomotion State Definitions**: [`Assets/Scripts/Components/Movement/LocomotionState.cs`](../../../../Assets/Scripts/Components/Movement/LocomotionState.cs)
-- **Contextual Attack Follow-ups**: [`Assets/Scripts/Components/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs)
+- **Contextual Attack Follow-ups**: [`Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs)
 
 ### Active Runtime Controllers
 The live runtime controllers are:
@@ -154,7 +154,7 @@ In [`PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/
      $$\Delta \theta = -\text{dir}_x \cdot \frac{\Delta d}{r} \cdot \frac{180}{\pi}$$
    - Vertical delta is zeroed during rolls to prevent false airborne detachment.
 4. **Follow-up Attacks**:
-   - In [`AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs), rolling sets a 1.0s contextual attack window upon exit. Light attack within this window triggers `AttackType.RollingLightAttack` (or `AttackType.BackStepAttack` after a backstep).
+   - In [`AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs), rolling sets a 1.0s contextual attack window upon exit. Light attack within this window triggers `AttackType.RollingLightAttack` (or `AttackType.BackStepAttack` after a backstep).
 
 ---
 

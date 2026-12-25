@@ -234,6 +234,6 @@ Values authored in [`Assets/Settings/Player/MovementData.asset`](../../../../Ass
 | **Movement Locking** | Bitwise hex flags (`0x01, 0x02, 0x04, 0x08`) | [`MovementLockReason`](../../../../Assets/Scripts/Gameplay/Character/Character.cs) bitmask + Animator Tags (`"RootMotion"`, `"MovementBlocked"`) |
 | **Stairs & Ground Alignment** | 2-Bone Inverse Kinematics (IK) & Pelvis adaptation | Pure kinematic downward snap ([`GroundSnapDistance = 0.35m`](../../../../Assets/Scripts/Components/Movement/MovementData.cs)) and `SphereCastNonAlloc` |
 | **Roll Direction (Locked)** | 8-directional roll with variant clips | 4-cardinal quantized roll with dynamic orbital math (`CalculateLockedRollDelta`) |
-| **Weight Tiers & i-Frames** | Light/Med/Heavy/Overloaded i-frame tables | Not yet segmented by weight load; invulnerability managed by [`CombatDefenseComponent`](../../../../Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs) |
+| **Weight Tiers & i-Frames** | Light/Med/Heavy/Overloaded i-frame tables | Not yet segmented by weight load; invulnerability managed by [`CombatDefenseComponent`](../../../../Assets/Scripts/Gameplay/Combat/CombatDefenseComponent.cs) |
 | **Jump Lower-Body Hurtbox** | Spatial lower-body hurtbox deactivation | Standard physics arc without spatial hurtbox layer disabling |
 | **Crouch Attack Aliasing** | `crouch_attack == roll_attack` | Normal light attack execution while crouched |

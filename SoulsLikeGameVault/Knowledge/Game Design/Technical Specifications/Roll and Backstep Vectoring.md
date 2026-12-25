@@ -104,7 +104,7 @@ flowchart LR
 ## 4. Frame Data, Cancel Windows & Contextual Attacks
 
 ### 4.1 Invulnerability & Stamina
-- **Invulnerability**: Standard backstep contains $0\text{ i-frames}$. Roll invulnerability is evaluated via `IHealthComponent.IsInvulnerable` and [`CombatDefenseComponent`](../../../../Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs).
+- **Invulnerability**: Standard backstep contains $0\text{ i-frames}$. Roll invulnerability is evaluated via `IHealthComponent.IsInvulnerable` and [`CombatDefenseComponent`](../../../../Assets/Scripts/Gameplay/Combat/CombatDefenseComponent.cs).
 - **Stamina Cost**: `RollStaminaCost = 12.0 pts`. Requires `Stamina > RollStaminaStartThreshold = 0.0`.
 - **Cooldown**: `RollCooldown = 0.20 s`.
 
@@ -113,7 +113,7 @@ flowchart LR
 - **Roll-to-Sprint Interrupt**: If `Sprint` is held while rolling, [`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) triggers `InterruptRollForSprint()` at `QueueCheck`, breaking immediately into sprint.
 
 ### 4.3 Contextual Attack Follow-ups
-In [`AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs):
+In [`AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs):
 - Exiting a Roll or Backstep starts a $1.0\text{ s}$ timer (`CONTEXTUAL_ATTACK_WINDOW`).
 - Light attack during or within $1.0\text{ s}$ of Roll $\rightarrow$ triggers `AttackType.RollingLightAttack`.
 - Light attack during or within $1.0\text{ s}$ of Backstep $\rightarrow$ triggers `AttackType.BackStepAttack`.
@@ -128,5 +128,5 @@ In [`AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackCom
 | Roll/Sprint Gesture Detection | `PlayerInputReader` | [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs) |
 | Action Buffering & Interrupts | `CharacterActionStateMachine` | [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) |
 | Root Motion Tag Interception | `AnimatorRootMotionRelay` | [`Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs) |
-| Contextual Follow-up Attacks | `AttackComponent` | [`Assets/Scripts/Components/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs) |
+| Contextual Follow-up Attacks | `AttackComponent` | [`Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs) |
 | Movement Data & Tuning | `MovementData` (SO Asset) | [`Assets/Settings/Player/MovementData.asset`](../../../../Assets/Settings/Player/MovementData.asset) |
