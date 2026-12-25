@@ -1,10 +1,10 @@
 using System;
+using SoulsLike.Entities.Character;
 using SoulsLike.Services.Repository;
-using SoulsLike.Services.VContainer;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Composition
 {
     public class CharacterFactory : IDisposable
     {

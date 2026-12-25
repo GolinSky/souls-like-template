@@ -1,6 +1,6 @@
 using SoulsLike.Entities.Enemy;
 
-namespace SoulsLike.Services.VContainer
+namespace SoulsLike.Composition
 {
     public sealed class EnemyDespawnHandler : IEnemyDespawnHandler
     {

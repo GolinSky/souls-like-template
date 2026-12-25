@@ -4,7 +4,7 @@ using SoulsLike.Ui.Settings;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike
+namespace SoulsLike.Composition
 {
     public class MainMenuScope : LifetimeScope
     {

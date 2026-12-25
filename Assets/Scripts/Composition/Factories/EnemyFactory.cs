@@ -1,11 +1,11 @@
 using System;
+using SoulsLike.Entities.Enemy;
 using SoulsLike.Services.Navigation;
-using SoulsLike.Services.VContainer;
 using UnityEngine;
 using UnityEngine.AI;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Composition
 {
     public sealed class EnemyFactory
     {

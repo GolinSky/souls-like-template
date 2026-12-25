@@ -1,8 +1,9 @@
 using SoulsLike.Core;
+using SoulsLike.Entities.BaseEntity;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.BaseEntity
+namespace SoulsLike.Composition
 {
     public static class EntityRegistrationExt
     {

@@ -1,7 +1,7 @@
 using System;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.VContainer
+namespace SoulsLike.Composition
 {
     public abstract class EntityLifetimeScope : LifetimeScope
     {

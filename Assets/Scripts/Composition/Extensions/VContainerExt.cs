@@ -2,7 +2,7 @@ using SoulsLike.Services.Repository;
 using UnityEngine;
 using VContainer;
 
-namespace SoulsLike.Extensions
+namespace SoulsLike.Composition
 {
     public static class VContainerExt
     {

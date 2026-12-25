@@ -1,12 +1,11 @@
-﻿using SoulsLike.Factory;
-using SoulsLike.Services.Repository;
+﻿using SoulsLike.Services.Repository;
 using SoulsLike.Ui.Base;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 using Exception = System.Exception;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Composition
 {
     public class UiFactory: BaseFactory
     {

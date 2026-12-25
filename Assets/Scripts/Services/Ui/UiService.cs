@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using SoulsLike.Composition;
 using SoulsLike.Ui.Base;
 using UnityEngine;
 using VContainer;

@@ -13,7 +13,6 @@ using SoulsLike.Entities.Character.Input;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
-using SoulsLike.Extensions;
 using SoulsLike.Interactions;
 using SoulsLike.Items;
 using SoulsLike.Ui.Equipment;
@@ -30,7 +29,7 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.VContainer
+namespace SoulsLike.Composition
 {
     /// <summary>Composes reusable character runtime services and the local player binding.</summary>
     public sealed class CharacterScopeInstaller : EntityLifetimeScope

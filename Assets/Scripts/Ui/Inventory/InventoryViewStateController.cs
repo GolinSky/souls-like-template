@@ -1,5 +1,4 @@
 using SoulsLike.Core;
-using SoulsLike.Extensions;
 using UnityEngine;
 
 namespace SoulsLike.Ui.Inventory

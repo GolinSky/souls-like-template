@@ -15,7 +15,6 @@ using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Entities.Elevator;
-using SoulsLike.Extensions;
 using SoulsLike.Items;
 using SoulsLike.Services;
 using UnityEngine;

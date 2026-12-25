@@ -15,9 +15,9 @@ namespace SoulsLike.Tests.EnemyRuntime
         public void DespawnRemainsIdempotentWhenNotificationThrows()
         {
             Type actorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActor");
-            Type scopeType = GetRequiredType("SoulsLike.Services.VContainer.EntityLifetimeScope");
-            Type concreteScopeType = GetRequiredType("SoulsLike.Services.VContainer.EnemyScopeInstaller");
-            Type handlerType = GetRequiredType("SoulsLike.Services.VContainer.EnemyDespawnHandler");
+            Type scopeType = GetRequiredType("SoulsLike.Composition.EntityLifetimeScope");
+            Type concreteScopeType = GetRequiredType("SoulsLike.Composition.EnemyScopeInstaller");
+            Type handlerType = GetRequiredType("SoulsLike.Composition.EnemyDespawnHandler");
             var actorObject = new GameObject("EnemyActor");
             var scopeObject = new GameObject("EntityScope");
             scopeObject.SetActive(false);

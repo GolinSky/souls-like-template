@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using SoulsLike.Composition;
 using SoulsLike.Entities.Character;
 using SoulsLike.Services.Fade;
 using SoulsLike.Services.Spawn;

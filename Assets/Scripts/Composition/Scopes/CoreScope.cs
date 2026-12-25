@@ -16,12 +16,11 @@ using SoulsLike.Ui.Cheats;
 using SoulsLike.Ui.Grace;
 using SoulsLike.Ui.Travel;
 using SoulsLike.Ui.Settings;
-using SoulsLike.Services.VContainer;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike
+namespace SoulsLike.Composition
 {
     public class CoreScope : LifetimeScope
     {

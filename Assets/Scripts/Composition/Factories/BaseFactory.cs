@@ -2,7 +2,7 @@
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Factory
+namespace SoulsLike.Composition
 {
     public abstract class BaseFactory
     {

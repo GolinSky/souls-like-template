@@ -6,13 +6,12 @@ using SoulsLike.Entities.Character.Components.Targeting;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Enemy;
 using SoulsLike.Entities.Ladder;
-using SoulsLike.Extensions;
 using SoulsLike.Items;
 using SoulsLike.Ui.EnemyHealth;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.VContainer
+namespace SoulsLike.Composition
 {
     public sealed class EnemyScopeInstaller : EntityLifetimeScope
     {

@@ -2,9 +2,9 @@
 using System;
 using System.Reflection;
 using NUnit.Framework;
+using SoulsLike.Composition;
 using SoulsLike.Services;
 using SoulsLike.Services.PlayerSession;
-using SoulsLike.Services.VContainer;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;

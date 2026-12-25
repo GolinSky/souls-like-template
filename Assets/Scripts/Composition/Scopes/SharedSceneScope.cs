@@ -6,7 +6,7 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike
+namespace SoulsLike.Composition
 {
     public class SharedSceneScope : LifetimeScope
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike
+namespace SoulsLike.Composition
 {
     public sealed class LoadingScope : LifetimeScope
     {

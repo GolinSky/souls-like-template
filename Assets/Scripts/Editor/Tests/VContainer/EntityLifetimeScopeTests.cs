@@ -1,8 +1,8 @@
 #if UNITY_EDITOR
 using System;
 using NUnit.Framework;
-using SoulsLike.Services.VContainer;
 using UnityEngine;
+using SoulsLike.Composition;
 using VContainer;
 using VContainer.Unity;
 

@@ -1,6 +1,5 @@
 using SoulsLike.Core;
 using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Extensions;
 using SoulsLike.Services;
 using SoulsLike.Services.Audio;
 using SoulsLike.Services.Audio.Data;
@@ -20,7 +19,7 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike
+namespace SoulsLike.Composition
 {
     public class ProjectScope: LifetimeScope
     {
