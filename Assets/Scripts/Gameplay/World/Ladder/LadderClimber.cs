@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using PlayerCharacter = SoulsLike.Gameplay.Characters.Character;
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
@@ -42,6 +43,7 @@ namespace SoulsLike.Gameplay.World
         private Entity _entity;
         private IHealthComponent _health;
         private LadderSystem _ladderSystem;
+        private IGameplayClock _clock;
         private EnemyNavigationMotor _enemyMotor;
         private EnemyActionExecutor _enemyExecutor;
         private ILadderAnimator _ladderAnimator;
@@ -66,11 +68,16 @@ namespace SoulsLike.Gameplay.World
         public Entity Entity => _entity;
 
         [Inject]
-        public void Construct(Entity entity, IHealthComponent health, LadderSystem ladderSystem)
+        public void Construct(
+            Entity entity,
+            IHealthComponent health,
+            LadderSystem ladderSystem,
+            IGameplayClock clock)
         {
             _entity = entity;
             _health = health;
             _ladderSystem = ladderSystem;
+            _clock = clock;
         }
 
         public void Initialize()
@@ -334,8 +341,8 @@ namespace SoulsLike.Gameplay.World
         {
             _pendingAction = action;
             _impactFired = false;
-            _actionEndsAt = Time.time + duration;
-            _impactAt = Time.time + duration * impactProgress;
+            _actionEndsAt = _clock.Now + duration;
+            _impactAt = _clock.Now + duration * impactProgress;
             switch (action)
             {
                 case PendingAction.Punch:
@@ -353,8 +360,8 @@ namespace SoulsLike.Gameplay.World
         private bool TickPendingAction()
         {
             if (_pendingAction == PendingAction.None) return false;
-            if (!_impactFired && Time.time >= _impactAt) { _impactFired = true; ResolveActionImpact(); }
-            if (Time.time < _actionEndsAt) return true;
+            if (!_impactFired && _clock.Now >= _impactAt) { _impactFired = true; ResolveActionImpact(); }
+            if (_clock.Now < _actionEndsAt) return true;
             _pendingAction = PendingAction.None;
             _ladderAnimator.TriggerLadderIdle();
             return false;
@@ -376,7 +383,7 @@ namespace SoulsLike.Gameplay.World
             try
             {
                 result = resolveHit.Execute(new MeleeHitRequest(_entity.Id, ItemId.Fist,
-                    Mathf.RoundToInt(Time.time * 1000f), transform.position, target.transform.position, 0,
+                    Mathf.RoundToInt(_clock.Now * 1000f), transform.position, target.transform.position, 0,
                     new MeleeAttackData { ActionId = punchAbove ? CharacterActionId.LightAttack1 : CharacterActionId.HeavyAttack,
                         HealthDamage = punchAbove ? punchDamage : kickDamage, PoiseDamage = punchAbove ? 12f : 20f,
                         ImpactLevel = punchAbove ? ImpactLevel.Light : ImpactLevel.Heavy }));

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Gameplay.World
@@ -29,6 +30,7 @@ namespace SoulsLike.Gameplay.World
         private IEntityLocator _entityLocator;
         private Entity _entity;
         private ViewEntity _viewEntity;
+        private IGameplayClock _clock;
         private bool _isArmed = true;
         private float _leverReturnTime;
         private float _animationProgress;
@@ -50,13 +52,15 @@ namespace SoulsLike.Gameplay.World
             ElevatorView elevator,
             IEntityLocator entityLocator,
             Entity entity,
-            ViewEntity viewEntity)
+            ViewEntity viewEntity,
+            IGameplayClock clock)
         {
             _presenter = presenter;
             _elevator = elevator;
             _entityLocator = entityLocator;
             _entity = entity;
             _viewEntity = viewEntity;
+            _clock = clock;
             if (animatedTransform != null)
             {
                 animatedTransform.localPosition = idleLocalPosition;
@@ -74,6 +78,7 @@ namespace SoulsLike.Gameplay.World
             _presenter = null;
             _elevator = null;
             _entityLocator = null;
+            _clock = null;
         }
 
         public bool IsActorAllowed(IEntity actor) => actor.EntityType
@@ -98,7 +103,7 @@ namespace SoulsLike.Gameplay.World
         {
             _isActivatedVisual = true;
             _leverReturnTime = endpointType == ElevatorEndpointType.CallLever
-                ? Time.time + leverReturnDelay
+                ? _clock.Now + leverReturnDelay
                 : float.PositiveInfinity;
         }
 
@@ -164,7 +169,7 @@ namespace SoulsLike.Gameplay.World
             PurgeDestroyedActorColliders();
             if (endpointType == ElevatorEndpointType.CallLever
                 && _isActivatedVisual
-                && Time.time >= _leverReturnTime)
+                && _clock.Now >= _leverReturnTime)
             {
                 _isActivatedVisual = false;
             }

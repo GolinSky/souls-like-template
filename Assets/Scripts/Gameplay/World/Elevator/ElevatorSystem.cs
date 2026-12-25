@@ -26,18 +26,21 @@ namespace SoulsLike.Gameplay.World
         private IUniqueIdGenerator _idGenerator;
         private IStorageRegistry _storageRegistry;
         private ICameraService _cameraService;
+        private IGameplayClock _clock;
 
         [Inject]
         public void Construct(
             IEntityLocator entityLocator,
             IUniqueIdGenerator idGenerator,
             IStorageRegistry storageRegistry,
-            ICameraService cameraService)
+            ICameraService cameraService,
+            IGameplayClock clock)
         {
             _entityLocator = entityLocator;
             _idGenerator = idGenerator;
             _storageRegistry = storageRegistry;
             _cameraService = cameraService;
+            _clock = clock;
             _unlockedElevatorIds = storageRegistry.GetData(
                 UNLOCKED_ELEVATORS_KEY,
                 new HashSet<string>());
@@ -232,7 +235,7 @@ namespace SoulsLike.Gameplay.World
             endpoint.ViewEntity.Construct(id, endpoint.EntityType);
             Entity entity = new(id, _entityLocator, endpoint.EntityType);
             ElevatorInteractCommand command = new(entity, endpoint);
-            endpoint.Construct(this, elevator, _entityLocator, entity, endpoint.ViewEntity);
+            endpoint.Construct(this, elevator, _entityLocator, entity, endpoint.ViewEntity, _clock);
             command.Initialize();
             entity.Initialize();
             return new ElevatorModel.EndpointRegistration(endpoint, entity, command);

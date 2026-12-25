@@ -173,7 +173,7 @@ namespace SoulsLike.Editor.Tests.Elevator
         {
             GameObject root = Track(new GameObject("ElevatorSystemTest"));
             ElevatorSystem system = root.AddComponent<ElevatorSystem>();
-            system.Construct(locator, new TestIdGenerator(), storage, camera);
+            system.Construct(locator, new TestIdGenerator(), storage, camera, new FakeGameplayClock());
             _systems.Add(system);
             return system;
         }
