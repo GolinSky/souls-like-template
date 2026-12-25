@@ -22,7 +22,7 @@ enabled = false
 [mcp_servers.graphify]
 command = "uvx"
 args = [
-  "--from", "graphifyy[mcp]==0.9.54",
+  "--from", "graphifyy[mcp]==0.9.125",
   "graphify-mcp", "graphify-out/graph.json",
 ]
 enabled = false
@@ -50,6 +50,19 @@ max_concurrent_threads_per_session = 4
 default_subagent_model = "gpt-5.6-terra"
 default_subagent_reasoning_effort = "high"
 interrupt_message = true
+
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender==2.1.3"]
+startup_timeout_sec = 60
+tool_timeout_sec = 180
+
+[mcp_servers.blender.env]
+BLENDER_HOST = "127.0.0.1"
+BLENDER_PORT = "9876"
+DISABLE_TELEMETRY = "true"
+BLENDER_MCP_SAFE_MODE = "1"
+PYTHONIOENCODING = "utf-8"
 
 [mcp_servers.unity]
 command = "C:\\Users\\golin\\AppData\\Local\\Unity\\bin\\unity.exe"

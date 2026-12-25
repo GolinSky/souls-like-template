@@ -27,7 +27,7 @@ Separate pure domain rules/resource state from application action orchestration 
 
 ### Source Research and Decisions
 
-Inherit A's source assessment, session/camera contracts, animation contract and **all six issue acceptance rows**. Both options address [[Work/Issues/Character Aggregate Architecture and Readability]] and extend [[Work/Plans/Character Architecture and Readability Improvement]]; the issue stays open.
+Inherit A's source assessment, session/camera contracts, animation contract and **all six issue acceptance rows**. Both options address [[Work/Issues/Character Aggregate Architecture and Readability]] and extend [[History/Superseded/Plans/Character Architecture and Readability Improvement]]; the issue stays open.
 
 Apply Martin's physical dependency boundaries ([book, chapters 14–26](https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494272)). HealthComponent/Model and entity damage commands also serve enemies: this option explicitly includes shared health compatibility.
 

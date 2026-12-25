@@ -19,7 +19,7 @@ tags:
 > [!info] Validation boundary
 > The workflow rules remain required. Runtime integration is present in `AnimatorComponent`, but layout claims must be checked against the affected `.controller` assets during each Animator task.
 
-This guide establishes the project architecture, layout standards, and runtime rules for Unity Animator Controllers (such as `CharacterGreatSwordAnimator.controller` and `ErikaGreatSwordEnemy.controller`).
+This guide establishes the project architecture, layout standards, and runtime rules for Unity Animator Controllers (such as `CharacterBaseAnimator.controller` and `ErikaGreatSwordEnemy.controller`).
 
 ---
 
@@ -42,7 +42,7 @@ Do not place animation states as loose, flat lists on a controller layer's root 
 
 ## 2. Rule: Coordinate and Layout Standards
 
-All animator controllers must maintain consistent spatial placement and node coordinates matching `CharacterGreatSwordAnimator.controller` to ensure immediate visual readability in the Unity Animator window.
+All animator controllers must maintain consistent spatial placement and node coordinates matching `CharacterBaseAnimator.controller` to ensure immediate visual readability in the Unity Animator window.
 
 ### Root Layer Node Layout
 The root layer establishes the central orchestration column:
@@ -158,3 +158,15 @@ Whenever an Animator Controller (`.controller`) is modified programmatically in 
    AssetDatabase.SaveAssets();
    ```
 4. Verify the Unity console contains 0 import/serialization errors.
+
+---
+
+## 6. Rule: Placeholder Base Controller and Override Movesets
+
+`CharacterBaseAnimator.controller` owns structure only: layers, sub-state machines, states, blend trees, transitions, parameters, and StateMachineBehaviours. Every state motion and blend-tree child references its own empty placeholder clip, stored as a sub-asset of the base controller. Placeholders are named after their state (`LadderClimbDown`). A layer prefix is added only when the state name exists in several layers (`OneHanded LightAttack`), and blend-tree children say what they do (`OneHanded FreeLocomotion Jog`, `OneHanded LockedLocomotion Run Forward-Left`, `OneHanded LockedRoll Left`). The Sync tool names only the placeholders it creates, with a temporary position suffix for blend-tree children (`[Speed 4]`, `[X -1, Y 0]`). Rename those to describe what they do; Sync never renames an existing placeholder.
+
+Movesets are `AnimatorOverrideController` assets over the base (`CharacterGreatSwordAnimator.overrideController`, `CharacterNoWeaponAnimator.overrideController`). Override entries are keyed by the original clip reference, so:
+
+- Change a moveset's animation in its override controller, never by swapping a motion in the base.
+- Never reuse one placeholder in two slots; each slot needs its own so movesets can diverge.
+- When adding a state or blend-tree child to the base, assign the real clip in the Animator window (or copy an existing state), then run **Tools > SoulsLike > Animation > Sync Base Animator Placeholders** (`AnimatorPlaceholderSync`). It replaces every real clip with a new unique placeholder and gives each override controller that clip. It also splits placeholders shared by copied states, keeping each override's clip, and deletes placeholders no slot uses. Then set the real clip for the new slot in each override that needs a different animation. An empty override entry plays the empty placeholder.

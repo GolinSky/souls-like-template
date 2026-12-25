@@ -1,0 +1,101 @@
+---
+title: Code Rules
+type: guide
+domains:
+  - architecture
+  - code-style
+status: current
+authority: required
+verified: 2026-12-15
+updated: 2026-12-15
+context_keys:
+  - code-rules
+aliases:
+  - CODE_RULES
+tags:
+  - agent/context
+  - vault/rules
+  - flag/revisit
+---
+# Code Rules
+
+Project C# rules with reasons and examples. Root `AGENTS.md` owns the short form (Dependency Injection, Code Simplicity, Naming, C# File Organization) and wins on every conflict; this note adds detail it does not cover. Book background: [[Knowledge/Rules/Clean Architecture Rules]]. Runtime state: [[Knowledge/Rules/Runtime State Safety]].
+
+Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked against live source on that date.
+
+## Naming
+
+- A name states the role in the game, not the pattern. Avoid `Manager`, `Helper`, `Handler`, `Command` unless the class really is one.
+- `*Orchestrator` = a scene's entry point only: `CoreGameOrchestrator`, `GameOrchestrator`, `MainMenuOrchestrator`.
+- `*System` = scene MonoBehaviour that owns many scene objects of one kind: `ElevatorSystem`, `LadderSystem`, `GraceSystem`, `GroundItemSystem`, `AmbienceSystem`.
+- `*Service` = plain C# class behind an interface, stateless or stateful, may tick: `CameraService`, `LayerService`, `EnemyService`, `FadeService`.
+- Screens are `XUi` + `XUiController` (`InventoryUi` / `InventoryUiController`); widgets inside a screen are `XView` (`AttributeRowView`). UI rules: [[Knowledge/Guides/UI/UI Code Build Guide]].
+- Enemy classes keep the `Enemy` prefix; character classes keep `Character`.
+- Fields and constants follow root `AGENTS.md` → Naming and the global rule: `_camelCase` private fields, unprefixed `camelCase` for `[SerializeField]`, `UPPER_SNAKE_CASE` for `const`.
+
+## Strings and Loading
+
+- **No magic strings.** Addressables keys, animator parameters and states, shader properties, mixer parameters, save keys: declared once, next to their owner. Animator and shader ids are `static readonly int` from `Animator.StringToHash` / `Shader.PropertyToID`.
+  - Example: `CharacterAnimatorParameters` holds every Character animator hash.
+  - Not in scope: on-screen display text; that is UI copy, not a key.
+- **Load by type; no loose `GameObject` contracts.** Callers load and spawn the component type they need (`Object.Instantiate<T>(prefab, parent)`), and only the asset service touches raw `GameObject` loads.
+  - Avoid: `new GameObject(...)` + `AddComponent` for a screen or widget; cloning a live object and stripping its scripts.
+- A script-only MonoBehaviour with no serialized state needs no prefab: register it with VContainer's `RegisterComponentOnNewGameObject<T>(...)` instead of authoring one.
+
+## Composition and Unity Entry Points
+
+- **Composition roots register.** `LifetimeScope.Configure` and the `*Installer` classes (`CharacterScopeInstaller`, `EnemyScopeInstaller`) call `builder.Register…`. Creating runtime objects there is an exception to justify in a comment.
+- **Unity message methods (`Awake`, `Start`, `OnEnable`, `OnDisable`, `OnDestroy`) do only Unity-object setup and teardown**: cache own references, subscribe or unsubscribe Unity callbacks, release native resources. No `async`, no asset loading, no startup flow, no game rules.
+  - Why: Unity calls `Awake` in no fixed order across objects; VContainer entry points (`IInitializable`, `ITickable`, `IDisposable`) make plain C# classes own flow and logic.
+  - A MonoBehaviour only Unity can create (a root scope, a scene object) starts its plain C# work from `Awake` in one line.
+- **Events:** C# events or `System.Action`; never `UnityEvent` (root `AGENTS.md` → Code Simplicity). UniTask only for genuinely async work.
+- **VContainer picks the constructor with the most parameters, private ones included.** Never add a longer private constructor to a container-built class; share wiring through a private method.
+
+## Time
+
+- Gameplay timers (cooldowns, recovery windows, reaction delays, memory forget times, leash checks) must read one time source, so pausing and loading cannot desync them.
+- Today that source is `Time.time`: `Timer` defaults to it and 24 call sites read it directly (`EnemyController`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
+- New gameplay timing code takes its time from an injected clock or a passed-in `now`, not from `Time.time` inside the rule. `Time.deltaTime` stays for per-frame motion, and `Time.time` stays for visuals, audio cue spacing and frame budgets.
+
+Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet. Introducing one is a behaviour change for its own plan; until then, do not mix `Time.time` with saved timestamps.
+
+## Errors
+
+- A `catch` names a specific exception type and states why it is safe to ignore, in a comment or a log line. No empty `catch`.
+  - Known violation: `Editor/LocationBakeTool.cs` has a bare `catch { }`.
+- Fail fast; no constructor null guards; no `?.` on mandatory dependencies (root `AGENTS.md` → Dependency Injection).
+
+## Order
+
+- Prefer contracts that need no order: an owner calls its parts explicitly, or data and events carry the dependency.
+- When order is unavoidable, declare it in one place with a named constant. Never rely on registration order silently. Scope and lifecycle order rules arrive with the `VContainer Lifecycle` note in Phase 3 of [[Work/Plans/Vault Restructure and Engineering Guidance Migration]].
+
+## Design
+
+- **No speculative patterns.** A pattern, base hook, interface or null object needs a current caller.
+- **Interfaces** sit at a feature boundary, or exist because 2+ implementations do. Inside a feature a concrete class is fine.
+  - A test fake counts as an implementation only when the real class cannot run in an Edit Mode test (scene objects, files, wall-clock time): `FakeInputService`, `FakeSaveService`, `FakeSceneService`, `FakeAudioService`.
+- **The consumer owns the interface**: it sits in the module that calls it and has only the members it needs; the provider implements it.
+- **Same actor → same feature folder; classes stay separate.** A screen's view, controller and model, or an entity's components, answer to one actor but are not merged. Never merge look-alikes that serve different actors; name the actor before proposing a merge.
+- **A state owns its rules.** Entry and exit rules, gates and the facts other code reads live with the state. Other code never compares the state enum. Enemy specifics: [[Knowledge/Rules/Enemy AI Change Rules]].
+- **Plain data crosses save and scene boundaries.** Save data and scene-to-scene setup carry primitives, enums, ids and Unity value types, never components or models.
+- **Growing content lives in data.** Closed sets stay enums. Lists that grow with content (enemies, weapons, items, moves) are ScriptableObject definitions: `EnemyBehaviourProfile`, `WeaponMovesetDefinition`, `EnemyCatalog`.
+
+## Conventions
+
+- One top-level type per file, named after the type (root `AGENTS.md` → C# File Organization). Exception: a generic and non-generic type with the same name may share the file named after the non-generic type.
+- Static methods: `private static` pure helpers are fine. `public static` only for named constructors (`Create`, `From`, `Parse`) and `internal` test hooks. The same helper body in 2+ classes → one shared static helper.
+- Enums: one mapping per enum (its data catalog if one exists, else one `XLabels` / `XAssets` class). Parallel enums use one explicit map, never offset arithmetic.
+- Member order: consts → static readonly → `[SerializeField]` (Header groups kept) → injected readonly → mutable state → events → properties → constructor / `Construct` → lifecycle → public → private. A private helper may sit below its first caller. Apply to files you touch.
+- Braces on every body, one-line `if`/`else`/loops included. Apply to files you touch.
+
+## Tests
+
+- Tests use the public API. Reflection into private state only for state-corruption safety tests ([[Knowledge/Rules/Runtime State Safety]]).
+  - Why: reflection tests break on private renames and splits with behaviour unchanged, and can set states the code never reaches.
+- Test execution and safety: root `AGENTS.md` → Test Execution and [[Knowledge/Guides/Testing/Unity Test Framework Test Flow]].
+
+## Edge Cases
+
+- A root `LifetimeScope` may need one fire-and-forget async step before any container exists: keep it a private method with a stated reason, never `async void Awake` itself.
+- `Time.time` keeps running during scene loading, so a timer started before a load can expire during it. Until a game clock exists, restart gameplay timers after a load instead of carrying them over.

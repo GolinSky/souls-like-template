@@ -8,10 +8,10 @@ worktree, Git LFS pointers must be hydrated before binary assets can import.
 The selected candidate is ProBuilder `6.1.2` for Unity `6000.3.11f1`. The registry
 package declares Unity `6000.0` minimum and dependencies on Shader Graph
 `17.0.3`, Settings Manager `1.0.3`, IMGUI and physics. The project already uses
-Shader Graph/HDRP `17.3.0`; preserve those versions. Do not upgrade Pipeline or
+Shader Graph/HDRP `17.4.0`; preserve those versions. Do not upgrade Pipeline or
 other packages as a side effect of setup.
 
-Discover `package_search`, `package_add`, `package_status`, and `recompile_status`
+Discover `package search`, `package add`, `package status`, and `script recompile_status` (grouped names since Pipeline 1.0)
 before use. Package addition is asynchronous: an acknowledgment is not proof
 of successful resolution or compilation. Reconnect after domain reload and
 check the manifest/lockfile and actual compiler result. Never retry an uncertain

@@ -1,3 +1,19 @@
+---
+title: Graphify Validation Report 2026-09-05
+type: archive
+domains:
+  - tooling
+status: superseded
+authority: historical
+updated: 2026-12-15
+aliases:
+  - GRAPHIFY_VALIDATION_REPORT
+tags: []
+---
+
+> [!note] Historical
+> Moved into the vault on 2026-12-15 from: Repository root `GRAPHIFY_VALIDATION_REPORT.md`; current setup: [[Knowledge/Guides/Tooling/Graphify Guide]]. Do not use it as current guidance.
+
 # Graphify Setup Validation and Repair Report
 
 **Project:** `GolinSky/souls-like-template`  

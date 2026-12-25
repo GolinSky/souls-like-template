@@ -142,6 +142,8 @@ Owns physics, ground probing, gravity, and jump/roll trajectories. Character con
 
 Owns Animator playback and observed timing. Its existing callback into Character is an outer Unity collaboration. Short state names/hashes, sub-state machines, root-motion ownership, and callback correlation remain unchanged.
 
+`CharacterAnimatorParameters` holds animator identifiers and right-attack trigger mapping. After a controller swap, receiver initialization precedes parameter restoration. A loadout without an animation profile restores the original prefab controller; an already-active default controller is left running.
+
 ### 6.3 `AttackComponent` (`Assets/Scripts/Components/Attack/AttackComponent.cs`)
 
 Owns weapon/combo context and attack resolution. `ResolveAttack(in CharacterAction)` reads its own context; callers no longer fetch that context only to pass it back.
@@ -153,6 +155,10 @@ Owns slots, active selections, and swap timing. It publishes `SlotChanged` follo
 ### 6.5 `CombatDefenseComponent` & `CriticalAttackController` (`Assets/Scripts/Entities/Combat/`)
 
 Keep defense, hit reactions, and synchronized critical execution ownership. Critical eligibility must be updated after state-machine ticking and before current-frame action submission.
+
+`CombatDefenseData` owns guard, poise, stance, and critical-opportunity tuning. Each actor prefab references its own data asset; its VContainer scope registers that asset and a `CombatDefenseModel`. The model owns mutable defense state and three `ITimer` instances. `CombatDefenseComponent` keeps transform queries, health gating, Entity capability registration, and the hit-result event relay.
+
+Defense applies `SetBlockRequested` through the model's computed `CanBlock` gate. Nonpositive poise/stance damage is a no-op; invulnerable hits exit the hit-resolution command before those meters are touched. The timers use model-owned clocks driven by explicit actor ticks: guard and poise share recovery time; critical-opportunity time pauses during a critical action. Poise recovery starts on the tick after its delay expires. Existing timer consumers retain scaled Unity time through the original factory overload.
 
 `BaseComponent<TModel>.Model` remains an injection/standalone-setup contract because existing component tests construct models explicitly. Runtime model replacement is not a gameplay operation. HealthComponent owns mutable health, focus, stamina, and invulnerability; rest applies authoritative stats once and then refills the existing flask supply.
 

@@ -4,16 +4,18 @@ type: plan
 domains:
   - character
   - architecture
-status: draft
+status: superseded
 authority: advisory
-updated: 2026-09-21
+updated: 2026-12-15
 verified: 2026-09-21
 source_commit: 8d54481f
 tags:
   - work/plan
-  - status/draft
 ---
 # Character Architecture and Readability Improvement
+
+> [!note] Superseded 2026-12-15
+> Phases 2, 3 and 5 were completed by [[Work/Plans/Character Clean Architecture]]. Phase 1 (ownership map) is W0-f and phase 4 (`Character.cs` navigation) is W6 of [[Work/Plans/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
 
 ## Plan Contract
 

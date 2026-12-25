@@ -12,7 +12,7 @@ context_keys:
 tags:
   - agent/context
   - vault/rules
-updated: 2026-09-14
+updated: 2026-12-15
 ---
 
 # Vault Guide
@@ -31,13 +31,13 @@ Frontmatter and tags help discovery. They do not grant policy authority; only th
 ## Note Lifecycle
 
 ```text
-Research package -> reviewed plan -> active issue or implementation -> implementation record
-                          |                                         |
-                          +---------- updates architecture/GDD ------+
+Research package -> reviewed plan -> active issue or implementation -> review (user acceptance) -> implementation record
+                          |                                                                        |
+                          +------------------------- updates architecture/GDD ---------------------+
 ```
 
 - Research begins in `Research/` and ends with an evidence-backed handoff suitable for external review.
-- Approved executable work lives in `Work/Plans/`. Bugs and unresolved defects live in `Work/Issues/`.
+- Approved executable work lives in `Work/Plans/`. Bugs and unresolved defects live in `Work/Issues/`. Work that waits only for user acceptance lives in `Work/Review/` (see `Acceptance Stage`).
 - Completed work produces a small record in `History/Records/` and updates the relevant current architecture note. Move completed issues to `History/Closed Issues/` and completed plans to `History/Completed Plans/`. Preserve validation limitations and explicitly identify user-directed closure; neither missing historical tests nor stale checklists reopen completed work.
 - Superseded material moves to `History/Superseded/`; retain distinct historical variants. Delete redundant notes only when authorized.
 - `Knowledge/` contains `Architecture/`, `Game Design/`, and `Guides/`. `Meta/` contains vault instructions, the registry, catalogs, and `Templates/`. `Research/` retains investigations and their evidence packages.
@@ -60,7 +60,10 @@ Every maintained note uses these atomic properties:
 | `title` | text | Human title. |
 | `type` | text | `architecture`, `game-design`, `guide`, `research`, `plan`, `issue`, `implementation-record`, `index`, `template`, or `archive`. |
 | `domains` | list | Systems affected by the note. |
-| `status` | text | `current`, `draft`, `open`, `ready`, `in-progress`, `blocked`, `done`, `needs-review`, `proposed`, `superseded`, or `archived`. |
+| `status` | text | `current`, `draft`, `open`, `ready`, `in-progress`, `blocked`, `review`, `done`, `needs-review`, `proposed`, `superseded`, or `archived`. |
+| `acceptance` | text | Plans and issues only: `pending-user` while in `Work/Review/`, `passed` once every gate clears. Omit otherwise. |
+| `completed` | date | Plans and issues only: set when `status` becomes `done`. |
+| `review_after` | date | Optional date trigger for a `flag/revisit` or `flag/delayed` note. No automatic reminder is implied. |
 | `authority` | text | `required`, `advisory`, `evidence`, or `historical`. |
 | `verified` | date | Last validation against live project evidence. Omit when never verified. |
 | `source_commit` | text | Short commit used for validation. Omit when not applicable. |
@@ -69,7 +72,41 @@ Every maintained note uses these atomic properties:
 | `aliases` | list | Previous names and useful acronyms. |
 | `tags` | tags | Sparse cross-cutting workflow markers. |
 
-Use nested tags only for cross-cutting queues: `work/plan`, `work/issue`, `status/blocked`, `status/needs-review`, `agent/context`, and `history/change`. Do not duplicate every folder and property as a tag.
+Use nested tags only for cross-cutting queues: `work/plan`, `work/issue`, `status/blocked`, `status/needs-review`, `agent/context`, `history/change`, and the `flag/*` attention tags in `Note Flags`. Do not duplicate every folder and property as a tag.
+
+## Acceptance Stage
+
+A plan or issue enters review when its code is complete and source-verified, its related tests ran and passed, no known bug remains, and only user acceptance is left (in-game feel, visual or audio approval).
+
+1. Move the note to `Work/Review/`, set `status: review` and `acceptance: pending-user`.
+2. Add one line per open gate to [[Work/User Acceptance Queue]] under a heading for the note: `- [ ] [[Work/Review/<Note>]] — <what the user checks in game>`.
+3. When the user confirms a gate, remove its line. When no lines remain, set `status: done`, `acceptance: passed`, `completed`, then move the note to `History/Completed Plans/` or `History/Closed Issues/` and write the implementation record.
+4. A failed gate moves the note back to `Work/Plans/` or `Work/Issues/` (or opens a narrow issue that links it) and removes its queue lines.
+
+- A failed related test, a known bug, or unimplemented scope (missing phase, asset or decision) keeps the note active; review is not a parking state for unfinished work.
+- After any move, search for links to the old path and repair them; a move does not rewrite links automatically.
+
+## Guidance Extraction
+
+Before a plan or issue leaves `Work/`, extract reusable rules, known issues and verified solutions into the canonical `Knowledge/` note, then record the destination links in the plan. If nothing is reusable, record an explicit "no reusable guidance" reason. Verified results may be extracted from an active plan; unfinished work stays with its owner.
+
+Record a known issue or solution under the owning note's `Edge Cases` heading as: symptom and scope → cause and confidence → workaround or fix → evidence → remaining verification → owning plan. Label proposals; only verified fixes become reusable solutions.
+
+## Note Flags
+
+Flags mark attention needs. They do not establish policy, change `status` or `acceptance`, authorize work, reopen history, or prove defects. Add them to the existing `tags` list and preserve unrelated metadata.
+
+| Tag | Meaning | Required context and removal |
+|---|---|---|
+| `flag/important` | Durable, high-impact knowledge. | State the impact or regression it prevents; keep while useful. |
+| `flag/revisit` | Review, revalidation or guidance extraction needed. | State the reason and next trigger; remove when resolved. |
+| `flag/issue` | Unresolved concern, limitation or suspected defect. | State scope, evidence and next action; remove when resolved or disproved. |
+| `flag/broken` | Confirmed failure under stated conditions. | State reproduction or evidence and any workaround; remove after the fix is verified. |
+| `flag/delayed` | Work deliberately deferred. | State the reason and the resume date, dependency or decision; remove on resumption or cancellation. |
+
+- Write one concise reason or action per active flag in the note body. Use `flag/broken` alone for one finding; combine `flag/issue` and `flag/broken` only for distinct findings.
+- Discovery in Obsidian: search `tag:flag/revisit OR tag:flag/issue OR tag:flag/broken OR tag:flag/delayed` for action-needed notes.
+- Discovery by agents: search note frontmatter for the literal tag (for example `flag/issue`), then read the returned note's actual `tags`. Text matches may be prose examples.
 
 ## Diagram Rules
 

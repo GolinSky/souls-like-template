@@ -6,92 +6,81 @@ domains:
   - assets
 status: needs-review
 authority: advisory
-updated: 2026-09-07
+verified: 2026-12-15
+updated: 2026-12-15
 aliases:
   - PROJECT_ORGANIZATION
 tags:
   - status/needs-review
 ---
-# Project Organization Guide - SoulsLikeTemplate
+# Project Organization
 
-This document outlines the asset organization rules for the **SoulsLikeTemplate** Unity project. The project follows a **type-first** structure, where the root folder defines the asset type, and subfolders define the domain or category.
+- **Assets are type-first:** the root folder is the asset type; sub-folders are the domain.
+- **Scripts are layer-first today** (`Components`, `Entities`, `Services`, …). The intended direction is feature-first with one-way module rules, as in Empire at War; that move is a separate refactor plan (Phase 7 of [[Work/Plans/Vault Restructure and Engineering Guidance Migration]]). Until it lands, place new scripts by the current table below.
 
-## Structure Overview
+Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mirror and a root-less `Editor/`. Status stays `needs-review` until the scripts layout decision is made.
 
-```text
-Assets/
-├── Art/                    Visual assets by kind
-├── Audio/                  Ambience, music, and sound effects
-├── Plugins/                Core external packages
-├── Prefabs/                Models, UI, and view/service prefabs
-├── Scripts/                Runtime, editor, and test C# source
-├── Settings/               Input, data, build, and render settings
-├── Scenes/                 Game levels
-├── Sandbox/                Technical tests
-├── ThirdParty/             External tools and documentation
-├── AddressableAssetsData/  Addressables configuration
-└── Resources/              Minimal bootstrap assets
-```
+## Asset Folders
 
-The detailed folder responsibilities are listed below. This text tree replaces the previous 35-edge Mermaid graph, which was too dense to read reliably in a normal Obsidian pane.
+| Folder | Holds |
+|---|---|
+| `Art/` | `Models/` (meshes by category, e.g. `Characters/`), `Materials/` (by feature: `Grace/`, `GroundItems/`, shared templates), `Textures/` (UI sets: `InventoryUI/`, `EquipmentUI/`, `ItemIcons/`, …), `Animation/` (controllers, clips, masks), `Shaders/`, `Fonts/`, `DefaultLocation/` (location art), `Reference/`. |
+| `Audio/` | `AmbienceMusic/`. Add `Sfx/` when the first sound effect lands. |
+| `Prefabs/` | `Models/` (physical: `Character`, `Enemy`, `Equipment`, `Item`, `Grace`, `Ladder`, `Elevator`), `Ui/` (one folder per screen, plus `UiElements/`), `View/` (non-physical: `Camera`, `Services`, `VContainer` scope prefabs). |
+| `Settings/` | `Data/` (game data ScriptableObjects incl. `AssetMappingData`), `Enemy/`, `Items/`, `Player/`, `Input/`, `RenderPipelines/`, `HDRPDefaultResources/`, `Build Profiles/`, `VContainer/` (`VContainerSettings`). |
+| `Scenes/` | Game scenes and their generated lighting (`DefaultLocation/` with zone scenes). |
+| `Sandbox/` | `Scenes/`, `Prefabs/` for technical tests and demos. |
+| `Prototypes/` | `ProBuilder/` graybox geometry ([[Work/Plans/ProBuilder Integration and Agent Skills]]). |
+| `Plugins/` | Core packages: `Demigiant` (DOTween), `DoubleL`, `TextMesh Pro`. |
+| `ThirdParty/` | Vendor assets (`MPUIKit`, `StarterAssets`, `Jorjouto`, `LeartesStudios`, `GabrielAguiarProductions`, `DoubleL`). Do not reorganize vendor layouts. |
+| `Resources/` | Bootstrap only: `DOTweenSettings.asset`. |
+| `Editor/` | `Automation/` (project editor automation outside `Scripts/`). |
+| `AddressableAssetsData/` | Addressables configuration; never change its structure. |
 
-## Root Folder Definitions
+## Scripts (`Assets/Scripts`)
 
-### 1. Art (`Assets/Art`)
-Contains all visual assets.
-- **Models/**: 3D meshes, FBX files, and their imported materials.
-- **Animation/**: Animator Controllers, Animation Clips, and Avatar Masks.
-- **Textures/**: Image assets and sprites.
-- **Materials/**: Shared material definitions.
-- **Shaders/**: Project-owned custom shaders (e.g., `GroundItemAdditive.shader`).
-- **Fonts/**: Font definitions and TextMesh Pro font assets.
+| Folder | Holds today |
+|---|---|
+| `Entities/` | Entity aggregates and their runtime classes: `Character/` (incl. `Runtime/` assembly `SoulsLike.Character.Runtime`), `Enemy/`, `Combat/`, `Elevator/`, `Ladder/`, `BaseEntity/`. |
+| `Components/` | Reusable components by capability: `Movement`, `Attack`, `Health`, `Inventory`, `Equipment`, `Targeting`, `Animator`, `Animations`, `Audio`, `Visibility`. |
+| `Interactions/` | `IInteractable`, `InteractionController`, prompts, `GraceSystem` / `GraceView`. |
+| `Items/` | Item, weapon, shield and consumable definitions and databases; ground items. |
+| `Model/` | `Model` and `Data` base types. |
+| `Services/` | Project and scene services (assets, audio, camera, input, save, scenes, settings, UI service, …) and `VContainer/` scopes and installers. |
+| `Orchestrators/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
+| `Ui/` | One folder per screen (`Base/`, `Inventory/`, `PauseNavigation/`, …) per [[Knowledge/Guides/UI/UI Code Build Guide]]. |
+| `Rendering/` | Render settings helpers. |
+| `Utilities/` | `Extensions`, `Timer`, `EditorSerialization`. |
+| `Editor/` | Editor tools; Edit Mode tests in `Editor/Tests/<Area>/`. |
+| `Tests/` | Runtime-assembly test suites: `CharacterRuntime/`, `EnemyRuntime/` (each with its own `.asmdef`). |
 
-### 2. Audio (`Assets/Audio`)
-Contains all acoustic assets.
-- **AmbienceMusic/**: Ambient loops, background music, and score tracks.
-- **Sfx/**: Sound effect audio clips.
+### Where a New File Goes (current layout)
 
-### 3. Prefabs (`Assets/Prefabs`)
-Contains reusable GameObject configurations.
-- **Models/**: Prefabs representing physical entities (Player, Equipment, Items, Skins, Environment interactables).
-- **Ui/**: Menu screens, HUD elements, and UI widgets.
-- **View/**: Non-physical orchestration prefabs (Camera, Services, VContainer Scopes).
+| Code | Folder |
+|---|---|
+| Part of one entity (its component, model, data, state) | `Entities/<Entity>/`, or `Components/<Capability>/` when several entities share it |
+| Scene or project service | `Services/<Area>/` |
+| Scope, installer, registration | `Services/VContainer/` |
+| Scene entry point | `Orchestrators/<Scene>/` |
+| Screen, presenter, UI controller | `Ui/<Feature>/` |
+| Item or equipment definition | `Items/` |
+| Editor tool | `Editor/`; its Edit Mode tests in `Editor/Tests/<Area>/` |
+| Pure helper with no feature | `Utilities/` |
 
-### 4. Scripts (`Assets/Scripts`)
-Contains all project-owned C# source code.
-- **Components/**: Logic components that drive behavior (e.g., Movement, Interaction).
-- **Entities/**: Data-focused models and shared entity logic.
-- **Services/**: Global systems, manager logic, and dependency injection (VContainer).
-- **Ui/**: Decoupled Controller-Presenter-View UI architecture per [[Knowledge/Guides/UI/UI Code Build Guide|UI Code Build Guide]].
-- **Orchestrators/**: Game state transitions, scene flow orchestration, and high-level coordinators.
-- **Utilities/**: General extension methods, serialization helpers, and utility factories.
-- **Editor/**: Editor-only scripts and custom inspectors (no root `Assets/Editor/`).
-- **Tests/**: Automated test suites (EditMode and PlayMode; no root `Assets/Tests/`).
+- One top-level type per file, named after the type (root `AGENTS.md` → C# File Organization).
+- Sub-folders only for a large feature.
 
-### 5. Settings (`Assets/Settings`)
-Contains configuration and scriptable object data.
-- **Data/**: Game settings and databases (e.g., ScriptableObjects inheriting from the `Data` class, like `HealthData`, `InventoryData`, and the global `AssetMappingData`).
-- **Input System Actions**: The `.inputactions` and `.inputsettings` assets.
-- **Player Data**: ScriptableObjects like `MovementData`.
-- **RenderPipelines/**: HDRP/URP profiles, volume profiles, and quality settings.
+## Placement Rules (assets)
 
-### 6. Plugins (`Assets/Plugins`)
-Reserved for major, project-wide external packages.
-- **Mirror**: Networking library.
-- **TextMesh Pro**: Text rendering.
-- **DOTween**: Animation engine.
+1. **Type-first:** an asset goes in the root folder of its type (a weapon mesh in `Art/Models`, not `Prefabs`).
+2. **Art is `Art`:** shaders live in `Art/Shaders`.
+3. **Prefabs have three tiers:** `Models/` (physical), `Ui/` (interface), `View/` (orchestration and scopes).
+4. **Addressables:** never change the `AddressableAssetsData` structure; referenced assets may move through Unity.
+5. **Resources stay minimal:** bootstrap assets only.
+6. **Move and rename only through Unity** (`AssetDatabase.MoveAsset`) so `.meta` GUIDs and references survive (root `AGENTS.md` → Unity Asset Persistence).
 
-### 7. Sandbox (`Assets/Sandbox`)
-A boundary for temporary development.
-- **Scenes/**: Blocking, technical testing, and prototyping levels.
-- **Prefabs/Debug/**: Debug-only objects and technical integration tests.
+## Edge Cases
 
-## Placement Rules
-
-1. **Type-First**: Always place assets in the root folder that matches their type (e.g., a weapon model goes in `Art/Models`, not `Prefabs`).
-2. **Graphics vs Art**: The folder for visual assets must always be named `Art`. Shaders belong under `Art/Shaders`.
-3. **Addressables**: **Do not modify the `AddressableAssetsData` folder structure.** Assets referenced by Addressables can be moved through the Unity Editor, but the data folder itself must remain intact.
-4. **Resources**: Keep `Assets/Resources` minimal. Only use it for bootstrapping assets (e.g., initial VContainer configuration).
-5. **Third-Party**: External assets from the Asset Store that are not core plugins belong in `Assets/ThirdParty`.
-6. **Scripts**: Maintain decoupled architectural layers (`Components`, `Entities`, `Services`, `Ui`, `Orchestrators`, `Utilities`). Tooling and tests must be contained within `Scripts/Editor` and `Scripts/Tests`.
-7. **Prefabs**: Adhere to the strict 3-tier division: `Prefabs/Models/` (physical), `Prefabs/Ui/` (interface), and `Prefabs/View/` (orchestration/services).
+- `Interactions/` holds the grace system next to generic interaction code; a feature-first move would split them.
+- Edit Mode tests live under `Scripts/Editor/Tests/`, while runtime-assembly tests live under `Scripts/Tests/`. Keep that split until the refactor plan decides otherwise.
+- Only `Entities/Character/Runtime` has its own runtime assembly (`SoulsLike.Character.Runtime`). Enemy code compiles into `Assembly-CSharp`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.

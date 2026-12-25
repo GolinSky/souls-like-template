@@ -30,6 +30,24 @@ Live source, serialized assets, and current tool output take precedence over gen
 - Live source, serialized assets, and current tool output override advisory or stale notes. Report conflicts and mark affected documentation for review; do not silently follow it.
 - Active plans belong in `SoulsLikeGameVault/Work/Plans/`, active issues in `SoulsLikeGameVault/Work/Issues/`, research handoffs in `SoulsLikeGameVault/Research/`, and completed work records in `SoulsLikeGameVault/History/Records/`. Completed issues move to `SoulsLikeGameVault/History/Closed Issues/`, completed plans to `SoulsLikeGameVault/History/Completed Plans/`, and superseded evidence to `SoulsLikeGameVault/History/Superseded/`. Preserve the recorded closure basis and validation limits; historical audits do not reopen closed work. Use templates in `SoulsLikeGameVault/Meta/Templates/`.
 - When Plan mode produces a project implementation plan, create or update its note in `Work/Plans/` using the plan template. Leave it `draft` until reviewed; execute it only when the user explicitly requests execution and its status is `ready` or `in-progress`.
+- Work that is code-complete and tested but waits only for user in-game checks moves to `SoulsLikeGameVault/Work/Review/` and lists its checks in `SoulsLikeGameVault/Work/User Acceptance Queue.md` (`vault-usage` → `Acceptance Stage`). Before closing a plan, extract reusable guidance (`vault-usage` → `Guidance Extraction`).
+
+## Engineering Guidance Routing
+
+Resolve these context keys through `$soulslike-context` when the task matches; the registry lists the exact notes and headings. This section routes only; the rules live in the notes.
+
+| Task | Context keys |
+|---|---|
+| Any C# change or review | `code-rules`, `clean-architecture` |
+| State next to a reference, per-frame batches | `runtime-state` |
+| Enemy behaviour or tuning | `enemy-ai-change`, `enemy-architecture` |
+| Scopes, installers, factories, entry points | `vcontainer-lifecycle` |
+| Code in `Update`/`Tick`/hit paths, CPU performance | `hot-paths`; `optimization`, `jobs-threading` when optimizing |
+| Writing or reviewing tests | `test-guidelines`, `unity-testing` |
+| Any `unity command` or `unity mcp` use | `unity-cli` |
+| MCP or Graphify configuration and use | `mcp-setup`, `graphify` |
+
+Run bounded Edit Mode selections with `pwsh -File Tools/Tests/Run-EditModeTests.ps1 -TestName <Fixture>` (or `-Assembly <Name>`); it applies Test Execution and Unity Test Safety below.
 
 
 ## Unity Tooling
@@ -57,7 +75,7 @@ Live source, serialized assets, and current tool output take precedence over gen
 
 ## Animation Workflow
 
-- Before modifying Animator Controllers, animation states, transitions, sub-state machines, or ActionExecutor animation code, resolve the `animation-code` context and read `SoulsLikeGameVault/Knowledge/Guides/Animation/Animator Sub-State Machine Guide.md` through vault MCP (`soulslike-vault`). If vault MCP is unavailable, read the checked-in Markdown note directly. Do not start Obsidian or check REST endpoints. Ensure all animations are grouped into sub-state machines, coordinate standards matching `CharacterGreatSwordAnimator.controller` are followed, action sub-state machines contain an inert `Empty` default state, and runtime CrossFade calls use short state names/hashes.
+- Before modifying Animator Controllers, animation states, transitions, sub-state machines, or ActionExecutor animation code, resolve the `animation-code` context and read `SoulsLikeGameVault/Knowledge/Guides/Animation/Animator Sub-State Machine Guide.md` through vault MCP (`soulslike-vault`). If vault MCP is unavailable, read the checked-in Markdown note directly. Do not start Obsidian or check REST endpoints. Ensure all animations are grouped into sub-state machines, coordinate standards matching `CharacterBaseAnimator.controller` are followed, action sub-state machines contain an inert `Empty` default state, and runtime CrossFade calls use short state names/hashes.
 
 ## Subagent orchestration
 
@@ -128,43 +146,43 @@ Every parent handoff must name the required skill and only the conditional/domai
 
 - Use the Unity Test Framework (UTF), package `com.unity.test-framework`, for Unity C# behavior and regression tests whenever the behavior can be tested meaningfully. Reuse relevant existing tests; add focused coverage for changed behavior when needed. Documentation-only or other low-impact changes do not need artificial tests.
 - Before authoring, selecting, running, or reviewing Unity tests, resolve `unity-testing` with `$soulslike-context` and read the registered headings in `SoulsLikeGameVault/Knowledge/Guides/Testing/Unity Test Framework Test Flow.md`.
-- Run UTF through the official Unity CLI/Pipeline bridge. Discover the live schema, use `list_tests --mode editor` to confirm the intended fixture or assembly, and explicitly pass `--mode editor`, a bounded filter, `--async_tests true`, and a timeout to `run_tests`. Never rely on its defaults (`all` modes and synchronous execution). The current Pipeline async runner does not enforce `--timeout`; enforce a caller-side wall-clock budget and use `test_status` / `cancel_tests` for timeout recovery.
+- Run UTF through the official Unity CLI/Pipeline bridge. Commands are grouped and parameters are kebab-case since Pipeline 1.0 (`com.unity.pipeline` 1.1.0); see `SoulsLikeGameVault/Knowledge/Guides/Tooling/Unity Pipeline CLI.md`. Discover the live schema (`unity command test`), use `unity command test list --mode editor` to confirm the intended fixture or assembly, and explicitly pass `--mode editor`, a bounded `--filter`, `--async-tests true`, and `--timeout` to `unity command test run`. Never rely on its defaults. Do not rely on `--timeout` alone; enforce a caller-side wall-clock budget and use `unity command test status` / `unity command test cancel` for timeout recovery.
 - Validate the nested test result, executed count, failures, and cancellation state. A successful CLI request, an empty selection, or compilation alone is not a passing test run. Report an unavailable Editor or blocked UTF run as a validation gap; static checks do not replace execution evidence.
 - Execute relevant tests to verify changes, strictly adhering to the Unity Test Safety protocol below.
-- Always run preflight checks (`assert_test_ready` / `list_open_scenes`) prior to starting any test run.
-- Run tests asynchronously (`async_tests=true`) and poll `test_status` until completion to prevent blocking and modal deadlocks.
+- Always run preflight checks (`unity command assert_test_ready` / `unity command scene list_open`) prior to starting any test run.
+- Run tests asynchronously (`--async-tests true`) and poll `unity command test status` until completion to prevent blocking and modal deadlocks.
 - Skip all Play Mode tests during normal agent validation. This includes gameplay tests that require a character to move, attack, use equipment, interact with objects, enemies, UI, triggers, or other scene content.
 - Report skipped Play Mode coverage as a validation gap and move it into a separate follow-up validation phase assigned to `unity_test_runner` or another faster AI agent when that coverage is still required.
 - Time-box all remaining test runs. If a test exceeds its expected time budget, stop waiting and do not blindly retry it. Record the exact test, elapsed time, and last known status, then either skip it with the validation gap reported or move it into the follow-up validation phase.
-- Before moving on from a timed-out or deferred test, inspect `test_status` and the Editor state and confirm that no test run remains active.
+- Before moving on from a timed-out or deferred test, inspect `unity command test status` and the Editor state and confirm that no test run remains active.
 
 ## Unity Test Safety
 
 Before calling any Unity test command:
 
-1. Run: `unity command list_open_scenes --json` (or `unity command assert_test_ready --json`).
+1. Run: `unity command scene list_open --json` (or `unity command assert_test_ready --json`, a project command in `Assets/Editor/Automation/AgentTestSafetyCommands.cs` that fails with `BLOCKED_DIRTY_SCENE` when any loaded scene is dirty).
 2. Inspect every open scene:
    - If all scenes have `isDirty=false`, testing may continue.
-   - If a dirty scene has a non-empty asset path and the task explicitly permits scene saving, save it with `save_scene`, then inspect again.
+   - If a dirty scene has a non-empty asset path and the task explicitly permits scene saving, save it with `unity command scene save --path <scene-path>`, then inspect again.
    - If a dirty scene has an empty path / is Untitled, stop with `BLOCKED_DIRTY_UNTITLED_SCENE`.
    - Never start tests while any scene is dirty.
 3. Never call these while scene state is unknown:
-   - `run_tests`
-   - `open_scene`
-   - `save_all`
+   - `test run`
+   - `scene open`
+   - `editor save_all`
    - Enter Play Mode
    - Close or reload scenes
 4. Never invoke dialog-producing APIs in agent automation:
    - `EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo`
    - `EditorSceneManager.EnsureUntitledSceneHasBeenSaved`
    - `EditorUtility.DisplayDialog` or `DisplayDialogComplex`
-5. Start tests with `async_tests=true`. Poll `test_status` until completed, failed, cancelled, or timed out.
+5. Start tests with `--async-tests true`. Never pass `test run --save` unless the task explicitly permits saving scenes (it also writes the project's other unsaved assets). Poll `unity command test status` until completed, failed, cancelled, or timed out.
 6. If a test command times out:
    - Do not immediately retry it.
    - Check Unity for a modal dialog.
-   - Inspect `test_status`, Editor status, Console, and Editor.log.
+   - Inspect `unity command test status`, `unity command editor status`, `unity command console get --level error`, and Editor.log.
    - Confirm that no previous test run remains active.
-7. Never use `open_scene` to escape a dirty-scene condition. It may discard unsaved scene changes.
+7. Never use `scene open` (least of all with `--discard`) to escape a dirty-scene condition. It may discard unsaved scene changes.
 
 ## Unity Asset Persistence
 
@@ -191,25 +209,25 @@ For each changed asset:
 
 1. Run:
 
-   `unity command eval --code 'UnityEditor.AssetDatabase.Refresh();'`
+   `unity command script eval --code 'UnityEditor.AssetDatabase.Refresh();'`
 
 2. Re-serialize the specific changed asset:
 
-   `unity command eval --code 'UnityEditor.AssetDatabase.ForceReserializeAssets(new[] { "<asset-path>" }); UnityEditor.AssetDatabase.SaveAssets();'`
+   `unity command script eval --code 'UnityEditor.AssetDatabase.ForceReserializeAssets(new[] { "<asset-path>" }); UnityEditor.AssetDatabase.SaveAssets();'`
 
 Example:
 
-`unity command eval --code 'UnityEditor.AssetDatabase.ForceReserializeAssets(new[] { "Assets/Prefabs/Character.prefab" }); UnityEditor.AssetDatabase.SaveAssets();'`
+`unity command script eval --code 'UnityEditor.AssetDatabase.ForceReserializeAssets(new[] { "Assets/Prefabs/Character.prefab" }); UnityEditor.AssetDatabase.SaveAssets();'`
 
 Do NOT call `ForceReserializeAssets()` without an explicit asset-path collection unless project-wide reserialization is explicitly necessary.
 
-3. Check the Unity console for serialization/import errors.
+3. Check the Unity console for serialization/import errors (`unity command console get --level error`).
 
 The task is NOT complete merely because the YAML file was written to disk.
 
 ### Unity API asset mutations
 
-When modifying assets using `unity command eval`, save changes inside the same
+When modifying assets using `unity command script eval`, save changes inside the same
 Unity operation.
 
 For ScriptableObjects and normal asset objects:
@@ -259,22 +277,23 @@ A task that requires the user to focus Unity and press Save is incomplete.
 
 When using `unity command`:
 
-- ALWAYS use CLI parameters as `--parameter value`.
+- ALWAYS use CLI parameters as `--parameter value`, in kebab-case (`--async-tests`, not `--async_tests`).
+- ALWAYS call grouped command names (`unity command <group> <name>`, e.g. `scene list_open`). Old flat names (`list_open_scenes`, `run_tests`, `eval`) are deprecated and no longer resolve.
 - NEVER use `parameter=value`.
 - NEVER include the parameter name inside the parameter value.
 
 Wrong:
-`unity command get_animator_controller controller=Assets/Foo.controller`
+`unity command animation.animator get_controller controller=Assets/Foo.controller`
 
 Wrong:
-`unity command get_animator_controller --controller controller=Assets/Foo.controller`
+`unity command animation.animator get_controller --controller controller=Assets/Foo.controller`
 
 Correct:
-`unity command get_animator_controller --controller "Assets/Foo.controller"`
+`unity command animation.animator get_controller --controller "Assets/Foo.controller"`
 
 For ObjectRef parameters, prefer explicit JSON whenever an asset is being referenced:
 
-`unity command get_animator_controller --controller '{"path":"Assets/Foo.controller"}'`
+`unity command animation.animator get_controller --controller '{"path":"Assets/Foo.controller"}'`
 
 For scene objects use:
 
@@ -282,7 +301,7 @@ For scene objects use:
 
 Before using an unfamiliar Unity Pipeline command, inspect the registered command schema with:
 
-`unity command`
+`unity command` (groups) and `unity command <group>` (commands and parameters)
 
 Do not guess parameter names or CLI syntax.
 

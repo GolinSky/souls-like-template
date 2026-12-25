@@ -1,3 +1,19 @@
+---
+title: Antigravity Obsidian No Manual Start Plan
+type: archive
+domains:
+  - tooling
+status: superseded
+authority: historical
+updated: 2026-12-15
+aliases:
+  - ANTIGRAVITY_OBSIDIAN_NO_MANUAL_START_PLAN
+tags: []
+---
+
+> [!note] Historical
+> Moved into the vault on 2026-12-15 from: Repository root `ANTIGRAVITY_OBSIDIAN_NO_MANUAL_START_PLAN.md`; its MCPVault decision is now live as `soulslike-vault` ([[Knowledge/Guides/Tooling/MCP Setup]]). Do not use it as current guidance.
+
 # Antigravity + Obsidian: no manual Obsidian startup
 
 **Target:** Windows 11, local Antigravity agent.  

@@ -1,0 +1,190 @@
+---
+title: Clean Architecture Refactor Waves
+type: plan
+domains:
+  - architecture
+  - project-structure
+  - character
+  - enemy
+  - ui
+status: ready
+authority: advisory
+updated: 2026-12-15
+aliases:
+  - Refactor Waves
+tags:
+  - work/plan
+---
+
+# Clean Architecture Refactor Waves
+
+## Plan Contract
+
+### Goal
+
+Move `Assets/Scripts` (391 production files) from today's layer-first tree (`Components`, `Entities`, `Services`, `Ui`, …) to a feature-first tree with one-way module rules enforced by a test, in small waves. **Game behaviour stays identical** except the behaviour changes listed in W8, each approved and committed alone.
+
+### Source Research and Decisions
+
+- Method ported from Empire at War's finished refactor (`EmpireAtWarDocumentation/TODOs/Refactoring/Clean_Architecture_Refactor_Waves.md`, waves W0–W10) via [[Work/Plans/Vault Restructure and Engineering Guidance Migration]] Phase 7.
+- Rules this plan applies: [[Knowledge/Rules/Code Rules]], [[Knowledge/Rules/Clean Architecture Checklist]], [[Knowledge/Rules/Runtime State Safety]], [[Knowledge/Architecture/VContainer Lifecycle]], [[Knowledge/Guides/Performance/Hot Path Protection]], [[Knowledge/Guides/Testing/Test Guidelines]].
+- Live facts (2026-12-15):
+  - 391 production `.cs` files; largest: `EnemyController` 1,270 lines, `Character` 1,065, `MovementComponent` 960, `EnemyActionExecutor` 792, `CameraService` 779.
+  - One runtime assembly besides `Assembly-CSharp`: `SoulsLike.Character.Runtime` (10 files, `noEngineReferences: true`, no references). Its `rootNamespace` is `SoulsLike.Entities.Character.Runtime`.
+  - VContainer is named in 65 files outside `Services/VContainer`; only 6 name `IObjectResolver` / `LifetimeScope` / `IContainerBuilder` (`CharacterFactory`, `EnemyFactory`, `BaseFactory`, `UiFactory`, `EntityRegistrationExt`, `VContainerExt`).
+  - Namespaces do not follow folders: `Components/*` use `SoulsLike.Entities.Character.Components.*`; `Ui/System` uses `System.Ui`; `Ui/Base` uses `UI.Base`; five scopes and others use bare `SoulsLike`; `Utilities/Timer` uses `Prospector.Utility.Timer`.
+  - `Mono.Cecil` 1.11.5 is already present as a package dependency (no new package needed for W0).
+  - No jobs, Burst or pools exist; hot paths are listed in [[Knowledge/Guides/Performance/Hot Path Protection]].
+- Reconciliation with existing plans (read in full 2026-12-15; source spot-checked):
+
+| Plan | State | Role here |
+|---|---|---|
+| [[Work/Plans/Character Clean Architecture]] (Option A) | in-progress; all 5 phases done; Play Mode gameplay review open | **Baseline.** Its pure `SoulsLike.Character.Runtime` and `Services/PlayerSession` stay. Finish its review before W2. Its "no artificial classes" rule bounds W6. |
+| [[Work/Plans/Character Factory DI Refactor]] | in-progress; implemented, boxes unchecked; runtime validation open | **Prerequisite.** Validate in game, then close before W0. |
+| [[Work/Plans/Enemy Factory DI Refactor]] | in-progress; implemented, boxes unchecked; Play Mode gates open | **Prerequisite.** Same as above. W4/W5 keep `IEnemyDespawnHandler` (Enemy) ← `EnemyDespawnHandler` (Composition) direction. |
+| [[History/Superseded/Plans/Character Architecture and Readability Improvement]] | draft; phases 2, 3, 5 done by Option A | **Superseded** by Option A; phase 1 (ownership map) → W0-f, phase 4 (`Character.cs` navigation) → W6. |
+| [[Work/Plans/Character Clean Architecture with Separate Domain and Application]] (Option B) | draft; "not selected" by Option A | **Optional input to W10** only if the user re-selects it. Not a prerequisite. |
+| [[History/Superseded/Plans/Project Organization Remediation Plan]] | draft; asset and prefab moves largely done, script moves open | **Superseded for scripts**: its type-first targets contradict W4. Remaining asset items (`Settings/Enemy`, `Settings/Items`, root `Assets/Editor/Automation`, `Assets/Prototypes`) → W2. Spec rewrite → W9. |
+| [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] | draft; behaviour-only | **W8** (four fade, scene-request and spawn issues). May run earlier only if it touches no file a structural wave moves. |
+
+### Assumptions and Non-Goals
+
+- Agents never enter Play Mode. In-game checks go to [[Work/User Acceptance Queue]] at wave end.
+- Serialized field names, Addressables keys, `AssetMappingData` keys, animator state and parameter names, and save keys never change in structural waves.
+- No new runtime assemblies before W10. No networking, jobs or Burst work.
+- Not a redesign of any system: W6 splits only where a class serves more than one actor.
+
+### Success Criteria
+
+- `DependencyDirectionTests` passes with an exception list that only shrank since W0.
+- Every production type sits in the folder and namespace of its module (table below); `EveryProductionType_HasAModule` passes.
+- Each wave's related Edit Mode fixtures pass; each wave's user checks are cleared.
+- [[Knowledge/Architecture/Project Organization]] describes the feature-first tree and moves to `current`.
+
+## Target Module Map
+
+Proposal; open question 1 confirms it before W0.
+
+```text
+Assets/Scripts/
+├── Core/          Model, Data, IObserver, Timer, Extensions (non-VContainer), EditorSerialization, IdGeneration
+├── Gameplay/
+│   ├── Entities/  BaseEntity: IEntity, ViewEntity, EntityLocator, shared entity contracts
+│   ├── Character/ Character, PlayerController, PlayerSession, Runtime/ (SoulsLike.Character.Runtime)
+│   ├── Enemy/     EnemyController, perception, selector, executor, spawning, catalog
+│   ├── Combat/    hit resolution, defense, criticals, Health, Attack, Targeting
+│   ├── Movement/  MovementComponent, ground probes
+│   ├── Animation/ AnimatorComponent, animator parameters, state behaviours
+│   ├── Equipment/ Equipment, Inventory, Items
+│   └── World/     Interactions, Grace, Ladder, Elevator, Travel, Spawn
+├── Ui/            Base, one folder per screen, UiService, popups, fade
+├── Platform/      Assets, Audio, Camera, Input, Save, Storage, Scenes, Settings, Layer, Navigation, Rendering, Coroutines, PreviewRender
+├── Flow/          Scene entry points: CoreGameOrchestrator, GameOrchestrator, MainMenuOrchestrator
+├── Composition/   Scopes, installers, factories (Character, Enemy, Ui, Base), VContainer extensions
+├── Editor/        Editor tools and Edit Mode tests
+└── Tests/         Runtime-assembly test suites
+```
+
+Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example `SoulsLike.Gameplay.Enemy`, `SoulsLike.Platform.Save`).
+
+### Module Rules
+
+`DependencyDirectionTests` reads compiled IL (method bodies and generic method arguments included) against `DependencyModules.txt`:
+
+| Rule | Statement |
+|---|---|
+| R1 | `Core` names no other project module. |
+| R2 | Only `Composition` names `Composition` types. |
+| R3 | `Gameplay` names no `Ui`, `Flow`, `Platform/Save` or `Platform/Storage` type. Gameplay owns the interface; the outer module implements it. |
+| R4 | `Platform` names no `Ui`, `Flow` or `Gameplay` type. |
+| R5 | Only `Composition` and `Flow` name `Flow` types. |
+| R6 | Outside `Composition`, VContainer appears only as entry-point interfaces (`VContainer.Unity` `IInitializable`, `IStartable`, `I*Tickable`) and `[Inject]`. `IObjectResolver`, `LifetimeScope`, `IContainerBuilder` only in `Composition`. |
+| R7 | Types deriving `Model` name no `UnityEngine` type. |
+
+- Allowed: anything → `Core`; `Gameplay` → `Platform` (except Save/Storage); `Ui` → `Gameplay`, `Platform`; `Flow` → `Gameplay`, `Ui`, `Platform`.
+- Already compiler-enforced: `SoulsLike.Character.Runtime` references nothing and no engine.
+- `DependencyExceptions.txt` only shrinks. A change that needs a new line stops and asks the user.
+
+## Rules for Every Wave
+
+- A commit is move / rename / delete only, or exactly one behaviour change. Never both.
+- Every commit compiles (`unity command script recompile` → `script recompile_status`). The branch is never left uncompilable.
+- Moves go through Unity so `.meta` GUIDs survive (`AssetDatabase.MoveAsset`, batch builder via `unity command script run`). Symbol renames go through Serena `rename_symbol`; then grep `#if` branches, `.md`, `.json` and `.asset` text.
+- Rename hazards to check per rename: `AssetMappingData` UI keys resolved by class name (21 `CreateUi<T>` sites), Addressables keys built with `nameof`, animator state names used in code, `[SerializeReference]` types (`[MovedFrom]`), `SoulsLike.Character.Runtime` `rootNamespace`, editor tools that find types by name.
+- Units in [[Knowledge/Guides/Performance/Hot Path Protection]] follow its guard rails.
+- **Speed rules:** per step edit → recompile → fix → commit, no tests. Once per wave: `Tools/Tests/Run-EditModeTests.ps1` on the wave's fixtures + `DependencyDirectionTests`; fix failures in follow-up commits. One evidence block per wave (commit range, pass counts, open user checks).
+- Test edits ride in the same commit as the code they follow.
+- After each wave: tick its box, add the evidence block, queue user checks.
+
+## Execution Plan
+
+### Before W0 (user)
+
+- [ ] Close the prerequisites: in-game validation of [[Work/Plans/Character Factory DI Refactor]] and [[Work/Plans/Enemy Factory DI Refactor]] (spawn on NavMesh, activation order, two enemies isolated), and the Play Mode review of [[Work/Plans/Character Clean Architecture]]. Then tick their boxes and close them.
+- [ ] Commit or shelve the current uncommitted branch work (`fix/character-architecture`), so W0 starts from a clean, compiling commit and a fresh Graphify build.
+- [x] Decide open questions 1–4. Approved by the user on 2026-12-15 with all defaults (see Decisions).
+
+### Waves
+
+- [ ] **W0 — Safety net** (tests and tooling only; no production change)
+  - W0-a `DependencyDirectionTests` in `Editor/Tests/Architecture/`: Cecil IL reader, source type scanner (every type declaration per file), `DependencyModules.txt` (folder prefix → module, today's folders mapped to target modules), `DependencyExceptions.txt` generated from the first run, failing on new and on stale entries. Writes `Logs/DependencyCheck/summary.txt`.
+  - W0-b Rename-safety tests at the real load sites: every `CreateUi<T>` type resolves through `AssetMappingData` to a prefab whose root carries `T`; every `nameof`-keyed Addressables load resolves; every `[SerializeReference]` entry resolves.
+  - W0-c Characterization: per-scope snapshot of registered entry points (`ProjectScope`, `CoreScope`, `CharacterScopeInstaller`, `EnemyScopeInstaller`); character and enemy prefab wiring.
+  - W0-d Port `Tools/Refactor` (bulk folder / namespace / using moves through Unity) from Empire at War, adapted to this tree.
+  - W0-e Test hygiene: fix `EnemyCatalogTests` exact count ([[Knowledge/Guides/Testing/Test Guidelines]]).
+  - W0-f Ownership map per class (Readability plan phase 1) as `Research/Refactor Ownership Map.md`, from Graphify + Serena.
+  - Verify: new fixtures pass; first exception count recorded. User: nothing.
+- [ ] **W1 — Dead code** (delete only). Serena reference checks + Graphify orphans; each deletion confirmed unused by source, prefabs and scenes. Verify: compile; W0 fixtures. User: one play session of the main route.
+- [ ] **W2 — Core, Composition and assets** (move only). `Model/`, `Utilities/`, `Services/IdGeneration` → `Core/`; `Services/VContainer`, `Services/Factory`, `CharacterFactory`, `EnemyFactory`, `UiFactory`, `EntityRegistrationExt`, `VContainerExt` → `Composition/`. Remaining asset items from the Project Organization plan: `Settings/Enemy`, `Settings/Items` → `Settings/Data/`; `Assets/Editor/Automation` → `Scripts/Editor/Automation`; decide `Assets/Prototypes`. Verify: VContainer scope tests; dependency test. User: boot to main menu, load `DefaultLocation`.
+- [ ] **W3 — Renames in place** (rename only). Namespaces `System.Ui`, `UI.Base`, bare `SoulsLike`, `Prospector.Utility.Timer`, `SoulsLike.Entities.Character.Components.*` → their target module names; asmdef `rootNamespace` aligned. Type renames only where the role word is wrong ([[Knowledge/Rules/Code Rules]] → Naming). Verify: W0-b rename-safety tests. User: open every menu screen once.
+- [ ] **W4 — Feature folders** (move only, one feature per commit): Gameplay/Entities → Character → Enemy → Combat → Movement → Animation → Equipment → World → Ui → Platform → Flow. Verify per wave end: all related fixtures + dependency test. User: main route, one enemy fight, ladder, elevator, grace rest, inventory.
+- [ ] **W5 — Contracts** (signatures, no behaviour change): consumer-owned interfaces at module boundaries; move each interface to the module that calls it; shrink the exception list.
+  - Character simplification step 1 — one input struct: `PlayerInputReader.Read` / `ReadMovementOnly` return `CharacterInputFrame`; `PlayerSessionCoordinator.Submit` takes it directly; delete `PlayerSessionInput` and the 18-field copy. Verify: `CharacterActionStateMachineTests`, `CharacterScopeInstallerTests`.
+  - Character simplification step 4 — drop `IPlayerSession` (one implementation; network seam not needed yet): `PlayerController` depends on `PlayerSessionCoordinator`; update the `CharacterScopeInstaller` registration and `CharacterScopeInstallerTests` (asserts the `IPlayerSession` registration). Reintroduce an interface when a second controller (network, AI) exists.
+- [ ] **W6 — Class splits** (one class per step, structure only, only where a class serves two actors): `EnemyController` (goal owners per [[Knowledge/Rules/Enemy AI Change Rules]] rule 3), `Character` (navigation per Readability phase 4), `MovementComponent`, `CameraService`. Respect Option A's "no artificial classes".
+- [ ] **W7 — Dedupe** (move only): helpers and rules that exist twice and already agree.
+  - Character simplification step 2 — fold `CharacterActorTick` into `PlayerSessionCoordinator`: the session keeps the pending `CharacterInput` and runs the actor in its own `IPostTickable.PostTick`, so the actor still runs in the PostTick phase. Delete `CharacterActorTick` and its `CharacterScopeInstaller` registration. Keep the PostTick gates unchanged in this step (they move in W8). Verify: `CharacterScopeInstallerTests`, `CharacterActionStateMachineTests`; [[Knowledge/Guides/Performance/Hot Path Protection]] H1/H2 guard rails.
+- [ ] **W8 — Behaviour changes** (one per commit, each user-approved and accepted in game):
+  - The four issues of [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]].
+  - `UiFactory` child-scope leak; factory cleanup on failed creation ([[Knowledge/Architecture/VContainer Lifecycle]] → Edge Cases).
+  - Pause- and save-aware game clock replacing gameplay `Time.time` ([[Knowledge/Rules/Code Rules]] → Time).
+  - Empty `catch` in `Editor/LocationBakeTool.cs`; missing `IDisposable` on three UI controllers.
+  - Character simplification step 3 — one gameplay-input gate: `PlayerSessionCoordinator` decides once per frame (alive, input blocked unless on a ladder, Idle or Paused; Paused → movement only, nothing on a ladder). Remove the re-check from the folded PostTick step and the `IsPaused` / `CanReadGameplayInput` branching from `PlayerController.Tick`. Behaviour risk: the gate is no longer re-evaluated between Tick and PostTick (death, pause or input block arriving in that window). User check: pause and unpause mid-attack and mid-roll, die during an attack, pause while on a ladder.
+- [ ] **W9 — Rules and docs**: rewrite [[Knowledge/Architecture/Project Organization]] feature-first and mark it `current`; add the module map and R1–R7 to root `AGENTS.md`; register a `module-rules` context key; close superseded plans; update architecture notes' paths.
+- [ ] **W10 — Assemblies** (approved per module): add an `.asmdef` for a module only when its exception count is zero (likely first: `Core`, then `Gameplay/Enemy`). Option B's `Gameplay/Domain` assembly is decided here if the user re-selects it.
+
+## Risks and Rollback
+
+- **Serialized references break on moves** if a move bypasses Unity. Mitigation: Unity-aware moves only; W0-b tests; scene and prefab spot checks per wave.
+- **Addressables / UI keys resolved by class name** break on renames. Mitigation: W0-b; W3 runs those tests first.
+- **Overlap with uncommitted branch work** (`fix/character-architecture` changes `Character.cs`, `EnemyActionExecutor.cs`, `CharacterScopeInstaller.cs`, scenes). Mitigation: Before-W0 step.
+- **Exception list balloons** if the module map is wrong. Mitigation: open question 1; review the first-run counts before W1.
+- Rollback: each commit is single-purpose; revert by commit. A wave that cannot pass its tests is reverted as a range.
+
+## Validation
+
+- Edit Mode only, through `Tools/Tests/Run-EditModeTests.ps1` with `-TestName` / `-Assembly`; never the full suite unless the user asks.
+- Per wave: dependency test + the fixtures of every moved feature ([[Knowledge/Guides/Performance/Hot Path Protection]] → Guard Rails lists them for hot paths).
+- Play Mode coverage is always a user gate in [[Work/User Acceptance Queue]].
+
+## Execution Handoff
+
+- Context keys: `code-rules`, `clean-architecture`, `vcontainer-lifecycle`, `hot-paths`, `test-guidelines`, `unity-cli`, `unity-testing`, `enemy-ai-change`, `animation-code` (animator-related moves), `ui-code` (UI moves).
+- Files: all of `Assets/Scripts`; `Assets/Prefabs/View/VContainer/*.prefab` (scripts referenced by GUID, unaffected by moves done through Unity); `Assets/Settings/Data/AssetMappingData.asset`; root `AGENTS.md` (W9).
+- Unity asset implications: moves change `.cs` paths only; GUIDs must stay. Any `.asset` / `.prefab` edit follows root `AGENTS.md` → Unity Asset Persistence.
+- `ready` since 2026-12-15 (user approval). Execution still needs an explicit user request; start with the Before-W0 user steps.
+
+### Decisions (2026-12-15, user approved all defaults)
+
+1. Module map and R1–R7 accepted, with `Flow/` as its own module.
+2. One namespace per Gameplay feature (`SoulsLike.Gameplay.<Feature>`).
+3. Brace and member-order conventions apply only to files a wave touches; no formatting-only commit.
+4. [[History/Superseded/Plans/Character Architecture and Readability Improvement]] and [[History/Superseded/Plans/Project Organization Remediation Plan]] closed as superseded on approval.
+5. Character input path simplification approved (user, 2026-12-15): steps 1 and 4 in W5, step 2 in W7, step 3 in W8. Step 4 reverses [[Work/Plans/Character Clean Architecture]]'s "control seam" for future network control; `ICharacterActionExecutor` stays (the engine-free `SoulsLike.Character.Runtime` assembly needs it). Expected result: per-frame input path from seven steps to about four; `PlayerSessionInput`, `CharacterActorTick` and `IPlayerSession` removed; the gate checked once instead of three times.
+
+### Original Open Questions (default in brackets)
+
+1. Accept the target module map and R1–R7 above? [yes; `Flow/` as a separate module rather than folding orchestrators into `Composition`]
+2. One namespace per Gameplay feature (`SoulsLike.Gameplay.Enemy`) versus per folder? [per feature]
+3. Apply the brace and member-order conventions only to files a wave touches, or one formatting-only commit in W0? [only files touched]
+4. Close [[History/Superseded/Plans/Character Architecture and Readability Improvement]] and [[History/Superseded/Plans/Project Organization Remediation Plan]] as superseded now, or in W9? [now, after this plan is approved]

@@ -38,7 +38,7 @@ aliases:
 ### Active Runtime Controllers
 The live runtime controllers are:
 - `NoWeaponAnimator.controller`
-- `CharacterGreatSwordAnimator.controller`
+- `CharacterGreatSwordAnimator.overrideController` (overrides `CharacterBaseAnimator.controller`)
 - `CharacterGreatSwordLeftHandAnimator.controller`
 - `CharacterGreatSwordDualWieldAnimator.controller`
 

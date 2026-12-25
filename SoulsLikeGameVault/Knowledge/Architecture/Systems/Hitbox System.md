@@ -20,6 +20,9 @@ tags:
 > [!success] Validation status — mostly verified
 > Checked against live source on 2026-09-07 at `fcaf410d`. `MeleeHitboxController`, `ResolveMeleeHitCommand`, `CombatDefenseComponent`, combat relays, and the player/enemy state behaviours resolve. Revalidate when the combat result contract changes.
 
+> [!warning] Scoped update and remaining review
+> Defense ownership and recovery were updated on 2026-09-22 for [[History/Records/Combat Defense Model and Timers]]. Section 5's older cascade ordering needs review: live `ResolveMeleeHitCommand.Execute` evaluates parry before invulnerability. The refactor does not change that execution order; live source takes precedence.
+
 ## 1. Overview & Core Philosophy
 
 The **Hitbox and Combat Resolution System** in the Souls-like template provides a deterministic, decoupled combat framework for both the player Character and AI Enemies.
@@ -68,7 +71,9 @@ The architecture is built upon a fundamental architectural separation:
 |---|---|---|---|
 | `MeleeHitboxController` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/MeleeHitboxController.cs` | Trigger collider contact layer, debug visualizer, entity deduplication per attack instance. |
 | `ResolveMeleeHitCommand` | `SoulsLike.Entities.BaseEntity.EntityCommands` | `Assets/Scripts/Entities/BaseEntity/EntityCommands/ResolveMeleeHitCommand.cs` | Target-owned command executing the 8-step hit resolution cascade and calculating relative hit direction. |
-| `CombatDefenseComponent` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs` | Actor-lifetime state holding poise, stance, guard angles, parry windows, hyper armor, and critical eligibility. |
+| `CombatDefenseComponent` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs` | Unity/entity adapter for defense: guard-angle geometry, health gating, capability registration, and hit-result notification. |
+| `CombatDefenseModel` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseModel.cs` | Actor-owned mutable defense state, meter rules, and three explicitly clocked ITimer instances. |
+| `CombatDefenseData` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/CombatDefenseData.cs` | Per-prefab authored guard, poise, stance, and critical-opportunity values. |
 | `PlayerMeleeCombatRelay` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/PlayerMeleeCombatRelay.cs` | Player combat facade resolving equipped weapon runtime, assembling `MeleeAttackData`, opening/closing hitboxes, and handling attacker recoil. |
 | `PlayerMeleeAttackStateBehaviour` | `SoulsLike.Entities.Combat` | `Assets/Scripts/Entities/Combat/PlayerMeleeAttackStateBehaviour.cs` | Animator SMB driving player active hitbox windows, attack SFX timings, and hyper-armor poise bonuses. |
 | `EnemyActionExecutor` | `SoulsLike.Entities.Enemy` | `Assets/Scripts/Entities/Enemy/EnemyActionExecutor.cs` | Enemy combat controller driving action phases (Windup, Active, Recovery), combos, hitbox lifecycle, and hit reactions. |
@@ -223,11 +228,11 @@ Reaction names describe **where the attack originated**, while root-motion displ
 
 ## 7. Combat Defense Meters & Recovery Rules
 
-All defensive meters and runtime combat states are centralized in `CombatDefenseComponent`:
+`CombatDefenseData` owns the following defaults. The player and Erika enemy have separate data assets referenced by their prefabs. Each actor scope injects a new `CombatDefenseModel`, which owns its meters, flags, and timers; shared data assets contain no mutable runtime state.
 
 ```
 +-----------------------------------------------------------------------------+
-|                          CombatDefenseComponent                             |
+|                            CombatDefenseData                                |
 +-----------------------------------------------------------------------------+
 | [Guard]      guardAngle: 120 deg | guardBreakDuration: 1.5s                 |
 | [Poise]      maxPoise: 100       | recoveryRate: 25/s | delay: 1.0s         |
@@ -240,8 +245,8 @@ All defensive meters and runtime combat states are centralized in `CombatDefense
 
 - **Poise**:
   - Absorbs incoming `PoiseDamage`.
-  - Taking poise damage starts the `poiseRecoveryDelayRemaining` countdown (1.0s).
-  - When the delay expires, poise recovers linearly at `poiseRecoveryPerSecond` (25/s) up to `maxPoise`.
+  - Taking positive poise damage starts the model's poise-delay `ITimer` (1.0s).
+  - Recovery starts on the tick after the delay expires, then increases linearly at `poiseRecoveryPerSecond` (25/s) up to `maxPoise`.
   - When broken, poise resets immediately to `maxPoise` after triggering stagger.
 - **Hyper Armor**:
   - Activated during designated animation frames via `PlayerMeleeAttackStateBehaviour` or `EnemyActionStateBehaviour`.
@@ -249,12 +254,14 @@ All defensive meters and runtime combat states are centralized in `CombatDefense
 - **Stance**:
   - Depleted by `StanceDamage`.
   - Does not suffer a delay timer; recovers linearly at `stanceRecoveryPerSecond` (10/s) when not in critical opportunity.
-  - Reaching 0 triggers `StanceBroken` and starts the 2.0s `criticalOpportunityRemaining` window.
+  - Reaching 0 from positive damage triggers `StanceBroken` and starts the 2.0s critical-opportunity `ITimer`.
   - Implementation verified on 2026-09-09 with focused Edit Mode coverage for independent recovery and critical-opportunity suppression.
 - **Critical Opportunity**:
   - Opened by: **Parry Success** (on attacker), **Guard Break** (on defender), or **Stance Break** (on defender).
   - Lasts for `criticalOpportunityDurationSeconds` (2.0s).
   - Automatically resets stance to `maxStance` when the opportunity window expires or when a critical completes.
+
+Guard break and poise delay share a model clock advanced by accepted recovery ticks. Critical opportunity has a separate clock that advances only outside a critical action. Zero-time ticks and the component's dead-health gate advance neither clock. `ResetStance` clears the critical and guard timers while retaining the poise delay. Nonpositive meter damage is a no-op. The original `TimerFactory.ConstructTimer(delay)` continues to use Unity time; defense uses the clock-provider overload.
 
 ---
 
@@ -324,7 +331,7 @@ Presentation reacts to the resolved outcome; it never decides gameplay:
 3. Reference `MeleeHitboxController` in `WeaponRuntime.meleeHitbox`.
 
 ### 10.2 Attack Animation States (Player)
-On each attack state inside `CharacterGreatSwordAnimator.controller`:
+On each attack state inside `CharacterBaseAnimator.controller`:
 1. Attach `PlayerMeleeAttackStateBehaviour`:
    - `actionId`: Select the matching `CharacterActionId` (e.g. `LightAttack`, `HeavyAttack`).
    - `activeStart`: Normalized start time for hitbox trigger (e.g. `0.15`).
@@ -377,7 +384,7 @@ On the Shield Parry animation state:
 | Symptom | Probable Cause | Verification Step |
 |---|---|---|
 | Weapon hits same enemy multiple times in one swing | Missing `_hitEntityIds.Contains` check or `_attackInstanceId` not incremented on open | Verify `MeleeHitboxController.Open()` increments `_attackInstanceId` and clears `_hitEntityIds`. |
-| Block does not trigger; damage penetrates shield | Attacker outside guard angle cone, or `CanBeBlocked == false` in `MeleeAttackData` | Check `guardAngle` on `CombatDefenseComponent` (default 120°) and verify `CombatProfile.LightCanBeBlocked`. |
+| Block does not trigger; damage penetrates shield | Attacker outside guard angle cone, or `CanBeBlocked == false` in `MeleeAttackData` | Check `guardAngle` on the prefab's `CombatDefenseData` asset (default 120°) and verify `CombatProfile.LightCanBeBlocked`. |
 | Parry fails during active shield animation | Contact occurred outside `activeStart` - `activeEnd` normalized range | Inspect `ParryWindowStateBehaviour` normalized values on the Parry state. |
 | Backstab does not trigger when standing behind enemy | Attacker was moving/attacking (neutral timer < 0.1s), buffered attack used, or target in action/reaction | Check `CriticalAttackController.IsBackstabEligible` and ensure attack is a fresh light attack press from Neutral. |
 | Enemy slides / teleports during hit reaction | Animator using `inPlace` clip instead of root-motion clip, or dual procedural displacement | Ensure all reaction clips in the Animator Controller are from non-`inPlace` FBX assets. |

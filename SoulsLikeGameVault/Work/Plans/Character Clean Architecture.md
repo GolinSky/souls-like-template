@@ -27,7 +27,7 @@ Make the third-person Character reusable with local or future network control. K
 
 ### Source Research and Decisions
 
-Based on [[Work/Plans/Character Architecture and Readability Improvement]] and all six concerns in [[Work/Issues/Character Aggregate Architecture and Readability]]; the issue stays open. Replace the earlier controller-to-Character restoration call with a session boundary.
+Based on [[History/Superseded/Plans/Character Architecture and Readability Improvement]] and all six concerns in [[Work/Issues/Character Aggregate Architecture and Readability]]; the issue stays open. Replace the earlier controller-to-Character restoration call with a session boundary.
 
 Source checked at `509f9d27`, 2026-09-22: Character is a MonoBehaviour facade, Entity a separate scoped service. The current runtime assembly and action/input DTOs still depend on Unity.
 
@@ -38,6 +38,7 @@ Apply Martin's inward dependencies, policy/use-case separation, humble adapters,
 - Preserve gameplay, action priority, one-slot/one-second buffering, animation timing, serialized fields and asset GUIDs.
 - Keep `Entity`, `EntityLocator`, scoped identity, registration and target-owned commands unchanged. “Domain entities” in Martin's terminology do not mean replacing this project's `Entity`.
 - Prepare a control seam; do not implement networking, prediction, replication or multiplayer spawning. Reuse alone does not guarantee deterministic networking.
+  - Revised 2026-12-15 (user): the `IPlayerSession` seam, `PlayerSessionInput` and `CharacterActorTick` are scheduled for removal as simplification in [[Work/Plans/Clean Architecture Refactor Waves]] (Decisions 5). Reintroduce a session interface when a second controller exists.
 - Preserve the user-closed animation correlation/recovery decisions recorded in [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]]. No new tokens, watchdogs or recovery framework.
 - Coordinate registration changes with [[Work/Plans/Character Factory DI Refactor]]; preserve its existing scope topology and outstanding runtime validation.
 

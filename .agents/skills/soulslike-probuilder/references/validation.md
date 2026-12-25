@@ -5,7 +5,7 @@ request. Compilation and generated-asset import/persistence inspection are
 implementation checks, not evidence that regression tests passed.
 
 For later authorized validation, inspect every loaded scene with
-`list_open_scenes` or `assert_test_ready` before a scene reload or test. A dirty
+`unity command scene list_open` or `unity command assert_test_ready` before a scene reload or test. A dirty
 untitled scene blocks the operation; never open another scene to escape it.
 Follow the repository's asynchronous and time-boxed test protocol for Edit Mode.
 Normal validation does not run Play Mode tests.

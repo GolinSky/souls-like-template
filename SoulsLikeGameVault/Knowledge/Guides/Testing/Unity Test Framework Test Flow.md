@@ -6,9 +6,9 @@ domains:
   - tooling
 status: current
 authority: required
-verified: 2026-09-11
+verified: 2026-12-15
 source_commit: eb067e69
-updated: 2026-09-11
+updated: 2026-12-15
 context_keys:
   - unity-testing
 aliases:
@@ -22,12 +22,12 @@ Use the **Unity Test Framework (UTF)** to verify Unity C# behavior and regressio
 
 ## Package and Integration
 
-Verified on 2026-09-11 with Unity **6000.3.11f1**, UTF **1.6.0**, `com.unity.pipeline` **0.5.0-exp.1**, and official `unity` CLI **1.0.0-beta.6**.
+Verified on 2026-12-15 with Unity **6000.4.7f1**, UTF **1.6.0**, `com.unity.pipeline` **1.1.0**, and official `unity` CLI **1.3.0**. Command names are grouped and parameters are kebab-case; see [[Knowledge/Guides/Tooling/Unity Pipeline CLI]].
 
 - `Packages/manifest.json` declares `"com.unity.test-framework": "1.6.0"` directly.
 - `Packages/packages-lock.json` resolves UTF 1.6.0 at depth 0. UPM reports its source as `BuiltIn`; this is expected for this Editor.
 - UTF was already available through `com.unity.feature.development`. Making the same version direct makes the testing dependency explicit without upgrading it.
-- Use the existing Pipeline commands: `list_tests`, `run_tests`, `test_status`, and `cancel_tests`, alongside project preflight commands `assert_test_ready` / `list_open_scenes`. No additional test server is needed.
+- Use the existing Pipeline commands: `test list`, `test run`, `test status`, and `test cancel`, alongside the preflight commands `assert_test_ready` (project command) / `scene list_open`. No additional test server is needed.
 - Future package changes go through Unity Package Manager / the official CLI. Inspect the resolved state first, preserve a working compatible version, and do not edit `Library/PackageCache`.
 
 The package versions and command schemas above are an observed baseline. Recheck live state when they change.
@@ -74,17 +74,17 @@ The flow is **discover → inspect Editor and scenes → select tests → run as
 ```powershell
 unity status --json
 unity command --json
-unity command editor_status --json
-unity command list_open_scenes --json
+unity command editor status --json
+unity command scene list_open --json
 ```
 
-Wait until compilation and domain reload are finished and Play Mode is stopped. Inspect **every** scene; all must have `isDirty=false`. Stop on a dirty scene. Report a dirty Untitled scene as `BLOCKED_DIRTY_UNTITLED_SCENE` under the project safety policy. Save a named scene only when the assignment explicitly permits saving it, then inspect again. Never use `open_scene`, `save_all`, a dialog, or scene reload to bypass this condition.
+Wait until compilation and domain reload are finished and Play Mode is stopped. Inspect **every** scene; all must have `isDirty=false`. Stop on a dirty scene. Report a dirty Untitled scene as `BLOCKED_DIRTY_UNTITLED_SCENE` under the project safety policy. Save a named scene only when the assignment explicitly permits saving it, then inspect again. Never use `scene open`, `editor save_all`, a dialog, or scene reload to bypass this condition.
 
 After the clean-scene preflight:
 
 ```powershell
-unity command test_status --json
-unity command list_tests --mode editor --json
+unity command test status --detail summary --json
+unity command test list --mode editor --json
 ```
 
 Confirm no previous run remains active. Discover the selected fixture or assembly and inspect its source for safety. A missing fixture is a discovery/configuration problem, not a pass.
@@ -100,17 +100,17 @@ unity command assert_test_ready --json
 Only after it succeeds, run the selected group. Replace the filter with a name observed in discovery:
 
 ```powershell
-unity command run_tests --mode editor --filter "SoulsLike.Editor.Tests.Elevator.ElevatorMotionTests" --filter_type testName --async_tests true --timeout 120 --json
+unity command test run --mode editor --filter "SoulsLike.Editor.Tests.Elevator.ElevatorMotionTests" --filter-type TestName --async-tests true --timeout 120 --json
 ```
 
-The current bridge uses `editor` for Edit Mode. Its unsafe-for-normal-validation defaults are `mode=all` and synchronous execution; always supply the explicit parameters above. `filter_type` also supports `assembly` and `category`. The schema describes the name filter as a case-insensitive partial match, so confirm that the reported executed tests match the intended scope.
+The bridge uses `editor` for Edit Mode. In 1.1.0 the defaults are `--mode editor` and synchronous execution; still supply every parameter above explicitly. `--filter-type` also supports `Assembly` and `Category`. Never add `--save` unless the task permits saving scenes: it also writes the project's other unsaved assets. The schema describes the name filter as a case-insensitive partial match, so confirm that the reported executed tests match the intended scope.
 
-Set the expected budget for the selected group; **120 seconds is an example budget**, not permission to broaden the run. **The installed Pipeline 0.5.0-exp.1 async runner does not enforce `--timeout`.** Its `PipelineTestRunner.ExecuteAsyncMode` receives `timeoutSeconds` but does not use it. The caller must track wall-clock time and request cancellation at the deadline; the argument alone will not stop this run.
+Set the expected budget for the selected group; **120 seconds is an example budget**, not permission to broaden the run. **The installed Pipeline 1.1.0 async runner does not enforce `--timeout`.** `PipelineTestRunner` passes the timeout only to its synchronous path; `ExecuteAsyncMode` never receives it (checked in the package source, 2026-12-15). The caller must track wall-clock time and request cancellation at the deadline; the argument alone will not stop this run.
 
 ### 3. Poll and inspect
 
 ```powershell
-unity command test_status --json
+unity command test status --detail failures --json
 ```
 
 Poll at short bounded intervals until completion. The CLI may return `data.result` as a JSON-encoded string; parse it before evaluating test state. A top-level `success=true` means that the request succeeded, not that the tests passed.
@@ -120,18 +120,18 @@ Require an actual completed outcome, a nonzero executed selection, no failed tes
 Finish by checking:
 
 ```powershell
-unity command editor_status --json
-unity command list_open_scenes --json
-unity command console --level error --tail 30 --json
+unity command editor status --json
+unity command scene list_open --json
+unity command console get --level error --tail 30 --json
 ```
 
 Confirm the runner is inactive and the Editor has stopped compiling, reloading, and playing. Report any changed scene state or relevant console error.
 
 ## Timeout and Recovery
 
-Enforce the assigned wall-clock budget while polling. For the current async bridge, `--timeout` is not enforced; caller-side monitoring and `cancel_tests` are the timeout control.
+Enforce the assigned wall-clock budget while polling. For the current async bridge, `--timeout` is not enforced; caller-side monitoring and `test cancel` are the timeout control.
 
-If the budget expires, inspect `test_status` and `editor_status`, request `cancel_tests` for the still-active run, and continue observing until no run remains active. Inspect Console and `Editor.log`, including evidence of a modal dialog. Do not open scenes, dismiss save dialogs automatically, launch another Editor against the open project, or retry blindly.
+If the budget expires, inspect `test status` and `editor status`, request `test cancel` for the still-active run, and continue observing until no run remains active. Inspect Console and `Editor.log`, including evidence of a modal dialog. Do not open scenes, dismiss save dialogs automatically, launch another Editor against the open project, or retry blindly.
 
 Cancellation is a request; verify that execution actually stopped. If the Editor is unresponsive or cancellation cannot be confirmed, report the active/unresolved state and required action. Never claim successful validation or start another test run while the previous run may still be active.
 

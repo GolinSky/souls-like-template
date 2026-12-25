@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "unity": {
+      "command": "unity",
+      "args": ["mcp", "--project-path", "."]
+    },
+    "serena": {
+      "type": "http",
+      "url": "http://127.0.0.1:9121/mcp"
+    },
+    "soulslike-vault": {
+      "command": "node",
+      "args": [
+        "C:/Users/golin/AppData/Local/AI-Tools/mcpvault/0.16.0/node_modules/@bitbonsai/mcpvault/dist/server.js",
+        "SoulsLikeGameVault"
+      ]
+    },
+    "graphify": {
+      "command": "uvx",
+      "args": [
+        "--from", "graphifyy[mcp]==0.9.125",
+        "graphify-mcp", "graphify-out/graph.json"
+      ],
+      "env": {
+        "GRAPHIFY_QUERY_LOG_DISABLE": "1"
+      }
+    },
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.1.3"],
+      "env": {
+        "BLENDER_HOST": "127.0.0.1",
+        "BLENDER_PORT": "9876",
+        "DISABLE_TELEMETRY": "true",
+        "BLENDER_MCP_SAFE_MODE": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

@@ -32,6 +32,17 @@ views:
       - status
       - updated
   - type: table
+    name: Awaiting Acceptance
+    filters:
+      and:
+        - status == "review"
+    order:
+      - file.name
+      - type
+      - domains
+      - acceptance
+      - updated
+  - type: table
     name: Open Issues
     filters:
       and:

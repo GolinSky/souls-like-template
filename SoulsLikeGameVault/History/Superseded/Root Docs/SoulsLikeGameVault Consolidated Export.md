@@ -1,3 +1,19 @@
+---
+title: SoulsLikeGameVault Consolidated Export
+type: archive
+domains:
+  - documentation
+status: superseded
+authority: historical
+updated: 2026-12-15
+aliases:
+  - SoulsLikeGameVault_Consolidated
+tags: []
+---
+
+> [!note] Historical
+> Moved into the vault on 2026-12-15 from: Repository root `SoulsLikeGameVault_Consolidated.md`. Do not use it as current guidance.
+
 # SoulsLikeGameVault — Consolidated Documentation & Architecture Reference
 
 > [!warning] Historical export

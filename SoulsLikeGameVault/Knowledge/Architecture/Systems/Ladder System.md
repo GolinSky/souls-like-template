@@ -1,4 +1,23 @@
-# Ladders
+---
+title: Ladder System
+type: architecture
+domains:
+  - ladder
+  - interaction
+  - animation
+status: needs-review
+authority: advisory
+updated: 2026-12-15
+aliases:
+  - Ladders
+tags:
+  - status/needs-review
+---
+
+> [!note] Needs review
+> Moved from `Documentation/Ladders.md` on 2026-12-15. `ViewEntity`, `LadderView`, `LadderClimber` and `LadderSystem` exist in source; prefab fields, animator layers and clip paths have not been checked in Unity.
+
+# Ladder System
 
 Ladders are traversal entities with two interactable endpoints. They use the same
 `IInteractable` discovery path as ground items and also register a `ViewEntity` and
