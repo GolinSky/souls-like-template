@@ -123,26 +123,6 @@ namespace SoulsLike.Gameplay.Enemy
                 && targeting.IsAlive;
         }
 
-        public bool HasLineOfSight(
-            Vector3 origin,
-            in TargetObservation target,
-            EnemyBehaviourProfile profile)
-        {
-            Vector3 eye = origin + Vector3.up * profile.EyeHeight;
-            if (!Physics.Linecast(
-                    eye,
-                    target.LockPoint,
-                    out RaycastHit hit,
-                    profile.LineOfSightMask,
-                    QueryTriggerInteraction.Ignore))
-            {
-                return true;
-            }
-
-            return _entityLocator.TryGetEntity(hit, out IEntity hitEntity)
-                && hitEntity.Id == target.EntityId;
-        }
-
         public bool RegisterStimulus(in EnemyStimulus stimulus)
         {
             return RegisterStimulus(stimulus, null);
