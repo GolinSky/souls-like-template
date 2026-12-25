@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Platform.Audio;
 
@@ -109,6 +110,19 @@ namespace SoulsLike.Platform.Settings
         public static bool AreEqual(ControlsSettingsData left, ControlsSettingsData right)
         {
             return left.BindingOverridesJson == right.BindingOverridesJson;
+        }
+
+        public static bool Contains(IReadOnlyList<DisplayModeData> modes, DisplayModeData candidate)
+        {
+            for (int index = 0; index < modes.Count; index++)
+            {
+                if (AreEqual(modes[index], candidate))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

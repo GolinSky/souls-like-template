@@ -301,7 +301,7 @@ namespace SoulsLike.Platform.Settings
             {
                 graphics.DisplayMode = SettingsDataUtility.Copy(modes[0]);
             }
-            else if (!ContainsDisplayMode(modes, graphics.DisplayMode))
+            else if (!SettingsDataUtility.Contains(modes, graphics.DisplayMode))
             {
                 graphics.DisplayMode = SettingsDataUtility.Copy(FindClosestDisplayMode(modes, graphics.DisplayMode));
             }
@@ -317,19 +317,6 @@ namespace SoulsLike.Platform.Settings
         {
             return candidate.WindowMode != baseline.WindowMode
                 || !SettingsDataUtility.AreEqual(candidate.DisplayMode, baseline.DisplayMode);
-        }
-
-        private static bool ContainsDisplayMode(IReadOnlyList<DisplayModeData> modes, DisplayModeData candidate)
-        {
-            for (int index = 0; index < modes.Count; index++)
-            {
-                if (SettingsDataUtility.AreEqual(modes[index], candidate))
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private static DisplayModeData FindClosestDisplayMode(

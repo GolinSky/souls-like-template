@@ -26,7 +26,7 @@ namespace SoulsLike.Platform.Settings
                     RefreshRateDenominator = resolution.refreshRateRatio.denominator
                 };
 
-                if (!Contains(modes, mode))
+                if (!SettingsDataUtility.Contains(modes, mode))
                 {
                     modes.Add(mode);
                 }
@@ -75,19 +75,6 @@ namespace SoulsLike.Platform.Settings
                 RefreshRateNumerator = resolution.refreshRateRatio.numerator,
                 RefreshRateDenominator = resolution.refreshRateRatio.denominator
             };
-        }
-
-        private static bool Contains(IReadOnlyList<DisplayModeData> modes, DisplayModeData candidate)
-        {
-            for (int index = 0; index < modes.Count; index++)
-            {
-                if (SettingsDataUtility.AreEqual(modes[index], candidate))
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private static int GetQualityLevel(string qualityLevelName)
