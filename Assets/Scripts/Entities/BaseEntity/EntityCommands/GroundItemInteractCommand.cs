@@ -5,7 +5,7 @@ using SoulsLike.Interactions;
 using SoulsLike.Items;
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class GroundItemInteractCommand : EntityCommand, IInteractableCommand
     {

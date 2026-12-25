@@ -3,7 +3,7 @@ using SoulsLike.Items;
 using SoulsLike.Ui.PlayerHud;
 using PlayerCharacter = SoulsLike.Entities.Character.Character;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class GroundItemCollectionCommand : EntityCommand
     {

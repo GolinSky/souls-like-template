@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using SoulsLike.Composition;
 using SoulsLike.Core;
-using SoulsLike.Entities.BaseEntity;
+using SoulsLike.Gameplay.Entities;
 using VContainer;
 
 namespace SoulsLike.Editor.Tests.DependencyInjection

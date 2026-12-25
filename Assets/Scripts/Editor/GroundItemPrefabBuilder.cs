@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SoulsLike.Entities.BaseEntity;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEditor;
 using UnityEngine;

@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Attack;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Movement;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;
 using VContainer;

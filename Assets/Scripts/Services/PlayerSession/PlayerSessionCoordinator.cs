@@ -1,10 +1,10 @@
 using System;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using SoulsLike.Items;
 using SoulsLike.Platform.Cameras;

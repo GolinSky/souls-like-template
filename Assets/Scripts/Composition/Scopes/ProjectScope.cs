@@ -1,6 +1,6 @@
 using SoulsLike.Core;
-using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Assets;
 using SoulsLike.Platform.Audio;
 using SoulsLike.Platform.Cameras;

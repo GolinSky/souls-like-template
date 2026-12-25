@@ -1,9 +1,8 @@
-using SoulsLike.Components.Visibility;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Targeting;
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class TargetingCommand : EntityCommand
     {

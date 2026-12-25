@@ -1,8 +1,7 @@
 using System;
-using SoulsLike.Entities.BaseEntity;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public abstract class EntityCommand : IEntityComponent, IInitializable, IDisposable
     {

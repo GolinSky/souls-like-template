@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.Combat;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
+using SoulsLike.Gameplay.Entities;
 using VContainer;
 
 namespace SoulsLike.Entities.Enemy

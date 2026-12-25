@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.BaseEntity;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Components.Visibility
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class VisibilityComponent : MonoBehaviour, IInitializable, IEntityComponent, IDisposable
     {

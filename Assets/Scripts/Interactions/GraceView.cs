@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.BaseEntity;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Layer;
 using SoulsLike.Services.Travel.Data;
 using UnityEngine;

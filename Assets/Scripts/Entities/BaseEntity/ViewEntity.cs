@@ -1,7 +1,7 @@
 using UnityEngine;
 using VContainer;
 
-namespace SoulsLike.Entities.BaseEntity
+namespace SoulsLike.Gameplay.Entities
 {
     /// <summary>
     /// will be added dynamically via installer to every entity unit GO

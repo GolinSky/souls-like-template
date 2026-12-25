@@ -1,7 +1,7 @@
 using SoulsLike.Entities.Elevator;
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class PlatformRideCommand : EntityCommand
     {

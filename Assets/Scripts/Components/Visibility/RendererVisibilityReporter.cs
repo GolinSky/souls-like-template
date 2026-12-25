@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Components.Visibility
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class RendererVisibilityReporter : MonoBehaviour
     {

@@ -1,6 +1,7 @@
 using System;
 using SoulsLike.Entities.Character.Runtime;
 using UnityEngine;
+using SoulsLike.Gameplay.Entities;
 using VContainer.Unity;
 
 namespace SoulsLike.Entities.Character.Components.Health

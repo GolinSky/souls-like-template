@@ -4,7 +4,7 @@ using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Enemy;
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class CriticalTargetCommand : EntityCommand
     {

@@ -1,7 +1,8 @@
 using UnityEngine;
+using SoulsLike.Entities.Character;
 using VContainer;
 
-namespace SoulsLike.Entities.Character.Components
+namespace SoulsLike.Gameplay.Entities
 {
     public interface IComponent
     {

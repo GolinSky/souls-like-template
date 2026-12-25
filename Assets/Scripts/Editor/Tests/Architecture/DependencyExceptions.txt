@@ -1,6 +1,6 @@
 # Known module-direction violations. One edge per line, sorted: From.Type -> To.Type  # rules; from module -> to module
 # The test fails on a violation not listed here and on a stale line. This list only shrinks.
-SoulsLike.Entities.BaseEntity.EntityCommands.GroundItemCollectionCommand -> SoulsLike.Ui.PlayerHud.PlayerHudUiController  # R3; Gameplay/Entities -> Ui/PlayerHud
+SoulsLike.Gameplay.Entities.GroundItemCollectionCommand -> SoulsLike.Ui.PlayerHud.PlayerHudUiController  # R3; Gameplay/Entities -> Ui/PlayerHud
 SoulsLike.Entities.Character.Character -> SoulsLike.Flow.CombatState  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Entities.Character.Character -> SoulsLike.Flow.ICombatStateNotifier  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Entities.Character.CharacterActorTick -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow
@@ -25,11 +25,11 @@ SoulsLike.Interactions.GraceSystem -> SoulsLike.Platform.Storage.IStorageRegistr
 SoulsLike.Platform.Audio.AmbienceSystem -> SoulsLike.Flow.CombatState  # R4,R5; Platform/Audio -> Flow
 SoulsLike.Platform.Audio.AmbienceSystem -> SoulsLike.Flow.ICombatStateNotifier  # R4,R5; Platform/Audio -> Flow
 SoulsLike.Platform.Audio.AmbienceSystem -> SoulsLike.Flow.ICombatStateObserver  # R4,R5; Platform/Audio -> Flow
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Entities.BaseEntity.EntityCommands.TargetingCommand  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Entities.BaseEntity.EntityCommands.TargetingSnapshot  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Entities.BaseEntity.EntityType  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Entities.BaseEntity.IEntity  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Entities.BaseEntity.IEntityLocator  # R4; Platform/Camera -> Gameplay/Entities
+SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.TargetingCommand  # R4; Platform/Camera -> Gameplay/Entities
+SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.TargetingSnapshot  # R4; Platform/Camera -> Gameplay/Entities
+SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.EntityType  # R4; Platform/Camera -> Gameplay/Entities
+SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntity  # R4; Platform/Camera -> Gameplay/Entities
+SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntityLocator  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Flow.CoreGameOrchestrator -> SoulsLike.Composition.CharacterFactory  # R2; Flow -> Composition
 SoulsLike.Platform.PreviewRender.IPreviewRenderService -> SoulsLike.Entities.Character.Components.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow

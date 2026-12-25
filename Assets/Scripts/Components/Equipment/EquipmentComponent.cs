@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using VContainer;
 using VContainer.Unity;

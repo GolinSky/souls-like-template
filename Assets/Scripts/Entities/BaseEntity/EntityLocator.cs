@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity
+namespace SoulsLike.Gameplay.Entities
 {
     public class EntityLocator : IEntityLocator
     {

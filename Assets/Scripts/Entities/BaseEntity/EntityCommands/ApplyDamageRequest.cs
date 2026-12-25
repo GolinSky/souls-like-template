@@ -2,7 +2,7 @@ using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Items;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public readonly struct ApplyDamageRequest
     {

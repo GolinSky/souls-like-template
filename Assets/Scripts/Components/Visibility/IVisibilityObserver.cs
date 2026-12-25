@@ -1,4 +1,4 @@
-namespace SoulsLike.Components.Visibility
+namespace SoulsLike.Gameplay.Entities
 {
     public interface IVisibilityObserver
     {

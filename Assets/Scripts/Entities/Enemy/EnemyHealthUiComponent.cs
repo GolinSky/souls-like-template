@@ -1,7 +1,7 @@
 using System;
-using SoulsLike.Components.Visibility;
 using SoulsLike.Entities.Character.Components.Health;
 using UnityEngine;
+using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;
 

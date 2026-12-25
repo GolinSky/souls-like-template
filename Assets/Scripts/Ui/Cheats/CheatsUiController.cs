@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Enemy;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using SoulsLike.Platform.Input;
 using SoulsLike.Services;

@@ -1,6 +1,7 @@
 using SoulsLike.Core;
 using UnityEngine;
 using UnityEngine.Audio;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Audio;
 using VContainer;
 

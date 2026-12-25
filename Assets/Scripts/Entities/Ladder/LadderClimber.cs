@@ -1,14 +1,13 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using PlayerCharacter = SoulsLike.Entities.Character.Character;
 using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;
 using VContainer;

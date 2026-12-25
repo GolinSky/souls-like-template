@@ -1,6 +1,6 @@
 using SoulsLike.Entities.Character.Components.Health;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public sealed class ApplyDamageCommand : EntityCommand
     {

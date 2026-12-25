@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.BaseEntity
+namespace SoulsLike.Gameplay.Entities
 {
     public interface IEntity
     {

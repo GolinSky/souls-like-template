@@ -1,5 +1,5 @@
 using SoulsLike.Core;
-using SoulsLike.Entities.BaseEntity;
+using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;
 

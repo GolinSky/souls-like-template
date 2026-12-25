@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public readonly struct TargetingSnapshot
     {

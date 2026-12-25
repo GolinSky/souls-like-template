@@ -1,5 +1,5 @@
-using SoulsLike.Entities.BaseEntity;
 using UnityEngine;
+using SoulsLike.Gameplay.Entities;
 using VContainer;
 
 namespace SoulsLike.Entities.Enemy

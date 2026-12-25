@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 using SoulsLike.Interactions;
 using UnityEngine;
 
-namespace SoulsLike.Entities.BaseEntity.EntityCommands
+namespace SoulsLike.Gameplay.Entities
 {
     public interface IInteractableCommand : IEntityComponent, IInteractable
     {

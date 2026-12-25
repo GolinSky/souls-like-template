@@ -1,5 +1,5 @@
 using System;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Services;
 using SoulsLike.Services.Targeting;

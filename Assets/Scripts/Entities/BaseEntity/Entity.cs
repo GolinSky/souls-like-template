@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.BaseEntity
+namespace SoulsLike.Gameplay.Entities
 {
     public class Entity : IEntity, IInitializable, IDisposable
     {

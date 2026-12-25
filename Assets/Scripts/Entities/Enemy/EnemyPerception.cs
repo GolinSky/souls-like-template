@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using UnityEngine;
+using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Entities.Enemy
 {

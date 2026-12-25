@@ -1,4 +1,5 @@
 using UnityEngine;
+using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Entities.Character.Components.Targeting
 {

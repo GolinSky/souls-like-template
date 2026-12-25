@@ -1,6 +1,4 @@
 using SoulsLike;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Attack;
@@ -13,6 +11,7 @@ using SoulsLike.Entities.Character.Input;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using SoulsLike.Items;
 using SoulsLike.Ui.Equipment;

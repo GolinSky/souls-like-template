@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Core;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;
 

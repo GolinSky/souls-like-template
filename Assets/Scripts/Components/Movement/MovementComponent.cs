@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Core;
+using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Entities.Character.Components.Movement
 {

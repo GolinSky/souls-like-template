@@ -1,7 +1,7 @@
 using System;
 using Unity.AI.Navigation;
-using SoulsLike.Entities.BaseEntity;
 using UnityEngine;
+using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Entities.Elevator
 {

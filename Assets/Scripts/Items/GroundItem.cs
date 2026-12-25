@@ -1,8 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Entities.BaseEntity.EntityCommands;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using UnityEngine;
 

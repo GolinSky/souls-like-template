@@ -1,6 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.BaseEntity;
+using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Entities.Elevator
 {

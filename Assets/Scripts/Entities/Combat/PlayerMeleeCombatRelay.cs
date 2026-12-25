@@ -1,8 +1,8 @@
 using System;
-using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Attack;
 using SoulsLike.Entities.Character.Components.Equipment;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;
 using UnityEngine.Audio;
