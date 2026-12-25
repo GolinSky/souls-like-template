@@ -92,7 +92,7 @@ All paths are under `Assets/Scripts`.
 | `DependencyRules.cs` | R1–R7 as code. |
 
 - **The exception list only shrinks.** A new violation fails the test, and so does a line that no longer applies. Fix the reference instead of adding a line; adding one needs the user's approval.
-- 8 exceptions are left: preview render → `AnimatorComponent` (2, R4), and models that use `UnityEngine` (6, R7).
+- 5 exceptions are left, all R7: `CombatDefenseModel`, `HealthModel` and `MovementModel` (3) use `UnityEngine` types.
 - After a rename, copy the new line from `Logs/DependencyCheck/DependencyExceptions.proposed.txt`, which every run writes.
 - A new screen or service folder needs its line in `DependencyModules.txt` in the same commit.
 - The test does not check namespaces. Review them by hand.
@@ -150,7 +150,11 @@ Run it with `-TestName DependencyDirectionTests` ([[Knowledge/Guides/Tooling/Too
 ## Edge Cases
 
 - Edit Mode tests live under `Scripts/Editor/Tests/`, while the two test assemblies live under `Scripts/Tests/`.
-- Two folders have their own runtime assembly: `Core` (`SoulsLike.Core`, engine but no project references, so the compiler enforces R1) and `Gameplay/Character/Runtime` (`SoulsLike.Character.Runtime`, no engine and no project references). All other production code compiles into `Assembly-CSharp`, which sees both without a setting. A new asmdef that uses `Core` must list `SoulsLike.Core`.
+- Three folders have their own runtime assembly. All other production code compiles into `Assembly-CSharp`, which sees them without a setting. A new asmdef must list each one it uses.
+  - `Core` (`SoulsLike.Core`): engine, no project references, so the compiler enforces R1.
+  - `Platform` (`SoulsLike.Platform`): one assembly for all services. It references only `SoulsLike.Core` and packages, so the compiler enforces R4. A service that needs a new package adds it to `SoulsLike.Platform.asmdef`.
+  - `Gameplay/Character/Runtime` (`SoulsLike.Character.Runtime`): no engine and no project references.
+- An asmdef cannot use code under `Assets/Plugins` that has no asmdef, such as the DOTween modules (`Image.DOFade`). `DOTween.dll` itself is available.
 - A new production assembly also needs its entry in `CompiledAssemblyReader.PRODUCTION_ASSEMBLIES` and `SourceTypeIndex.PROJECT_ASMDEFS`; without them the dependency test does not read it.
 - Enemy code compiles into `Assembly-CSharp`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.
 - The interfaces of the scene orchestrators do not sit in `Flow`, because R5 keeps `Flow` types out of other modules: `ICoreGameOrchestrator` is in `Gameplay/World`, `IGameOrchestrator` in `Gameplay/World/Travel`, `IMainMenuOrchestrator` in `Ui/MainMenu`.

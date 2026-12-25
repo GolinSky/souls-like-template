@@ -257,12 +257,22 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
     - Exceptions: none is in `Core`. The 6 R7 lines are models in `Gameplay/Combat`, `Gameplay/Movement` and `Platform/Scenes`.
     - Serialization: no asset holds a managed reference or a type name of a `Core` type, no asset uses a `Core` script directly, and no code finds a `Core` type by assembly name.
     - Gaps: no player-scripts compile (the repo has no batch tool for it), no player build, no Play Mode run. The user check is in [[Work/User Acceptance Queue]].
+  - **Approval (2026-12-25, user):** "Approve Platform — Clear its 3 exception lines, then add one Platform asmdef; compile and test".
+  - **Evidence for `Platform` (2026-12-25, commits `e4a5005e`..`0f7d0e73`):** the Editor compiles with 0 errors. 357/357 Edit Mode tests pass in batch mode: the selections of 58 (57 and one new test) and 299. The standalone scene loading harness passes 10/10. Exceptions went from 8 to 5. 435 types mapped: 434 and the new `IPreviewTarget`. `ScopeRegistrations.txt` did not change. No existing asset changed.
+    - Survey of the compiled references: `AnimatorComponent` was the only project type outside `Core` that `Platform` used. It does not use `SoulsLike.Character.Runtime`.
+    - `e4a5005e` (R4, 2 lines): `Platform/PreviewRender` owns `IPreviewTarget` (`SetGrounded`), and `AnimatorComponent` implements it. `SetupPreview<T>` clones the component as before. New test: `PreviewRenderServiceTests`.
+    - `54a8c45f` (R7, 1 line): `SceneService` passes the path of the active scene, and `SceneModel` calls the existing `SceneData.GetSceneByPath`. `GetSceneById` is gone from the model, the data and the harness double.
+    - `0f7d0e73`: `SoulsLike.Platform.asmdef`, `autoReferenced`. References: `SoulsLike.Core`, `UniTask`, `Unity.Addressables`, `Unity.AI.Navigation`, `Unity.Cinemachine`, `Unity.InputSystem`, `Unity.RenderPipelines.Core.Runtime`, `Unity.ResourceManager`, `UnityEngine.UI`, `VContainer`. DOTween and Newtonsoft are auto-referenced DLLs. No other asmdef needed a reference.
+    - Same commit: `AssetKeyTests` and `ScopeRegistrationTests` searched one assembly for registered types and failed after the split. They now search all production assemblies.
+    - `UnityEditor` code is only in `SceneReference.cs`, inside `#if UNITY_EDITOR`.
+    - Serialization: no asset holds a managed reference or an assembly-qualified name of a `Platform` type. Prefabs, scenes and data assets reference the scripts by GUID, which did not change.
+    - Gaps: no player build and no Play Mode run. `Platform` alone also compiles without `UNITY_EDITOR` and the `UnityEditor` DLLs; this is an approximation of a player compile. Addressables content built before `0f7d0e73` stores the old assembly name, so rebuild it before using it (`Use Existing Build`, or an old player).
+    - Found, not changed: nothing calls `IPreviewRenderService`, no scope registers it, and no prefab or scene holds a `PreviewRenderService`. The game shows no character preview today. The user check is in [[Work/User Acceptance Queue]].
   - **Next candidates** (from the compiled references of 2026-12-25; the user picks):
-    - Ready, no exception and no project reference except `Core`: `Platform/Assets`, `Platform/Input`, `Platform/Layer`, `Platform/Navigation`, `Platform/Rendering`, `Platform/Save`, `Platform/Storage`. Each needs its package references listed.
-    - `Ui/Base`, `Ui/Navigation` and `Ui/FpsCounter` have no exception and no project reference except `Core`; `Ui/Fade` and `Ui/Popups` need only `Ui/Base`.
-    - All of `Platform` as one assembly: blocked by 3 exceptions, `Platform/PreviewRender` → `AnimatorComponent` (2, R4) and `SceneModel` → `Scene` (1, R7). Only the R4 pair stops the compile. One assembly also avoids the cycle `Platform/Camera` ↔ `Platform/Settings`, which blocks those two as separate assemblies.
-    - `Gameplay/Enemy`: 0 exceptions, but not possible alone. It uses `Character`, `Combat`, `Entities`, `Equipment`, `World` and `Platform/Navigation`, and two types use it back: `LadderClimber` (`World`) and `CriticalTargetCommand` (`Entities`).
-    - The 8 `Gameplay` modules form one reference cycle, so they fit only one shared assembly. That needs `Platform` first and has 5 R7 exceptions.
+    - `Gameplay` as one assembly: its references allow it now. It uses only `Core`, `Platform`, `SoulsLike.Character.Runtime` and packages. By the W10 rule it is blocked by 5 R7 exceptions (`CombatDefenseModel`, `HealthModel`, `MovementModel`), which do not stop the compile. Its 8 modules form one cycle, so none can go alone.
+    - `Ui` as one assembly: 0 exceptions, but it needs `Gameplay` first. `FadeUi` also uses `Image.DOFade` from the DOTween modules in `Assembly-CSharp-firstpass`, which an asmdef cannot reference. Fix: an asmdef for those modules, or `DOTween.To` in `FadeUi`.
+    - `Flow`: 0 exceptions; needs `Gameplay` and `Ui` first.
+    - `Composition`: 0 exceptions; needs all the others first, so it goes last.
 
 ## Risks and Rollback
 
