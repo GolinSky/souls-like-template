@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using SoulsLike.Editor.Automation;
 using SoulsLike.Editor.Automation.ProBuilder;
 using Unity.Pipeline.Commands;
 using UnityEditor;

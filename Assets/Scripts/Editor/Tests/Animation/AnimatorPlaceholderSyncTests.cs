@@ -1,6 +1,5 @@
 using System.Linq;
 using NUnit.Framework;
-using SoulsLike.EditorTools;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;

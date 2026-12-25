@@ -3,7 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     [FilePath("UserSettings/ObsidianLauncherSettings.asset", FilePathAttribute.Location.ProjectFolder)]
     public sealed class ObsidianLauncherSettings : ScriptableSingleton<ObsidianLauncherSettings>

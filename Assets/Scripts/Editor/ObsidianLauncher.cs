@@ -5,7 +5,7 @@ using UnityEngine;
 using Process = System.Diagnostics.Process;
 using ProcessStartInfo = System.Diagnostics.ProcessStartInfo;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     public static class ObsidianLauncher
     {

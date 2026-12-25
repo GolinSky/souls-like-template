@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEditor.SceneManagement;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     public static class OcclusionOptimizer
     {

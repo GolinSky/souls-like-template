@@ -7,7 +7,7 @@ using DoubleL;
 using SoulsLike.Editor.Ui;
 using SoulsLike.Ui.Base;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     public class SoulsLikeMasterEditorWindow : EditorWindow
     {

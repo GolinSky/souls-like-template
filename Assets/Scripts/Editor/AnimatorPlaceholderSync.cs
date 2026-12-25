@@ -7,7 +7,7 @@ using UnityEditor.Animations;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     /// <summary>
     /// Keeps the character base controller placeholder-only: every motion slot gets its own empty

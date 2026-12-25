@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using SoulsLike.Gameplay.Characters;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     public static class PlayerAnimatorTool
     {

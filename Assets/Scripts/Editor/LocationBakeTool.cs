@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     public static class LocationBakeTool
     {

@@ -3,7 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     public static class ObsidianLauncherSettingsProvider
     {

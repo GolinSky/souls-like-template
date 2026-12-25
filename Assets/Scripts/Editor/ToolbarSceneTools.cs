@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using SoulsLike.Platform.Scenes;
 
-namespace SoulsLike.EditorTools
+namespace SoulsLike.Editor
 {
     /// <summary>
     /// Unity 6 Main Toolbar extension providing:

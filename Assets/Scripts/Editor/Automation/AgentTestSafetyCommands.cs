@@ -4,41 +4,44 @@ using System.Collections.Generic;
 using Unity.Pipeline.Commands;
 using UnityEngine.SceneManagement;
 
-public static class AgentTestSafetyCommands
+namespace SoulsLike.Editor.Automation
 {
-    [CliCommand(
-        "assert_test_ready",
-        "Fails when any loaded scene has unsaved changes.")]
-    public static string AssertTestReady()
+    public static class AgentTestSafetyCommands
     {
-        List<string> dirtyScenes = FindDirtyScenes();
-        if (dirtyScenes.Count > 0)
+        [CliCommand(
+            "assert_test_ready",
+            "Fails when any loaded scene has unsaved changes.")]
+        public static string AssertTestReady()
         {
-            throw new InvalidOperationException(
-                "BLOCKED_DIRTY_SCENE: " + string.Join("; ", dirtyScenes));
-        }
-
-        return "TEST_READY";
-    }
-
-    internal static List<string> FindDirtyScenes()
-    {
-        var dirtyScenes = new List<string>();
-        for (var index = 0; index < SceneManager.sceneCount; index++)
-        {
-            var scene = SceneManager.GetSceneAt(index);
-            if (!scene.isLoaded || !scene.isDirty)
+            List<string> dirtyScenes = FindDirtyScenes();
+            if (dirtyScenes.Count > 0)
             {
-                continue;
+                throw new InvalidOperationException(
+                    "BLOCKED_DIRTY_SCENE: " + string.Join("; ", dirtyScenes));
             }
 
-            var identifier = string.IsNullOrWhiteSpace(scene.path)
-                ? $"{scene.name} [UNTITLED]"
-                : scene.path;
-            dirtyScenes.Add(identifier);
+            return "TEST_READY";
         }
 
-        return dirtyScenes;
+        internal static List<string> FindDirtyScenes()
+        {
+            var dirtyScenes = new List<string>();
+            for (var index = 0; index < SceneManager.sceneCount; index++)
+            {
+                var scene = SceneManager.GetSceneAt(index);
+                if (!scene.isLoaded || !scene.isDirty)
+                {
+                    continue;
+                }
+
+                var identifier = string.IsNullOrWhiteSpace(scene.path)
+                    ? $"{scene.name} [UNTITLED]"
+                    : scene.path;
+                dirtyScenes.Add(identifier);
+            }
+
+            return dirtyScenes;
+        }
     }
 }
 #endif
