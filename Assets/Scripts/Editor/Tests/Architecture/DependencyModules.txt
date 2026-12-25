@@ -2,7 +2,6 @@
 # Target tree and rules: vault plan "Clean Architecture Refactor Waves". After W4, folder = module.
 Core = Core
 Utilities/Extensions/VContainerExt.cs = Composition
-Services/IObserver.cs = Core
 
 Components/BaseComponent.cs = Gameplay/Entities
 Components/Visibility = Gameplay/Entities

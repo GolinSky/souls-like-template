@@ -45,12 +45,11 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 | `Components/` | Reusable components by capability: `Movement`, `Attack`, `Health`, `Inventory`, `Equipment`, `Targeting`, `Animator`, `Animations`, `Audio`, `Visibility`. |
 | `Interactions/` | `IInteractable`, `InteractionController`, prompts, `GraceSystem` / `GraceView`. |
 | `Items/` | Item, weapon, shield and consumable definitions and databases; ground items. |
-| `Model/` | `Model` and `Data` base types. |
+| `Core/` | `Model` and `Data` base types, `IObserver`, `Extensions/`, `Timer/`, `EditorSerialization/`, `IdGeneration/`. |
 | `Services/` | Project and scene services (assets, audio, camera, input, save, scenes, settings, UI service, …) and `VContainer/` scopes and installers. |
 | `Orchestrators/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
 | `Ui/` | One folder per screen (`Base/`, `Inventory/`, `PauseNavigation/`, …) per [[Knowledge/Guides/UI/UI Code Build Guide]]. |
 | `Rendering/` | Render settings helpers. |
-| `Utilities/` | `Extensions`, `Timer`, `EditorSerialization`. |
 | `Editor/` | Editor tools; Edit Mode tests in `Editor/Tests/<Area>/`. |
 | `Tests/` | Runtime-assembly test suites: `CharacterRuntime/`, `EnemyRuntime/` (each with its own `.asmdef`). |
 
@@ -65,7 +64,7 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 | Screen, presenter, UI controller | `Ui/<Feature>/` |
 | Item or equipment definition | `Items/` |
 | Editor tool | `Editor/`; its Edit Mode tests in `Editor/Tests/<Area>/` |
-| Pure helper with no feature | `Utilities/` |
+| Pure helper with no feature | `Core/` |
 
 - One top-level type per file, named after the type (root `AGENTS.md` → C# File Organization).
 - Sub-folders only for a large feature.
