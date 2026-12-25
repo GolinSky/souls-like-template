@@ -35,8 +35,8 @@ A change that touches a unit or its contract surface applies the guard rails bel
 
 | ID | Unit | Runs | Contract surface |
 |---|---|---|---|
-| H1 | `PlayerController` | `Tick`, `LateTick` | Input read and camera-relative translation; feeds `CharacterActorTick`. |
-| H2 | `CharacterActorTick` → `Character.Tick` → `CharacterActionStateMachine.Tick` | `PostTick` | Action gating and state order; runs after all `Tick` entry points of the scope. |
+| H1 | `PlayerController` | `Tick`, `LateTick` | Input read and camera-relative translation; feeds `PlayerSessionCoordinator`. |
+| H2 | `PlayerSessionCoordinator.PostTick` → `Character.Tick` → `CharacterActionStateMachine.Tick` | `PostTick` | Action gating and state order; runs after all `Tick` entry points of the scope. |
 | H3 | `MovementComponent` ground probes | per movement step | `Physics.SphereCastNonAlloc` into `_groundProbeHits` (fixed capacity). |
 | H4 | `AnimatorComponent` | `LateUpdate` + per-action calls | `CharacterAnimatorParameters` hashes; CrossFade by short state names ([[Knowledge/Guides/Animation/Animator Sub-State Machine Guide]]). |
 | H5 | `EnemyService.Update` → `EnemyGroupCoordinator.Tick` | `Update` (MonoBehaviour) | Iterates every spawn group; passes `Time.time`. |
@@ -79,7 +79,7 @@ A change that touches a unit or its contract surface applies the guard rails bel
 ## Coverage Gaps
 
 - **No performance baseline.** No benchmark, profiler marker or saved capture exists; [[History/Superseded/Plans/HDRP Optimization Verification and Execution]] closed without an accepted Development Player baseline, and none exists under URP.
-- No test pins the order between `PostTick` (`CharacterActorTick`) and the UI `PostLateTick` controllers; it rests on VContainer phase order only.
+- No test pins the order between `PostTick` (`PlayerSessionCoordinator`) and the UI `PostLateTick` controllers; it rests on VContainer phase order only.
 - No fixture covers `EnemyService.Update`, `ElevatorSystem` rider overlap, `PlayerHudUi` or `WeaponRuntime` per-frame paths.
 
 ## Not Verified

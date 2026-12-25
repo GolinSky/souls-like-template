@@ -181,7 +181,27 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
   - `MovementComponent`, not split: one actor, the player's motor. Jump, roll, ground probe and collisions write the same velocity, grounded state and `CharacterController`; a ground-probe class would only cut lines.
   - `CameraService`, not split: one actor, the player camera. Free look, lock-on and follow write the same yaw, pitch, rig blend and tweens, so a split would give that state two writers. It would also move the five entity exceptions to a new type, not remove them. They go only when gameplay passes the lock-on snapshot in, which is a contract change.
   - Validation gaps: no Play Mode run, no player build, no profiler capture. No test drives `EnemyController.Tick` or the goal classes through a fight; equivalence rests on a line comparison of old and new code.
-- [ ] **W7 — Dedupe** (move only): helpers and rules that exist twice and already agree.
+- [x] **W7 — Dedupe** (move only): helpers and rules that exist twice and already agree.
+  - **Evidence (2026-12-25, commits `0620f413`..`7e634085`):** 319/319 Edit Mode tests pass in batch mode (the 54 and 264 selections of W6, plus one new test for the equipped weight). Each commit compiled and passed its related fixtures first. The standalone scene loading harness passes 10/10. 427 types mapped (was 430), **13 exceptions** (unchanged: R4 7, R7 6). Open user check: player actions and pause, inventory, equipment and status values, graphics settings.
+  - Step 2, done (`0620f413`): `PlayerSessionCoordinator` holds the pending input and ticks the actor in its own `PostTick`; the gates are the same code. No other class in the project is an `IPostTickable`, so the frame order is unchanged.
+  - `ScopeRegistrations.txt`, `CharacterScopeInstaller` only: the `CharacterActorTick` line is gone, and `PlayerSessionCoordinator` gained `IPostTickable`.
+  - Merged, identical results:
+    - `IObserver<T>` → `Core` (`1629b3ac`).
+    - `ScalingGrade` → `Gameplay/Equipment` (`3f33f648`): same names and values 0–6; no asset uses `InventoryItemSO`.
+    - `FormatScaling` (`3ef616e9`) and the requirement field (`1989f54d`) of the inventory and equipment screens → `ItemDetailsUi`.
+    - Equipped weight, three copies → `EquipmentComponent.CalculateEquippedWeight` (`ec7c7c55`).
+    - Equip load limit, three inline copies → `CharacterProgressionRules.CalculateProjectedEquipLoad` (`fe92b963`).
+    - Display mode lookup → `SettingsDataUtility.Contains` (`93ab9a16`).
+    - `EnemyPerception.HasLineOfSight`: the public overload had no caller, deleted (`5c45c966`).
+    - Editor only: the `DefaultLocation` scene list → `LocationBakeTool.AllScenes` (`3f856f45`); folder creation → `AssetFolders.Ensure` (`7e634085`).
+  - Not merged, behaviour differs (W8 candidates, user decides):
+    - `ResolveDefense`: `ParryWindowStateBehaviour` throws a named `InvalidOperationException` when the component is missing; `PlayerMeleeAttackStateBehaviour` returns null and fails at the caller.
+    - `FitContentToRoot`: `LevelUpUi` returns silently when `contentRoot` or the root is missing; `StatusUi` fails.
+    - Trailing health bar: `PlayerHudUi.StatBar` skips a missing image; `EnemyHealthBarUi` fails. The fill math is the same.
+    - `EnsureFolder(parent, child)` in `GroundItemPrefabBuilder` creates one level and needs the parent; `AssetFolders.Ensure` creates every missing level.
+  - Not merged, same result today but different owners: `GetHitTrigger` and the hit trigger names (player and enemy use separate animator controllers); the ladder animator of `AnimatorComponent` and the fallback in `LadderClimber`, for the same reason; `RegisterObserver` / `UnregisterObserver` in `CombatStateNotifier` and `CoreGameOrchestrator` (different observer types); `OnStateExit` of `EnemyActionStateBehaviour` and `EnemyMultiHitActionStateBehaviour` (five report calls; sharing them needs a new executor method).
+  - Not merged, too small: one-line bodies such as `FormatWholeNumber` (level up, status), `ResolveExecutor` (five enemy state behaviours), and the index lookups of the four item databases.
+  - Validation gaps: no Play Mode run, no player build, no profiler capture. No test runs `PlayerSessionCoordinator.PostTick`, the three screen controllers or the bake tools; equivalence rests on comparing the old and new code.
   - Character simplification step 2 — fold `CharacterActorTick` into `PlayerSessionCoordinator`: the session keeps the pending `CharacterInput` and runs the actor in its own `IPostTickable.PostTick`, so the actor still runs in the PostTick phase. Delete `CharacterActorTick` and its `CharacterScopeInstaller` registration. Keep the PostTick gates unchanged in this step (they move in W8). Verify: `CharacterScopeInstallerTests`, `CharacterActionStateMachineTests`; [[Knowledge/Guides/Performance/Hot Path Protection]] H1/H2 guard rails.
 - [ ] **W8 — Behaviour changes** (one per commit, each user-approved and accepted in game):
   - The four issues of [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]].

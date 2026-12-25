@@ -30,8 +30,7 @@ Character keeps Unity effects and entity integration outside an engine-independe
 |---|---|
 | `PlayerInputReader` | Recognize physical button edges and the 0.30-second sprint/roll gesture; return session-owned input. |
 | `PlayerController` | Feed the local session and update the camera through a Character-agnostic snapshot. |
-| `PlayerSessionCoordinator` | Translate local input, coordinate targeting/interaction and death/rest, and clear pending input when the binding ends. |
-| `CharacterActorTick` | Consume one submitted semantic frame in VContainer's `IPostTickable` phase; enforce pause/death/control gates without local input/UI/camera dependencies. |
+| `PlayerSessionCoordinator` | Translate local input, coordinate targeting/interaction and death/rest, and clear pending input when the binding ends. In VContainer's `IPostTickable` phase, consume the one submitted frame, enforce the pause/death/control gates and tick the actor. |
 | `CharacterActionCoordinator` | Resolve semantic priority, submit actions, and report outer execution results to the existing state machine. |
 | `CharacterActionStateMachine` | Sole owner of action state, one-slot buffering, queue windows, and chained-exit handling. |
 | `Character` | Execute Unity-facing actions, route animation observations, coordinate rest, and expose aggregate operations. |
@@ -71,7 +70,7 @@ The `Character` prefab has no `LifetimeScope`. Normal respawn reuses the existin
 
 ## 3. Input Pipeline & Semantic Control Translation
 
-The path is `PlayerInputReader -> PlayerController -> PlayerSessionCoordinator -> CharacterActionCoordinator -> CharacterActorTick -> Character`. Neither the controller nor the reader references Character components, character commands, or action states.
+The path is `PlayerInputReader -> PlayerController -> PlayerSessionCoordinator -> CharacterActionCoordinator -> Character`. Neither the controller nor the reader references Character components, character commands, or action states.
 
 `CharacterInputFrame` carries axes, button edges, and held values from the reader to the session. `CharacterActionCoordinator` turns it into `CharacterInput` with at most two semantic actions. `PlayerSessionSnapshot` exposes only camera and control information to the local controller.
 
@@ -168,12 +167,12 @@ Defense applies `SetBlockRequested` through the model's computed `CanBlock` gate
 VContainer phases establish order without depending on registration order within a phase:
 
 1. `PlayerController.ITickable`: read local input, then session targeting/interaction and semantic arbitration; submit a frame.
-2. `CharacterActorTick.IPostTickable`: consume that frame once; apply existing death/input-block/pause/ladder gates; call Character.Tick.
+2. `PlayerSessionCoordinator.IPostTickable`: consume that frame once; apply existing death/input-block/pause/ladder gates; call Character.Tick.
 3. `PlayerController.ILateTickable`: update camera follow, then the existing Idle camera rotation/tracking path.
 
 Within Character.Tick, preserve strong-attack hold and the ladder branch, then the named steps in order: `TickActions` (state-machine advancement, critical eligibility, semantic submissions and buffer processing), `ResolveBlock` (guard/block decisions, before movement changes the grounded state), `TickMovement` (movement, audio, sprint stamina), `TickDefenseAndRecovery`, `ApplyMovementPresentation`. Animation callbacks may independently open a queue window and process the buffered action.
 
-Scripted control can submit semantic CharacterInput directly to CharacterActorTick without resolving the local controller or session. The actor adapter consumes each submitted frame once; a continuous scripted controller submits each frame. The existing factory still creates the complete local-player composition. Its topology, prefab GUIDs, and serialized component fields are unchanged.
+There is no separate entry for scripted control: input reaches the actor only through `PlayerSessionCoordinator.Submit`, which takes a `CharacterInputFrame`. The session consumes each submitted frame once; reintroduce a seam when a second controller exists. The existing factory still creates the complete local-player composition. Its topology, prefab GUIDs, and serialized component fields are unchanged.
 
 
 ## 8. Animation Feedback & Routing Matrix
