@@ -82,6 +82,6 @@ Planning only; no Unity execution. Use A's bounded Edit Mode workflow. Add meani
 
 ## Execution Handoff
 
-A's files/context/one-writer sequence, plus `Components/Health/HealthModel.cs`, `HealthStats.cs`, verified `ApplyAuthoritativeStats` callers, `EnemyScopeInstaller`, `EnemyController`, `ApplyDamageCommand` and `ResolveMeleeHitCommand` compatibility. Add `enemy-architecture` and `hitbox-architecture` context. Shared consumers change only where the resource-owner cutover requires it.
+A's files/context/one-writer sequence, plus `Gameplay/Combat/Health/HealthModel.cs`, `HealthStats.cs`, verified `ApplyAuthoritativeStats` callers, `EnemyScopeInstaller`, `EnemyController`, `ApplyDamageCommand` and `ResolveMeleeHitCommand` compatibility. Add `enemy-architecture` and `hitbox-architecture` context. Shared consumers change only where the resource-owner cutover requires it.
 
 **Review decision:** B accepts the broader shared-health scope; otherwise choose A. Coordinate the factory-plan registration seam. Status stays `draft`; no execution authorized.

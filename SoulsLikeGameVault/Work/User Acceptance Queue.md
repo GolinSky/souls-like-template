@@ -29,6 +29,7 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W1: play the main route once (main menu, load, fight, grace, inventory and equipment, death and respawn); nothing should differ from before.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W2: boot to main menu, load `DefaultLocation`; nothing should differ.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W3: open every menu screen once (main menu, pause, settings, system, inventory, equipment, status, level up, grace, travel, cheats); nothing should differ.
+- [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W4: main route, one enemy fight, ladder, elevator, grace rest, inventory; nothing should differ.
 
 ### ProBuilder Integration and Agent Skills
 

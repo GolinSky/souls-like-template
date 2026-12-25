@@ -7,7 +7,7 @@ domains:
 status: needs-review
 authority: advisory
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 aliases:
   - PROJECT_ORGANIZATION
 tags:
@@ -16,9 +16,9 @@ tags:
 # Project Organization
 
 - **Assets are type-first:** the root folder is the asset type; sub-folders are the domain.
-- **Scripts are layer-first today** (`Components`, `Entities`, `Services`, …). The intended direction is feature-first with one-way module rules, as in Empire at War; that move is a separate refactor plan (Phase 7 of [[Work/Plans/Vault Restructure and Engineering Guidance Migration]]). Until it lands, place new scripts by the current table below.
+- **Scripts are feature-first:** the folder is the module. The module tree and one-way rules live in [[Work/Plans/Clean Architecture Refactor Waves]]; W9 of that plan rewrites this note.
 
-Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mirror and a root-less `Editor/`. Status stays `needs-review` until the scripts layout decision is made.
+Rewritten on 2026-12-15 from live folders; the script tables follow the W4 folder moves of 2026-12-25. Status stays `needs-review` until W9.
 
 ## Asset Folders
 
@@ -40,29 +40,25 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 
 | Folder | Holds today |
 |---|---|
-| `Entities/` | Entity aggregates and their runtime classes: `Character/` (incl. `Runtime/` assembly `SoulsLike.Character.Runtime`), `Enemy/`, `Combat/`, `Elevator/`, `Ladder/`, `BaseEntity/`. |
-| `Components/` | Reusable components by capability: `Movement`, `Attack`, `Health`, `Inventory`, `Equipment`, `Targeting`, `Animator`, `Animations`, `Audio`, `Visibility`. |
-| `Interactions/` | `IInteractable`, `InteractionController`, prompts, `GraceSystem` / `GraceView`. |
-| `Items/` | Item, weapon, shield and consumable definitions and databases; ground items. |
+| `Gameplay/` | One folder per feature: `Entities/`, `Character/` (incl. `Runtime/` assembly `SoulsLike.Character.Runtime`), `Enemy/`, `Combat/`, `Movement/`, `Animation/`, `Equipment/` (with `Inventory/`, `Items/`), `World/` (`Interactions/`, `Grace/`, `Ladder/`, `Elevator/`, `Travel/`, `Spawn/`). |
 | `Composition/` | `Scopes/`, `Installers/`, `Factories/` (character, enemy, UI, base) and VContainer `Extensions/`. |
 | `Core/` | `Model` and `Data` base types, `IObserver`, `Extensions/`, `Timer/`, `EditorSerialization/`, `IdGeneration/`. |
-| `Services/` | Project and scene services (assets, audio, camera, input, save, scenes, settings, UI service, …). |
-| `Orchestrators/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
+| `Platform/` | One folder per engine-facing service: `Assets/`, `Audio/`, `Camera/`, `Input/`, `Layer/`, `Navigation/`, `PreviewRender/`, `Rendering/`, `Save/`, `Scenes/`, `Settings/`, `Storage/`. |
+| `Flow/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
 | `Ui/` | One folder per screen (`Base/`, `Inventory/`, `PauseNavigation/`, …) per [[Knowledge/Guides/UI/UI Code Build Guide]]. |
-| `Rendering/` | Render settings helpers. |
-| `Editor/` | Editor tools; `Automation/` (project CLI commands); Edit Mode tests in `Editor/Tests/<Area>/`. |
+| `Editor/` | Editor tools; `Automation/` (project CLI commands); `Ui/` (button editors); Edit Mode tests in `Editor/Tests/<Area>/`. |
 | `Tests/` | Runtime-assembly test suites: `CharacterRuntime/`, `EnemyRuntime/` (each with its own `.asmdef`). |
 
 ### Where a New File Goes (current layout)
 
 | Code | Folder |
 |---|---|
-| Part of one entity (its component, model, data, state) | `Entities/<Entity>/`, or `Components/<Capability>/` when several entities share it |
-| Scene or project service | `Services/<Area>/` |
+| Part of one gameplay feature (its component, model, data, state) | `Gameplay/<Feature>/` |
+| Engine-facing service with no gameplay rule | `Platform/<Area>/` |
 | Scope, installer, factory, registration | `Composition/` |
-| Scene entry point | `Orchestrators/<Scene>/` |
+| Scene entry point | `Flow/<Scene>/` |
 | Screen, presenter, UI controller | `Ui/<Feature>/` |
-| Item or equipment definition | `Items/` |
+| Item or equipment definition | `Gameplay/Equipment/Items/` |
 | Editor tool | `Editor/`; its Edit Mode tests in `Editor/Tests/<Area>/` |
 | Pure helper with no feature | `Core/` |
 
@@ -80,6 +76,5 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 
 ## Edge Cases
 
-- `Interactions/` holds the grace system next to generic interaction code; a feature-first move would split them.
 - Edit Mode tests live under `Scripts/Editor/Tests/`, while runtime-assembly tests live under `Scripts/Tests/`. Keep that split until the refactor plan decides otherwise.
-- Only `Entities/Character/Runtime` has its own runtime assembly (`SoulsLike.Character.Runtime`). Enemy code compiles into `Assembly-CSharp`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.
+- Only `Gameplay/Character/Runtime` has its own runtime assembly (`SoulsLike.Character.Runtime`). Enemy code compiles into `Assembly-CSharp`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.
