@@ -45,6 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoulsLike.MainMenuScope
   parentReference:
-    TypeName: SoulsLike.SharedSceneScope
+    TypeName: SoulsLike.Composition.SharedSceneScope
   autoRun: 1
   autoInjectGameObjects: []

@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoulsLike.CoreScope
   parentReference:
-    TypeName: SoulsLike.MainMenuScope
+    TypeName: SoulsLike.Composition.MainMenuScope
   autoRun: 1
   autoInjectGameObjects: []
   cameraService: {fileID: 0}

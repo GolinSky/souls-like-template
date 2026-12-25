@@ -9362,7 +9362,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoulsLike.CoreScope
   parentReference:
-    TypeName: 
+    TypeName: SoulsLike.Composition.SharedSceneScope
   autoRun: 1
   autoInjectGameObjects:
   - {fileID: 846277528}
