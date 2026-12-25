@@ -419,7 +419,7 @@ namespace SoulsLike.Editor.Tests.Animation
                 trace.BuildMessage(segment, "Inactive-layer callback(s) detected."));
         }
 
-        private sealed class TraceObserver : SoulsLike.Gameplay.Animation.IObserver<AnimatorStateMachineDto>
+        private sealed class TraceObserver : SoulsLike.Core.IObserver<AnimatorStateMachineDto>
         {
             private readonly Animator _animator;
             private readonly List<CallbackRecord> _records = new();

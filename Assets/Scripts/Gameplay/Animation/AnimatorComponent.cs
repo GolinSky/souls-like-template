@@ -14,7 +14,7 @@ namespace SoulsLike.Gameplay.Animation
     /// Character animator component
     /// </summary>
     public class AnimatorComponent : BaseComponent<AnimatorModel>,
-        IObserver<AnimatorStateMachineDto>,
+        Core.IObserver<AnimatorStateMachineDto>,
         ILadderAnimator
     {
         [SerializeField] private Animator animator;
