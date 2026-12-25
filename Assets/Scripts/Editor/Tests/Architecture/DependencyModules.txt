@@ -3,8 +3,7 @@
 Composition = Composition
 Core = Core
 
-Components/BaseComponent.cs = Gameplay/Entities
-Components/Visibility = Gameplay/Entities
+Gameplay/Entities = Gameplay/Entities
 Components/Animations = Gameplay/Animation
 Components/Animator = Gameplay/Animation
 Components/Attack = Gameplay/Combat
@@ -14,7 +13,6 @@ Components/Health = Gameplay/Combat
 Components/Inventory = Gameplay/Equipment
 Components/Movement = Gameplay/Movement
 Components/Targeting = Gameplay/Combat
-Entities/BaseEntity = Gameplay/Entities
 Entities/Character = Gameplay/Character
 Entities/Combat = Gameplay/Combat
 Entities/Elevator = Gameplay/World
