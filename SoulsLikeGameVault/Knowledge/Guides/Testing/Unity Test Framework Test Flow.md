@@ -8,7 +8,7 @@ status: current
 authority: required
 verified: 2026-12-15
 source_commit: eb067e69
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - unity-testing
 aliases:
@@ -64,6 +64,8 @@ An assembly defined by an asmdef cannot directly reference predefined `Assembly-
 Write observable assertions, including relevant failure cases, rather than tests that mirror the implementation or always pass. Destroy temporary objects and release subscriptions/resources in teardown. Tests must not save over project assets or leave scenes dirty. Follow the normal single-writer C# and Unity asset workflows when authoring tests; the validation agent executes them without editing expectations.
 
 ## Safe Execution Flow
+
+**Editor closed (preferred):** run `pwsh -File Tools/Tests/Run-EditModeTestsBatch.ps1 -Filter "<Fixture>;<Namespace>"`. It uses Unity batch mode, so no window opens and no scene can be dirty; it refuses to run while the project is open. The steps below apply to an open Editor.
 
 Run from this repository root. If multiple Editors are available, select this project's exact path with the CLI's `--project-path` option. Use the official `unity` executable.
 

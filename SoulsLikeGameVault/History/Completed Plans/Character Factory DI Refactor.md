@@ -4,17 +4,21 @@ type: plan
 domains:
   - character
   - dependency-injection
-status: in-progress
+status: done
+acceptance: passed
+completed: 2026-12-25
 authority: advisory
-updated: 2026-09-17
+updated: 2026-12-25
 source_commit: 4ddff2fd
 aliases:
   - CharacterFactory DI Creation Plan
 tags:
   - work/plan
-  - status/in-progress
+  - status/done
 ---
 # Character Factory DI Refactor
+
+> Closed 2026-12-25: the user confirmed the in-game checks. Reusable guidance: [[Knowledge/Architecture/VContainer Lifecycle]].
 
 ## Plan Contract
 
@@ -22,7 +26,7 @@ tags:
 
 Refactor CharacterFactory to create a dedicated scope first, load the clean Character prefab separately, and build one player container through explicit composition. Preserve the Character facade, initial pose, animator setup, UI/input ownership and current respawn behavior.
 
-This revision follows the shared decision in [[Work/Plans/Enemy Factory DI Refactor]]. **Do not add CharacterLifetimeScope or any other LifetimeScope to the player prefab.** Both factories reuse one infrastructure-only EntityLifetimeScope prefab asset; each runtime entity has its own instance.
+This revision follows the shared decision in [[History/Completed Plans/Enemy Factory DI Refactor]]. **Do not add CharacterLifetimeScope or any other LifetimeScope to the player prefab.** Both factories reuse one infrastructure-only EntityLifetimeScope prefab asset; each runtime entity has its own instance.
 
 ### Source Research and Decisions
 
@@ -118,12 +122,12 @@ Clean prefabs and explicit installer inputs prepare a composition boundary for l
 
 ## Execution Plan
 
-- [ ] **Phase 1 — Verify the shared contract and player callbacks.** Capture dirty baseline, actual supported prefabs, registration parity and Awake/OnEnable requirements. Verify: no callback needs DI before Build and fist/animator setup ordering is explicit.
-- [ ] **Phase 2 — Add CharacterCreationData and CharacterScopeInstaller.** Share EntityLifetimeScope with the enemy plan; move existing registrations with section comments. Verify: no actor-prefab scope component, resolver access, duplicate injection or lost alias.
-- [ ] **Phase 3 — Migrate CharacterFactory creation and ownership.** Create scope before loading/instantiating Character, set pose, activate, prepare animator, build, publish. Verify: public signature remains valid; duplicate creation and failure cannot leak ownership.
-- [ ] **Phase 4 — Wire and persist infrastructure.** Assign the shared scope prefab on supported CoreScope assets/instances through Unity. Audit Character and variants; change an actor asset only for a confirmed missing required gameplay component. Verify: all changes imported/saved, no errors and no manual user save.
-- [ ] **Phase 5 — Review and validate.** Run focused safe Editor composition tests and independent review; schedule runtime activation/player/UI validation separately and retain the gap until executed.
-- [ ] **Phase 6 — Record implementation outcome.** Update relevant Character System ownership/factory documentation and an implementation record after validation, then close the plan on its actual evidence basis.
+- [x] **Phase 1 — Verify the shared contract and player callbacks.** Capture dirty baseline, actual supported prefabs, registration parity and Awake/OnEnable requirements. Verify: no callback needs DI before Build and fist/animator setup ordering is explicit.
+- [x] **Phase 2 — Add CharacterCreationData and CharacterScopeInstaller.** Share EntityLifetimeScope with the enemy plan; move existing registrations with section comments. Verify: no actor-prefab scope component, resolver access, duplicate injection or lost alias.
+- [x] **Phase 3 — Migrate CharacterFactory creation and ownership.** Create scope before loading/instantiating Character, set pose, activate, prepare animator, build, publish. Verify: public signature remains valid; duplicate creation and failure cannot leak ownership.
+- [x] **Phase 4 — Wire and persist infrastructure.** Assign the shared scope prefab on supported CoreScope assets/instances through Unity. Audit Character and variants; change an actor asset only for a confirmed missing required gameplay component. Verify: all changes imported/saved, no errors and no manual user save.
+- [x] **Phase 5 — Review and validate.** Run focused safe Editor composition tests and independent review; schedule runtime activation/player/UI validation separately and retain the gap until executed.
+- [x] **Phase 6 — Record implementation outcome.** Update relevant Character System ownership/factory documentation and an implementation record after validation, then close the plan on its actual evidence basis.
 
 ## Risks and Rollback
 

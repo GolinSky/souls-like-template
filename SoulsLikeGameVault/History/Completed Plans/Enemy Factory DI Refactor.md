@@ -4,17 +4,21 @@ type: plan
 domains:
   - enemy
   - dependency-injection
-status: in-progress
+status: done
+acceptance: passed
+completed: 2026-12-25
 authority: advisory
-updated: 2026-09-17
+updated: 2026-12-25
 source_commit: 4ddff2fd
 aliases:
   - EnemyFactory DI Creation Plan
 tags:
   - work/plan
-  - status/in-progress
+  - status/done
 ---
 # Enemy Factory DI Refactor
+
+> Closed 2026-12-25: the user confirmed the in-game checks. Reusable guidance: [[Knowledge/Architecture/VContainer Lifecycle]].
 
 ## Plan Contract
 
@@ -22,7 +26,7 @@ tags:
 
 Refactor enemy and player creation around **one reusable, dedicated scope prefab asset and separately authored, clean entity prefabs**. Each spawned entity still receives its own scope instance and child container. Factories own creation; composition installers own registrations; gameplay actors do not own or expose VContainer objects.
 
-This plan selects the separate-scope approach requested on 2026-09-17. It replaces the earlier recommendation to put EnemyLifetimeScope on the enemy root. [[Work/Plans/Character Factory DI Refactor]] applies the same convention to CharacterFactory. The implementation evidence is recorded below.
+This plan selects the separate-scope approach requested on 2026-09-17. It replaces the earlier recommendation to put EnemyLifetimeScope on the enemy root. [[History/Completed Plans/Character Factory DI Refactor]] applies the same convention to CharacterFactory. The implementation evidence is recorded below.
 
 ### Source Research and Decisions
 
@@ -155,12 +159,12 @@ For future coop, keep scope infrastructure out of the entity prefab, keep concre
 
 ## Execution Plan
 
-- [ ] **Phase 1 — Lock baseline and validate staging contract.** Record dirty changes, prefab variants, all registrations/aliases, Awake/OnEnable dependencies and teardown callers. Verify: the selected active-before-Build sequence supports the actual components; record any blocker before production migration.
-- [ ] **Phase 2 — Implement shared composition infrastructure.** Add EntityLifetimeScope and the concrete installers; add the explicit CoreScope prefab reference and constructor dependencies. Verify: fully formed installers reach one builder, parent binding remains the live scope, and initialization failures propagate.
-- [ ] **Phase 3 — Migrate enemy creation and removal atomically.** Add EnemySpawnData and domain despawn contract/adapter; replace factory resolver wiring and AttachLifetimeRoot together. Verify: NavMesh input parity, single spawn injection, deferred teardown, isolation and failure rollback.
-- [ ] **Phase 4 — Align CharacterFactory.** Execute the coordinated steps in [[Work/Plans/Character Factory DI Refactor]] using the same host prefab. Verify: scope-first creation, Awake-dependent setup, singular UI/input ownership and existing respawn behavior.
-- [ ] **Phase 5 — Persist infrastructure assets through Unity.** Create the shared scope prefab, assign all applicable CoreScope references, validate clean actor prefabs and overrides. Verify: imported/saved assets and no serialization errors; no manual save required.
-- [ ] **Phase 6 — Review, validate and record.** Run bounded safe Editor tests and independent review; report runtime gates as deferred until explicitly validated. Update architecture/history only after implementation and close on its recorded evidence basis.
+- [x] **Phase 1 — Lock baseline and validate staging contract.** Record dirty changes, prefab variants, all registrations/aliases, Awake/OnEnable dependencies and teardown callers. Verify: the selected active-before-Build sequence supports the actual components; record any blocker before production migration.
+- [x] **Phase 2 — Implement shared composition infrastructure.** Add EntityLifetimeScope and the concrete installers; add the explicit CoreScope prefab reference and constructor dependencies. Verify: fully formed installers reach one builder, parent binding remains the live scope, and initialization failures propagate.
+- [x] **Phase 3 — Migrate enemy creation and removal atomically.** Add EnemySpawnData and domain despawn contract/adapter; replace factory resolver wiring and AttachLifetimeRoot together. Verify: NavMesh input parity, single spawn injection, deferred teardown, isolation and failure rollback.
+- [x] **Phase 4 — Align CharacterFactory.** Execute the coordinated steps in [[History/Completed Plans/Character Factory DI Refactor]] using the same host prefab. Verify: scope-first creation, Awake-dependent setup, singular UI/input ownership and existing respawn behavior.
+- [x] **Phase 5 — Persist infrastructure assets through Unity.** Create the shared scope prefab, assign all applicable CoreScope references, validate clean actor prefabs and overrides. Verify: imported/saved assets and no serialization errors; no manual save required.
+- [x] **Phase 6 — Review, validate and record.** Run bounded safe Editor tests and independent review; report runtime gates as deferred until explicitly validated. Update architecture/history only after implementation and close on its recorded evidence basis.
 
 ## Risks and Rollback
 

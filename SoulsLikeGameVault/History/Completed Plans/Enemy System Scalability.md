@@ -34,7 +34,7 @@ There is no existing enemy-variant enum. `EntityType.Enemy` identifies the gener
 
 `DefaultLocation` runs both the main encounter and training-dummy encounter. They have separate combat pressure coordinators. Keep those groups independent when moving their execution into one service.
 
-Preserve the current scope creation design from [[Work/Plans/Enemy Factory DI Refactor#Concrete Scope Prefab Revision — 2026-09-17]]. Its outstanding gameplay validation remains outstanding.
+Preserve the current scope creation design from [[History/Completed Plans/Enemy Factory DI Refactor#Concrete Scope Prefab Revision — 2026-09-17]]. Its outstanding gameplay validation remains outstanding.
 
 ### Proposed Ownership
 

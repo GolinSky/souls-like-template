@@ -55,7 +55,7 @@ Priority: medium, maintainability. The present structure increases the effort to
 
 Reviewed live source at commit 8d54481f on 2026-09-21. Graphify was used to locate relationships, then the paths above were checked against current source. [[Knowledge/Architecture/Systems/Character System]] is advisory and partially verified; its aggregate-facade intent is useful, while its detailed claims should be checked against source before updating it.
 
-Related active work: [[Work/Plans/Character Factory DI Refactor]] owns factory/scope lifecycle, and [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] owns broader lifecycle work. This review does not duplicate those plans.
+Related active work: [[History/Completed Plans/Character Factory DI Refactor]] owns factory/scope lifecycle, and [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] owns broader lifecycle work. This review does not duplicate those plans.
 
 ### Hypotheses
 
@@ -74,7 +74,7 @@ These are design options for review, not verified gameplay problems.
 
 ### Approved Fix Scope
 
-The user authorized execution of [[Work/Plans/Character Clean Architecture]] on 2026-09-22. Its Option A implementation preserves serialized Unity references and existing factory/entity infrastructure, with VContainer composition, a small pure rule core, and a local session boundary. No generic service framework or pattern-only class splitting was added.
+The user authorized execution of [[History/Completed Plans/Character Clean Architecture]] on 2026-09-22. Its Option A implementation preserves serialized Unity references and existing factory/entity infrastructure, with VContainer composition, a small pure rule core, and a local session boundary. No generic service framework or pattern-only class splitting was added.
 
 ### Implementation Ready for Review
 

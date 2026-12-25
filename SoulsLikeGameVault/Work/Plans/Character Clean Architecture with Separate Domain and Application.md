@@ -17,7 +17,7 @@ tags:
 # Character Clean Architecture with Separate Domain and Application
 
 > [!summary] Draft — Option B
-> Stronger compile-time separation, with a larger **shared health migration**. [[Work/Plans/Character Clean Architecture|Option A]] is the smaller first step.
+> Stronger compile-time separation, with a larger **shared health migration**. [[History/Completed Plans/Character Clean Architecture|Option A]] is the smaller first step.
 
 ## Plan Contract
 

@@ -20,7 +20,7 @@ tags:
 # Character System Architecture & Runtime Guide
 
 > [!warning] Validation boundary
-> Updated for the authorized Character Clean Architecture refactor on 2026-09-22. Source and focused Edit Mode checks cover the structural changes; animation, root-motion, scene transitions, and full gameplay remain a separate review phase. See [[Work/Plans/Character Clean Architecture]].
+> Updated for the authorized Character Clean Architecture refactor on 2026-09-22. Source and focused Edit Mode checks cover the structural changes; animation, root-motion, scene transitions, and full gameplay remain a separate review phase. See [[History/Completed Plans/Character Clean Architecture]].
 
 ## 1. Overview & Core Architectural Philosophy
 

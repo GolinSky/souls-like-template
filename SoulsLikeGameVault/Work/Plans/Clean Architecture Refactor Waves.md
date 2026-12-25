@@ -7,9 +7,9 @@ domains:
   - character
   - enemy
   - ui
-status: ready
+status: in-progress
 authority: advisory
-updated: 2026-12-15
+updated: 2026-12-25
 aliases:
   - Refactor Waves
 tags:
@@ -39,9 +39,9 @@ Move `Assets/Scripts` (391 production files) from today's layer-first tree (`Com
 
 | Plan | State | Role here |
 |---|---|---|
-| [[Work/Plans/Character Clean Architecture]] (Option A) | in-progress; all 5 phases done; Play Mode gameplay review open | **Baseline.** Its pure `SoulsLike.Character.Runtime` and `Services/PlayerSession` stay. Finish its review before W2. Its "no artificial classes" rule bounds W6. |
-| [[Work/Plans/Character Factory DI Refactor]] | in-progress; implemented, boxes unchecked; runtime validation open | **Prerequisite.** Validate in game, then close before W0. |
-| [[Work/Plans/Enemy Factory DI Refactor]] | in-progress; implemented, boxes unchecked; Play Mode gates open | **Prerequisite.** Same as above. W4/W5 keep `IEnemyDespawnHandler` (Enemy) ← `EnemyDespawnHandler` (Composition) direction. |
+| [[History/Completed Plans/Character Clean Architecture]] (Option A) | done; accepted 2026-12-25 | **Baseline.** Its pure `SoulsLike.Character.Runtime` and `Services/PlayerSession` stay. Finish its review before W2. Its "no artificial classes" rule bounds W6. |
+| [[History/Completed Plans/Character Factory DI Refactor]] | done; accepted 2026-12-25 | **Prerequisite.** Validate in game, then close before W0. |
+| [[History/Completed Plans/Enemy Factory DI Refactor]] | done; accepted 2026-12-25 | **Prerequisite.** Same as above. W4/W5 keep `IEnemyDespawnHandler` (Enemy) ← `EnemyDespawnHandler` (Composition) direction. |
 | [[History/Superseded/Plans/Character Architecture and Readability Improvement]] | draft; phases 2, 3, 5 done by Option A | **Superseded** by Option A; phase 1 (ownership map) → W0-f, phase 4 (`Character.cs` navigation) → W6. |
 | [[Work/Plans/Character Clean Architecture with Separate Domain and Application]] (Option B) | draft; "not selected" by Option A | **Optional input to W10** only if the user re-selects it. Not a prerequisite. |
 | [[History/Superseded/Plans/Project Organization Remediation Plan]] | draft; asset and prefab moves largely done, script moves open | **Superseded for scripts**: its type-first targets contradict W4. Remaining asset items (`Settings/Enemy`, `Settings/Items`, root `Assets/Editor/Automation`, `Assets/Prototypes`) → W2. Spec rewrite → W9. |
@@ -108,11 +108,11 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
 ## Rules for Every Wave
 
 - A commit is move / rename / delete only, or exactly one behaviour change. Never both.
-- Every commit compiles (`unity command script recompile` → `script recompile_status`). The branch is never left uncompilable.
-- Moves go through Unity so `.meta` GUIDs survive (`AssetDatabase.MoveAsset`, batch builder via `unity command script run`). Symbol renames go through Serena `rename_symbol`; then grep `#if` branches, `.md`, `.json` and `.asset` text.
+- Every commit compiles (batch mode, or `unity command script recompile` with an open Editor). The branch is never left uncompilable.
+- Moves keep `.meta` GUIDs: `Tools/Refactor/run_specs.sh <spec>` moves each file with its `.meta` while the Editor is closed, compiles in batch mode and commits per spec. Update the moved paths in `DependencyModules.txt` in the same commit range. Symbol renames go through Serena `rename_symbol`; then grep `#if` branches, `.md`, `.json` and `.asset` text.
 - Rename hazards to check per rename: `AssetMappingData` UI keys resolved by class name (21 `CreateUi<T>` sites), Addressables keys built with `nameof`, animator state names used in code, `[SerializeReference]` types (`[MovedFrom]`), `SoulsLike.Character.Runtime` `rootNamespace`, editor tools that find types by name.
 - Units in [[Knowledge/Guides/Performance/Hot Path Protection]] follow its guard rails.
-- **Speed rules:** per step edit → recompile → fix → commit, no tests. Once per wave: `Tools/Tests/Run-EditModeTests.ps1` on the wave's fixtures + `DependencyDirectionTests`; fix failures in follow-up commits. One evidence block per wave (commit range, pass counts, open user checks).
+- **Speed rules:** per step edit → recompile → fix → commit, no tests. Once per wave: `Tools/Tests/Run-EditModeTestsBatch.ps1` (Editor closed, preferred by the user) or `Run-EditModeTests.ps1` on the wave's fixtures + `DependencyDirectionTests`; fix failures in follow-up commits. One evidence block per wave (commit range, pass counts, open user checks).
 - Test edits ride in the same commit as the code they follow.
 - After each wave: tick its box, add the evidence block, queue user checks.
 
@@ -120,13 +120,13 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
 
 ### Before W0 (user)
 
-- [ ] Close the prerequisites: in-game validation of [[Work/Plans/Character Factory DI Refactor]] and [[Work/Plans/Enemy Factory DI Refactor]] (spawn on NavMesh, activation order, two enemies isolated), and the Play Mode review of [[Work/Plans/Character Clean Architecture]]. Then tick their boxes and close them.
-- [ ] Commit or shelve the current uncommitted branch work (`fix/character-architecture`), so W0 starts from a clean, compiling commit and a fresh Graphify build.
+- [x] Close the prerequisites: in-game validation of [[History/Completed Plans/Character Factory DI Refactor]] and [[History/Completed Plans/Enemy Factory DI Refactor]] (spawn on NavMesh, activation order, two enemies isolated), and the Play Mode review of [[History/Completed Plans/Character Clean Architecture]]. Then tick their boxes and close them.
+- [x] Commit or shelve the current uncommitted branch work (`fix/character-architecture`), so W0 starts from a clean, compiling commit and a fresh Graphify build.
 - [x] Decide open questions 1–4. Approved by the user on 2026-12-15 with all defaults (see Decisions).
 
 ### Waves
 
-- [ ] **W0 — Safety net** (tests and tooling only; no production change)
+- [x] **W0 — Safety net** (tests and tooling only; no production change)
   - W0-a `DependencyDirectionTests` in `Editor/Tests/Architecture/`: Cecil IL reader, source type scanner (every type declaration per file), `DependencyModules.txt` (folder prefix → module, today's folders mapped to target modules), `DependencyExceptions.txt` generated from the first run, failing on new and on stale entries. Writes `Logs/DependencyCheck/summary.txt`.
   - W0-b Rename-safety tests at the real load sites: every `CreateUi<T>` type resolves through `AssetMappingData` to a prefab whose root carries `T`; every `nameof`-keyed Addressables load resolves; every `[SerializeReference]` entry resolves.
   - W0-c Characterization: per-scope snapshot of registered entry points (`ProjectScope`, `CoreScope`, `CharacterScopeInstaller`, `EnemyScopeInstaller`); character and enemy prefab wiring.
@@ -134,7 +134,9 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
   - W0-e Test hygiene: fix `EnemyCatalogTests` exact count ([[Knowledge/Guides/Testing/Test Guidelines]]).
   - W0-f Ownership map per class (Readability plan phase 1) as `Research/Refactor Ownership Map.md`, from Graphify + Serena.
   - Verify: new fixtures pass; first exception count recorded. User: nothing.
-- [ ] **W1 — Dead code** (delete only). Serena reference checks + Graphify orphans; each deletion confirmed unused by source, prefabs and scenes. Verify: compile; W0 fixtures. User: one play session of the main route.
+  - **Evidence (2026-12-25, commits `188c55f2` and the W0 docs commit):** 13/13 Edit Mode tests pass in batch mode (`SoulsLike.Editor.Tests.Architecture`, `EnemyCatalogTests`). 428 types mapped, **55 exceptions**: R1 0, R2 3, R3 23, R4 10, R5 33, R6 0, R7 6 (an edge can break two rules). 33 of the 55 come from the game-state, combat-state and orchestrator contracts living in `Flow`; moving those contracts in W5 clears them. No open user checks.
+  - Differences from the spec above: `[SerializeReference]` is not used in project code, so it has no test. The ownership map ([[Research/Refactor Ownership Map]]) is built from IL, not Graphify and Serena. The move tool was proven on a trial move of `Timer` and `Health` (11 files, 47 edited, compiled, GUIDs kept), then reverted.
+- [ ] **W1 — Dead code** (delete only). Serena reference checks + Graphify orphans; each deletion confirmed unused by source, prefabs and scenes. Known start: `AlertPopup` and `ShowAlertPopup` (no caller, no prefab; excluded in `AssetKeyTests`). Verify: compile; W0 fixtures. User: one play session of the main route.
 - [ ] **W2 — Core, Composition and assets** (move only). `Model/`, `Utilities/`, `Services/IdGeneration` → `Core/`; `Services/VContainer`, `Services/Factory`, `CharacterFactory`, `EnemyFactory`, `UiFactory`, `EntityRegistrationExt`, `VContainerExt` → `Composition/`. Remaining asset items from the Project Organization plan: `Settings/Enemy`, `Settings/Items` → `Settings/Data/`; `Assets/Editor/Automation` → `Scripts/Editor/Automation`; decide `Assets/Prototypes`. Verify: VContainer scope tests; dependency test. User: boot to main menu, load `DefaultLocation`.
 - [ ] **W3 — Renames in place** (rename only). Namespaces `System.Ui`, `UI.Base`, bare `SoulsLike`, `Prospector.Utility.Timer`, `SoulsLike.Entities.Character.Components.*` → their target module names; asmdef `rootNamespace` aligned. Type renames only where the role word is wrong ([[Knowledge/Rules/Code Rules]] → Naming). Verify: W0-b rename-safety tests. User: open every menu screen once.
 - [ ] **W4 — Feature folders** (move only, one feature per commit): Gameplay/Entities → Character → Enemy → Combat → Movement → Animation → Equipment → World → Ui → Platform → Flow. Verify per wave end: all related fixtures + dependency test. User: main route, one enemy fight, ladder, elevator, grace rest, inventory.
@@ -155,7 +157,7 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
 
 ## Risks and Rollback
 
-- **Serialized references break on moves** if a move bypasses Unity. Mitigation: Unity-aware moves only; W0-b tests; scene and prefab spot checks per wave.
+- **Serialized references break on moves** if a file moves without its `.meta`. Mitigation: `Tools/Refactor` only; W0-b tests; scene and prefab spot checks per wave.
 - **Addressables / UI keys resolved by class name** break on renames. Mitigation: W0-b; W3 runs those tests first.
 - **Overlap with uncommitted branch work** (`fix/character-architecture` changes `Character.cs`, `EnemyActionExecutor.cs`, `CharacterScopeInstaller.cs`, scenes). Mitigation: Before-W0 step.
 - **Exception list balloons** if the module map is wrong. Mitigation: open question 1; review the first-run counts before W1.
@@ -180,7 +182,7 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
 2. One namespace per Gameplay feature (`SoulsLike.Gameplay.<Feature>`).
 3. Brace and member-order conventions apply only to files a wave touches; no formatting-only commit.
 4. [[History/Superseded/Plans/Character Architecture and Readability Improvement]] and [[History/Superseded/Plans/Project Organization Remediation Plan]] closed as superseded on approval.
-5. Character input path simplification approved (user, 2026-12-15): steps 1 and 4 in W5, step 2 in W7, step 3 in W8. Step 4 reverses [[Work/Plans/Character Clean Architecture]]'s "control seam" for future network control; `ICharacterActionExecutor` stays (the engine-free `SoulsLike.Character.Runtime` assembly needs it). Expected result: per-frame input path from seven steps to about four; `PlayerSessionInput`, `CharacterActorTick` and `IPlayerSession` removed; the gate checked once instead of three times.
+5. Character input path simplification approved (user, 2026-12-15): steps 1 and 4 in W5, step 2 in W7, step 3 in W8. Step 4 reverses [[History/Completed Plans/Character Clean Architecture]]'s "control seam" for future network control; `ICharacterActionExecutor` stays (the engine-free `SoulsLike.Character.Runtime` assembly needs it). Expected result: per-frame input path from seven steps to about four; `PlayerSessionInput`, `CharacterActorTick` and `IPlayerSession` removed; the gate checked once instead of three times.
 
 ### Original Open Questions (default in brackets)
 

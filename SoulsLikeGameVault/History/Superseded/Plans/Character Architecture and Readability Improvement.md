@@ -15,7 +15,7 @@ tags:
 # Character Architecture and Readability Improvement
 
 > [!note] Superseded 2026-12-15
-> Phases 2, 3 and 5 were completed by [[Work/Plans/Character Clean Architecture]]. Phase 1 (ownership map) is W0-f and phase 4 (`Character.cs` navigation) is W6 of [[Work/Plans/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
+> Phases 2, 3 and 5 were completed by [[History/Completed Plans/Character Clean Architecture]]. Phase 1 (ownership map) is W0-f and phase 4 (`Character.cs` navigation) is W6 of [[Work/Plans/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
 
 ## Plan Contract
 
@@ -27,7 +27,7 @@ This is a draft proposal only. The current request authorizes analysis and Obsid
 
 ### Source Research and Decisions
 
-Reviewed at commit 8d54481f on 2026-09-21. The companion [[Work/Issues/Character Aggregate Architecture and Readability]] records source locations and the current call paths. [[Knowledge/Architecture/Systems/Character System]] is useful advisory context; live source is authoritative. [[Work/Plans/Character Factory DI Refactor]] already owns the factory/scope refactor and must not be duplicated.
+Reviewed at commit 8d54481f on 2026-09-21. The companion [[Work/Issues/Character Aggregate Architecture and Readability]] records source locations and the current call paths. [[Knowledge/Architecture/Systems/Character System]] is useful advisory context; live source is authoritative. [[History/Completed Plans/Character Factory DI Refactor]] already owns the factory/scope refactor and must not be duplicated.
 
 #### Current architecture worth preserving
 
@@ -94,6 +94,6 @@ This document was produced by source and dependency inspection only. No code or 
 
 Primary files for a future implementation: Assets/Scripts/Entities/Character/Character.cs, PlayerController.cs, Assets/Scripts/Components/Equipment/EquipmentComponent.cs, Assets/Scripts/Ui/LevelUp/LevelUpUiController.cs, LevelUpUiFormatter.cs. Conditional local cleanup: Assets/Scripts/Components/BaseComponent.cs and Assets/Scripts/Components/Attack/AttackComponent.cs. Read-only comparison dependencies: CharacterActionStateMachine.cs, PlayerInputReader.cs, MovementComponent.cs, AnimatorComponent.cs, HealthComponent.cs, InventoryComponent.cs, CharacterFactory.cs, CharacterScopeInstaller.cs.
 
-Required context keys when executing: character-architecture, vault-usage, plan-workflow, unity-testing; ui-code plus the UI rules for UI controller changes. Use hitbox-architecture or animation-code only if future scope actually reaches those systems. Coordinate with [[Work/Plans/Character Factory DI Refactor]] before touching shared lifetime code.
+Required context keys when executing: character-architecture, vault-usage, plan-workflow, unity-testing; ui-code plus the UI rules for UI controller changes. Use hitbox-architecture or animation-code only if future scope actually reaches those systems. Coordinate with [[History/Completed Plans/Character Factory DI Refactor]] before touching shared lifetime code.
 
 This plan remains draft for review. The current user request ends with analysis and these Obsidian notes.

@@ -5,18 +5,22 @@ domains:
   - character
   - architecture
   - animation
-status: in-progress
+status: done
+acceptance: passed
+completed: 2026-12-25
 authority: advisory
-updated: 2026-09-22
+updated: 2026-12-25
 verified: 2026-09-22
 source_commit: 509f9d27
 tags:
   - work/plan
-  - status/in-progress
+  - status/done
 ---
 # Character Clean Architecture
 
-> [!summary] In progress — Option A selected
+> Closed 2026-12-25: the user confirmed the in-game checks. Reusable guidance: [[Knowledge/Architecture/VContainer Lifecycle]].
+
+> [!summary] Done — Option A selected
 > Execution authorized by the user on 2026-09-22. Extract a small, engine-independent rule core; retain the existing Unity components and entity integration. Use VContainer for composition, keep responsibility names and classes simple, and add short class summaries. Initial validation is compilation, error checks, and focused existing Edit Mode coverage; gameplay review follows separately.
 
 ## Plan Contract
@@ -40,7 +44,7 @@ Apply Martin's inward dependencies, policy/use-case separation, humble adapters,
 - Prepare a control seam; do not implement networking, prediction, replication or multiplayer spawning. Reuse alone does not guarantee deterministic networking.
   - Revised 2026-12-15 (user): the `IPlayerSession` seam, `PlayerSessionInput` and `CharacterActorTick` are scheduled for removal as simplification in [[Work/Plans/Clean Architecture Refactor Waves]] (Decisions 5). Reintroduce a session interface when a second controller exists.
 - Preserve the user-closed animation correlation/recovery decisions recorded in [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]]. No new tokens, watchdogs or recovery framework.
-- Coordinate registration changes with [[Work/Plans/Character Factory DI Refactor]]; preserve its existing scope topology and outstanding runtime validation.
+- Coordinate registration changes with [[History/Completed Plans/Character Factory DI Refactor]]; preserve its existing scope topology and outstanding runtime validation.
 
 ### Success Criteria
 

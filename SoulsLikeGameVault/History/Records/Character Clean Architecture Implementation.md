@@ -20,7 +20,7 @@ tags:
 
 ### Outcome
 
-Implemented the user-authorized first review pass of [[Work/Plans/Character Clean Architecture]]. VContainer composes the actor state machine/coordinator/tick and local session. Local input and camera code use session-owned contracts. Runtime actions, progression, and stamina policy compile without Unity references.
+Implemented the user-authorized first review pass of [[History/Completed Plans/Character Clean Architecture]]. VContainer composes the actor state machine/coordinator/tick and local session. Local input and camera code use session-owned contracts. Runtime actions, progression, and stamina policy compile without Unity references.
 
 ### Why
 

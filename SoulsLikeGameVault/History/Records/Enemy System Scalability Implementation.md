@@ -49,4 +49,4 @@ Created [[Knowledge/Architecture/Systems/Enemy System]], registered `enemy-archi
 
 ### Follow-Up
 
-A separate bounded Play Mode pass is still needed for real NavMesh spawning, independent health, patrol, trigger activation, grace/game-ended respawn, group/service disable and re-enable, and scope cleanup. The preceding [[Work/Plans/Enemy Factory DI Refactor]] also retains its stated gameplay validation gap. No Play Mode tests were run in this implementation pass.
+A separate bounded Play Mode pass is still needed for real NavMesh spawning, independent health, patrol, trigger activation, grace/game-ended respawn, group/service disable and re-enable, and scope cleanup. The preceding [[History/Completed Plans/Enemy Factory DI Refactor]] also retains its stated gameplay validation gap. No Play Mode tests were run in this implementation pass.

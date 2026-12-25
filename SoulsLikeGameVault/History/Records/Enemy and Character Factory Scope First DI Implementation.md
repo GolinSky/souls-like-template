@@ -19,7 +19,7 @@ tags:
 
 ### Outcome
 
-Implemented the selected factory → scope → clean entity prefab → activation → DI build → actor flow in [[Work/Plans/Enemy Factory DI Refactor]] and [[Work/Plans/Character Factory DI Refactor]]. Both plans remain in progress because runtime gameplay validation is pending.
+Implemented the selected factory → scope → clean entity prefab → activation → DI build → actor flow in [[History/Completed Plans/Enemy Factory DI Refactor]] and [[History/Completed Plans/Character Factory DI Refactor]]. Both plans remain in progress because runtime gameplay validation is pending.
 
 ### Why
 
