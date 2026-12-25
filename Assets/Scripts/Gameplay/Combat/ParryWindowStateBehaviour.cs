@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace SoulsLike.Gameplay.Combat
@@ -35,16 +34,7 @@ namespace SoulsLike.Gameplay.Combat
             ResolveDefense(animator).SetParryWindowActive(false);
         }
 
-        private static CombatDefenseComponent ResolveDefense(Animator animator)
-        {
-            CombatDefenseComponent defense = animator.GetComponentInParent<CombatDefenseComponent>();
-            if (defense == null)
-            {
-                throw new InvalidOperationException(
-                    $"Animator '{animator.name}' requires a {nameof(CombatDefenseComponent)} in its parent hierarchy.");
-            }
-
-            return defense;
-        }
+        private static CombatDefenseComponent ResolveDefense(Animator animator) =>
+            animator.GetComponentInParent<CombatDefenseComponent>();
     }
 }
