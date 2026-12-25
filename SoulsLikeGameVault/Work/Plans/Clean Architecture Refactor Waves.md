@@ -203,15 +203,22 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
   - Not merged, too small: one-line bodies such as `FormatWholeNumber` (level up, status), `ResolveExecutor` (five enemy state behaviours), and the index lookups of the four item databases.
   - Validation gaps: no Play Mode run, no player build, no profiler capture. No test runs `PlayerSessionCoordinator.PostTick`, the three screen controllers or the bake tools; equivalence rests on comparing the old and new code.
   - Character simplification step 2 — fold `CharacterActorTick` into `PlayerSessionCoordinator`: the session keeps the pending `CharacterInput` and runs the actor in its own `IPostTickable.PostTick`, so the actor still runs in the PostTick phase. Delete `CharacterActorTick` and its `CharacterScopeInstaller` registration. Keep the PostTick gates unchanged in this step (they move in W8). Verify: `CharacterScopeInstallerTests`, `CharacterActionStateMachineTests`; [[Knowledge/Guides/Performance/Hot Path Protection]] H1/H2 guard rails.
-- [ ] **W8 — Behaviour changes** (one per commit, each user-approved and accepted in game):
+- [x] **W8 — Behaviour changes** (one per commit, each user-approved and accepted in game):
   - **Approval (2026-12-25, user):** "Approve all seven" and "Run items 1–7, one commit each, queue an in-game check per item".
   - **Evidence (2026-12-25, commits `aeece797`..`ccc7e7d4`):** 351/351 Edit Mode tests pass in batch mode: the W7 selections of 54 and 265 plus 32 new tests. The standalone scene loading harness passes 10/10. 432 types mapped (was 427). Exceptions **13 → 8**: R4 7 → 2, R7 6 → 6. `ScopeRegistrations.txt` did not change. No serialized asset changed. Each commit has its own check in [[Work/User Acceptance Queue]].
-  - **Still open, so W8 is not ticked:** item 3 needs a design decision (below).
+  - **Evidence for item 3 (2026-12-25, commits `824a809a`..`826828c9`):** 356/356 Edit Mode tests pass in batch mode: the selections of 57 and 294 plus 5 new tests. The standalone scene loading harness passes 10/10. 434 types mapped (was 432), exceptions still 8. `ScopeRegistrations.txt` gained one line: `GameplayClock` in `ProjectScope`. No serialized asset changed. No item is open; the in-game checks are in [[Work/User Acceptance Queue]].
   - Item 1, done — details and contracts in [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]: fades cancel their awaiter (`aeece797`); spawn requests are rejected during a transition (`6eb47b26`); the grace checkpoint is saved after the character exists (`27dd8a36`); respawn loads the last grace's scene (`cb27f011`).
   - Item 2, done:
     - `62cfbff1`: a screen's child scope is a child of the screen, so both are destroyed and disposed together. Test: `UiFactoryTests`.
     - `3eb8e77f`: `CharacterFactory` and `EnemyFactory` dispose the new scope when creation throws, and the exception still propagates. Tests: `EntityFactoryFailureTests` (2).
-  - Item 3, stopped — the notes leave two choices open, and both change gameplay:
+  - Item 3, done. **Decision (2026-12-25, user):** "Clock A — One injected clock that stops only during scene loads; saves nothing".
+    - Clock (`824a809a`): `IGameplayClock` in `Core/Timer`, `GameplayClock` in `Platform/Scenes`, one registration in `ProjectScope`. It starts at zero, only moves forward, and holds while `ISceneService.IsLoadingScene` is true. Rules: [[Knowledge/Rules/Code Rules]] → Time.
+    - All 22 direct call sites switched: enemy 11 (`bf2a4414`), ladder 5 and elevator 2 (`db7f36f6`), `Character` 1 and `CriticalAttackController` 3 (`826828c9`). `826828c9` also switches four timers that read `Time.time` through the `Timer` default: jump, roll and fall grace in `MovementComponent`, and the contextual attack window in `AttackComponent`.
+    - Left on `Time.time`: the footstep timer in `CharacterAudioComponent`, through the `Timer` default (audio cue spacing).
+    - Behaviour change: gameplay timers no longer advance during a scene load. The world still runs behind the menu, and so do its timers.
+    - Tests: `GameplayClockTests` (4) and the roll cooldown in `MovementComponentRollContractTests` (1). `EnemyTimingTests` now checks the exact post-action delay from the clock.
+    - Gaps: no Play Mode run or profiler capture. No test drives the ladder action, elevator lever, backstab, jump, fall grace, contextual attack or enemy reaction timers with the clock.
+  - Item 3, choices considered before the decision:
     - What "pause" means. `GameState.Paused` does not stop the world: enemies keep fighting and the player can walk, and nothing sets `Time.timeScale`. A clock that stops in `Paused` would freeze enemy cooldowns, attack pacing, ladder actions and elevator levers while everything else moves.
     - What "save" must keep. No save data holds a timestamp today, and every object that owns a gameplay timer is rebuilt on a scene load.
     - Option A (recommended): one injected clock that stops only during a scene load and saves nothing. The 22 call sites get one replaceable source and tests; play in the menu stays as it is.
@@ -230,7 +237,7 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
   - Validation gaps: no Play Mode run, no player build, no profiler capture. No test runs `PlayerSessionCoordinator`, the respawn path inside one scene, or a scope that is disposed on a real `Destroy`.
   - The four issues of [[Work/Review/Architecture Lifecycle Remediation and Local Validation]].
   - `UiFactory` child-scope leak; factory cleanup on failed creation ([[Knowledge/Architecture/VContainer Lifecycle]] → Edge Cases).
-  - Pause- and save-aware game clock replacing gameplay `Time.time` ([[Knowledge/Rules/Code Rules]] → Time).
+  - Game clock replacing gameplay `Time.time`; stops for loads only, by the decision above ([[Knowledge/Rules/Code Rules]] → Time).
   - Empty `catch` in `Editor/LocationBakeTool.cs`; missing `IDisposable` on three UI controllers.
   - Character simplification step 3 — one gameplay-input gate: `PlayerSessionCoordinator` decides once per frame (alive, input blocked unless on a ladder, Idle or Paused; Paused → movement only, nothing on a ladder). Remove the re-check from the folded PostTick step and the `IsPaused` / `CanReadGameplayInput` branching from `PlayerController.Tick`. Behaviour risk: the gate is no longer re-evaluated between Tick and PostTick (death, pause or input block arriving in that window). User check: pause and unpause mid-attack and mid-roll, die during an attack, pause while on a ladder.
 - [x] **W9 — Rules and docs**: rewrite [[Knowledge/Architecture/Project Organization]] feature-first and mark it `current`; add the module map and R1–R7 to root `AGENTS.md`; register a `module-rules` context key; close superseded plans; update architecture notes' paths.

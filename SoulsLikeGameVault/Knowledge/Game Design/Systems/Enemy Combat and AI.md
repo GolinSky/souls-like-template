@@ -108,7 +108,7 @@ The legacy combat model assumed `one Animator state -> one active interval -> on
   - Removed `_waitUntil` assignment from defensive stun checks (`IsInCriticalState`, `IsParryStunned`, `IsGuardBroken`) and `_executor.BlocksDecisions`.
   - Blocked branches now stop the motor, zero locomotion, and return without modifying future decision delays.
 - **Single-Shot Post-Action Pacing**:
-  - `OnActionCompleted` sets `_postActionDecisionUntil = Time.time + PostActionDecisionDelaySeconds` **only** when `_executor.Mode == EnemyExecutionMode.Locomotion`. Intermediate combo moves (where `Mode == Action`) do not incur recovery delays.
+  - `OnActionCompleted` sets `_postActionDecisionUntil = _clock.Now + PostActionDecisionDelaySeconds` **only** when `_executor.Mode == EnemyExecutionMode.Locomotion`. Intermediate combo moves (where `Mode == Action`) do not incur recovery delays.
   - `OnActionInterrupted` sets `_postActionDecisionUntil` once upon interruption.
 - **Combat Decision Gates** (`EnemyCombatGoal`):
   - `Decide` and `CanStartAttack` evaluate `now < _postActionDecisionUntil`.

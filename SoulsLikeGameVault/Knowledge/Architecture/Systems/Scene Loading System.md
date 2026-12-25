@@ -6,7 +6,7 @@ domains:
   - lifecycle
 status: current
 authority: advisory
-updated: 2026-09-08
+updated: 2026-12-25
 verification: source and isolated control-flow tests; Unity integration pending
 tags:
   - architecture/system
@@ -24,6 +24,8 @@ Addressables releases a successful scene-load handle when its scene unload compl
 
 `GameOrchestrator` forwards calls. Menu, travel and respawn callers prepare the pending spawn first. `CharacterSpawnService` rejects that request while `ISceneService.IsLoadingScene` is true, so a rejected request cannot change the accepted one's spawn. `CoreGameOrchestrator` calls `CommitSpawn` after the character exists; only then is the spawn used up and a grace arrival saved. Respawn loads the last grace's scene when it is not the current one.
 
-Source: `Assets/Scripts/Platform/Scenes/SceneService.cs`, `Assets/Scripts/Flow/Game/GameOrchestrator.cs`, and `Assets/Settings/Data/SceneData.asset`.
+`GameplayClock` reads `IsLoadingScene` once per frame and holds gameplay time while it is true ([[Knowledge/Rules/Code Rules]] → Time).
+
+Source: `Assets/Scripts/Platform/Scenes/SceneService.cs`, `Assets/Scripts/Platform/Scenes/GameplayClock.cs`, `Assets/Scripts/Flow/Game/GameOrchestrator.cs`, and `Assets/Settings/Data/SceneData.asset`.
 
 The original sequential/rollback experiment is historical: [[History/Records/DefaultLocation Memory Optimization Phase 6 Bounded Loading]]. The user superseded it with model-owned state, concurrent dependencies, and fail-fast propagation in [[History/Records/Scene Loading Model State and Fail Fast Policy]]. This is not a memory-budget acceptance result.

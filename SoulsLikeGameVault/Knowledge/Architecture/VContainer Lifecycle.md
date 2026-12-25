@@ -26,7 +26,7 @@ Ported from the Empire at War vault on 2026-12-15 and rewritten for this project
 
 | Scope | Created by | Holds |
 |---|---|---|
-| `ProjectScope` | `Prefabs/View/VContainer/ProjectScope.prefab`, set as root in `VContainerSettings` | Project-wide services: `GameOrchestrator`, input, scenes, save, settings, audio, layers, assets, storage, `EntityLocator`. |
+| `ProjectScope` | `Prefabs/View/VContainer/ProjectScope.prefab`, set as root in `VContainerSettings` | Project-wide services: `GameOrchestrator`, input, scenes, the gameplay clock, save, settings, audio, layers, assets, storage, `EntityLocator`. |
 | `SharedSceneScope` | `Prefabs/View/VContainer/SharedScope.prefab`, placed in `DefaultLocation.unity` and sandbox scenes | `UiFactory`, `IUiService`, popups, fade. |
 | `LoadingScope` | `Prefabs/View/VContainer/LoadingScope.prefab` | Loading UI (`LoadingUiController` entry point). |
 | `MainMenuScope` | `Prefabs/View/VContainer/MainMenuScope.prefab`, parent `SharedSceneScope` | Main menu and settings UI; `MainMenuOrchestrator` entry point. |

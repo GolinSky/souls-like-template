@@ -15,7 +15,6 @@ aliases:
 tags:
   - agent/context
   - vault/rules
-  - flag/revisit
 ---
 # Code Rules
 
@@ -55,11 +54,15 @@ Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked 
 
 ## Time
 
-- Gameplay timers (cooldowns, recovery windows, reaction delays, memory forget times, leash checks) must read one time source, so pausing and loading cannot desync them.
-- Today that source is `Time.time`: `Timer` defaults to it and 22 call sites read it directly (`EnemyController`, `EnemyCombatGoal`, `EnemyService`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
-- New gameplay timing code takes its time from an injected clock or a passed-in `now`, not from `Time.time` inside the rule. `Time.deltaTime` stays for per-frame motion, and `Time.time` stays for visuals, audio cue spacing and frame budgets.
-
-Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet; until then, do not mix `Time.time` with saved timestamps. The user must first decide what it stops for: `GameState.Paused` does not stop the world, so a clock that stops there would freeze enemy timers while the enemies keep moving. Options: [[Work/Plans/Clean Architecture Refactor Waves]] → W8, item 3.
+- Gameplay timers (cooldowns, recovery windows, reaction delays, memory forget times, leash checks) read one time source: `IGameplayClock.Now` (`Core/Timer`), implemented by `GameplayClock` (`Platform/Scenes`) and registered once in `ProjectScope`.
+  - It starts at zero with the application, adds `Time.deltaTime` once per frame, and never goes back.
+  - It stops only while `ISceneService.IsLoadingScene` is true. `GameState.Paused` does not stop it, because the world keeps running behind the menu (user decision, 2026-12-25).
+  - It is never saved. Do not store its values in save data.
+- Inject the clock through the constructor or the `[Inject]` method, or take a passed-in `now`. A scene object that VContainer does not build gets it from its owning system (`ElevatorSystem` → `ElevatorEndpoint`). Engine-free code (`SoulsLike.Character.Runtime`) takes `now`.
+- **One timer, one source.** The stored timestamp and the value it is compared with both come from the clock. A `Time.time` on one side is a bug.
+- `Timer` for gameplay: pass the clock, `TimerFactory.ConstructTimer(delay, () => _clock.Now)`. The overload without a clock uses `Time.time` and is for presentation only (footstep spacing).
+- `Time.deltaTime` stays for per-frame motion, and `Time.time` stays for visuals, audio cue spacing and frame budgets.
+- Tests use `FakeGameplayClock` (`Editor/Tests`) and set `Now`.
 
 ## Errors
 
@@ -102,4 +105,4 @@ Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet;
 ## Edge Cases
 
 - A root `LifetimeScope` may need one fire-and-forget async step before any container exists: keep it a private method with a stated reason, never `async void Awake` itself.
-- `Time.time` keeps running during scene loading, so a timer started before a load can expire during it. Until a game clock exists, restart gameplay timers after a load instead of carrying them over.
+- The new scene's objects already tick while the loading scene unloads. The gameplay clock still stands still in those frames, but `Time.deltaTime` motion and recovery run.

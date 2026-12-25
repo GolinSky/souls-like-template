@@ -6,7 +6,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - test-guidelines
 aliases:
@@ -54,7 +54,7 @@ What a test should assert. How to select, run and time-box tests is in [[Knowled
 
 - NUnit: `Does.Contain(x).And.Contain(y)` on an enum array resolves to the string overload → use `Is.SupersetOf(new[] { x, y })`.
 - A transient `ScriptableObject` used across `AssetDatabase.Refresh` → set `hideFlags = HideFlags.DontUnloadUnusedAsset` and destroy it in `finally`.
-- Timing and scheduling tests assert limits, order and eventual completion, never a wall-clock budget. Inject time (`Timer` accepts a `Func<float>`) instead of waiting.
+- Timing and scheduling tests assert limits, order and eventual completion, never a wall-clock budget. Inject time (`FakeGameplayClock`, or the `Func<float>` of `Timer`) instead of waiting.
 - A new field paired with a target → test every clear path. A batch processor → test that a throwing entry is not replayed ([[Knowledge/Rules/Runtime State Safety]] → Tests).
 - Animator contract tests load the real controller with `AssetDatabase.LoadAssetAtPath`; they assert state names, transitions and parameters, not clip lengths.
 
