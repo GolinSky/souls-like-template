@@ -15,7 +15,7 @@ aliases:
   - Pause_Navigation_Route_Architecture
 tags:
   - architecture/verified
-updated: 2026-09-14
+updated: 2026-12-25
 ---
 # Pause Navigation Route Architecture
 
@@ -235,7 +235,7 @@ private static IReadOnlyCollection<ItemType> GetItemTypes(EquipmentSlotId slotId
 
 ## 5. VContainer DI Registration
 
-Registered in [`CharacterFactory.cs`](../../../../Assets/Scripts/Composition/Factories/CharacterFactory.cs):
+Registered in [`CharacterScopeInstaller.cs`](../../../../Assets/Scripts/Composition/Installers/CharacterScopeInstaller.cs):
 
 ```csharp
 builder.Register<EquipmentUiController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();

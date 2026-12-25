@@ -101,7 +101,7 @@ Each Unity-touching phase runs alone: one Unity process per project.
 
 ## Execution Notes — 2026-12-25
 
-Phases 0–6 are done. Only user acceptance is left: [[Work/User Acceptance Queue]]. Results and counts: [[History/Records/2026-12-25 HDRP to URP Migration]]. All work is uncommitted on `fix/character-architecture`.
+Phases 0–6 are done. Only user acceptance is left: [[Work/User Acceptance Queue]]. Results and counts: [[History/Records/2026-12-25 HDRP to URP Migration]]. All work is on `fix/character-architecture` in commit `e76deade`.
 
 Deviations from the plan:
 

@@ -12,6 +12,7 @@ context_keys:
   - settings-review
 aliases:
   - SETTINGS_SYSTEM_ARCHITECTURE
+updated: 2026-12-25
 tags:
   - status/needs-review
 ---
@@ -114,7 +115,7 @@ namespace SoulsLike.Platform.Audio
 ### 2.2 Domain Publisher / Subject: `IAudioService` & `AudioService`
 
 `IAudioService` acts as the domain-specific subject:
-- Holds the current settings snapshot (`CurrentSettings`).
+- Holds the current settings snapshot privately (`_settingsData`); it exposes no getter. `ISettingsService.Current` is the readable copy.
 - Exposes `UpdateSettings(IAudioSettingsData newSettings)`.
 - Maintains an observer list `IObserver<IAudioSettingsData>`.
 - Immediately notifies new observers upon registration (`AddObserver`) with the current settings snapshot.
@@ -127,7 +128,6 @@ public class AudioService : IAudioService, IInitializable, IDisposable
     private AudioSettingsData _settingsData = new();
 
     public float BaseVolume => _audioData != null ? _audioData.BaseVolume : 1f;
-    public IAudioSettingsData CurrentSettings => _settingsData;
 
     public void AddObserver(IObserver<IAudioSettingsData> observer)
     {
@@ -147,7 +147,6 @@ public class AudioService : IAudioService, IInitializable, IDisposable
 
     public void UpdateSettings(IAudioSettingsData newSettings)
     {
-        if (newSettings == null) return;
         _settingsData.MasterVolume = newSettings.MasterVolume;
         _settingsData.MusicVolume = newSettings.MusicVolume;
         _settingsData.SfxVolume = newSettings.SfxVolume;
@@ -214,9 +213,9 @@ sequenceDiagram
 
     Note over Service,Comp: Lifecycle Injection & Subscription
     Comp->>Service: AddObserver(this)
-    Service->>Comp: UpdateState(CurrentSettings) [Initial State]
+    Service->>Comp: UpdateState(_settingsData) [Initial State]
     Amb->>Service: AddObserver(this)
-    Service->>Amb: UpdateState(CurrentSettings) [Initial State]
+    Service->>Amb: UpdateState(_settingsData) [Initial State]
 
     Note over UI,Amb: Settings Change Event
     UI->>Service: UpdateSettings(newAudioSettingsDto)
@@ -331,9 +330,11 @@ graph TD
 ```
 
 ### 4.1 Persistence Workflow
-1. **Aggregated DTO**: `GameSettingsSaveData` holds typed instances of each domain's DTO (`AudioSettingsData`, `GraphicsSettingsData`, etc.).
-2. **Save**: The coordinator queries `IAudioService.CurrentSettings`, `IGraphicsService.CurrentSettings`, etc., populates `GameSettingsSaveData`, and passes it to `ISaveService.Save("settings", saveData)`.
-3. **Load**: On startup, `ISaveService.Load<GameSettingsSaveData>("settings")` deserializes the file. The coordinator delegates `audioService.UpdateSettings(saveData.Audio)`, `graphicsService.UpdateSettings(saveData.Graphics)`, etc.
+Checked against `SettingsService` on 2026-12-25. The diagram above still shows the older design.
+
+1. **Aggregated DTO**: `GameSettingsData` holds typed instances of each domain's DTO (`AudioSettingsData`, `GraphicsSettingsData`, etc.).
+2. **Save**: `SettingsService` owns the committed `Current` and the edited `Draft`. On commit it copies the draft into `Current` and passes it to `ISaveService.Save` under the key `"settings"`. It never reads settings back from the domain services.
+3. **Load**: `SettingsService.Initialize` loads `GameSettingsData`, validates it, and calls `ApplySettings` on the audio and camera services, `LoadBindingOverrides` on `IInputService`, and `Apply` on `IGraphicsSettingsApplier`.
 
 ### 4.2 UI Workflow
 - Each settings tab (Audio, Graphics, Gameplay) has its own **Presenter** bound directly to the respective domain service (or via a settings facade).

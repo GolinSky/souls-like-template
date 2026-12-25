@@ -8,6 +8,7 @@ status: current
 authority: advisory
 verified: 2026-09-07
 source_commit: fcaf410d
+updated: 2026-12-25
 context_keys:
   - hitbox-architecture
 aliases:
@@ -124,13 +125,8 @@ public readonly struct MeleeHitRequest
 ```csharp
 public readonly struct MeleeHitResult
 {
-    public long AttackerEntityId { get; }
-    public long DefenderEntityId { get; }
-    public int AttackInstanceId { get; }
     public MeleeHitResultType Type { get; }
     public HitDirection Direction { get; }
-    public ImpactLevel ImpactLevel { get; }
-    public DamageResult Damage { get; }
 }
 
 public enum MeleeHitResultType
@@ -186,11 +182,11 @@ The ordered breakdown below is the authoritative detail. This compact pipeline r
 5. **Health Damage & Kill Check**:
    - Forwards `DamageRequest` to `HealthComponent.ApplyDamage`. If `Killed == true`, returns `Killed`, suppressing stagger/stance reactions in favor of death.
 6. **Stance Break Evaluation**:
-   - Subtracts `StanceDamage` from `_currentStance`. If stance reaches zero, sets `HasCriticalOpportunity = true` and returns `StanceBroken`.
+   - Subtracts `StanceDamage` from `CombatDefenseModel.CurrentStance`. If stance reaches zero, sets `HasCriticalOpportunity = true` and returns `StanceBroken`.
 7. **Poise Stagger Evaluation**:
-   - Effective Poise = `_currentPoise + (_isHyperArmorActive ? _hyperArmorPoiseBonus : 0f)`.
-   - If `PoiseDamage >= EffectivePoise` (and `_canBeInterrupted == true`), returns `PoiseStaggered`, interrupts defender action, and resets poise to `maxPoise`.
-   - If `PoiseDamage < EffectivePoise`, decreases `_currentPoise`, sets recovery delay timer (`poiseRecoveryDelaySeconds = 1.0s`), and continues without stagger.
+   - Effective Poise = `CurrentPoise + (_isHyperArmorActive ? _hyperArmorPoiseBonus : 0f)`.
+   - If `PoiseDamage` is at or above the effective poise (and `_canBeInterrupted == true`), returns `PoiseStaggered`, interrupts defender action, and resets poise to `maxPoise`.
+   - If `PoiseDamage` is below it, decreases `CurrentPoise`, sets recovery delay timer (`poiseRecoveryDelaySeconds = 1.0s`), and continues without stagger.
 8. **Normal Directional Hit**:
    - If relative direction is `HitDirection.Back`, returns `HitFromBack`; otherwise returns `Hit`.
 

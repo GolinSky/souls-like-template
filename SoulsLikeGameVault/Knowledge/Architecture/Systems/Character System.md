@@ -9,7 +9,7 @@ status: needs-review
 authority: advisory
 verified: 2026-09-22
 source_commit: 509f9d27
-updated: 2026-09-22
+updated: 2026-12-25
 context_keys:
   - character-architecture
 aliases:
@@ -38,7 +38,7 @@ Character keeps Unity effects and entity integration outside an engine-independe
 | `CharacterProgressionRules` | Calculate levels, rune costs, and projected stat values shared by UI preview and commit. |
 | `CharacterStaminaPolicy` | Calculate stamina admission thresholds and attack costs; adapters preserve physical acceptance and charging order. |
 
-VContainer constructs the state machine, coordinator, actor tick, and local session in the existing character scope. The runtime assembly has `noEngineReferences: true`; its vectors use `System.Numerics`. Unity adapters convert vectors at the boundary. HealthComponent remains the only mutable resource owner. No networking, recovery framework, or second resource state store is introduced.
+VContainer constructs the state machine, coordinator, and local session in the existing character scope. The runtime assembly has `noEngineReferences: true`; its vectors use `System.Numerics`. Unity adapters convert vectors at the boundary. HealthComponent remains the only mutable resource owner. No networking, recovery framework, or second resource state store is introduced.
 
 
 ## 2. Entity Identity & Lifetime Management
@@ -186,7 +186,7 @@ There is no separate entry for scripted control: input reaches the actor only th
 | `EquipmentSwapOut`, `EquipmentSwapIn` | `Enter` / `Progress` / `Exit` | `EquipmentComponent.HandleAnimationState`<br/>`CharacterActionStateMachine` |
 | `Spawn` | `Enter` / `Exit` | Sets/Clears `MovementLockReason.Spawn` and State Machine input block |
 | `Death` | `Exit` | Clears `_isDeathAnimationPlaying`, fires `OnDeathAnimationCompleted` |
-| `Parry` | `Enter` / `Exit` | Sets/Clears `MovementLockReason.Parry` and input block |
+| `Parry` | `Enter` / `QueueCheck` / `Exit` | `Enter` sets `MovementLockReason.Parry` and the input block; `QueueCheck` or `Exit` clears both |
 | `HitReaction` | `Enter` / `Exit` | `CombatDefenseComponent.SetHitReaction(true / false)` |
 | `ParryStun` | `Enter` / `Exit` | `CombatDefenseComponent.SetParryStunned(true / false)` |
 | `GraceUnblock`, `GraceRestStart`, `GraceRestEnd` | `Enter` / `Exit` | `Character.HandleGraceAnimationState` (advances `GracePhase` and resolves `UniTaskCompletionSource`) |

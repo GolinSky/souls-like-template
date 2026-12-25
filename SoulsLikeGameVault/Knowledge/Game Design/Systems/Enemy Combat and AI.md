@@ -7,7 +7,7 @@ domains:
   - ai
 status: needs-review
 authority: advisory
-updated: 2026-09-07
+updated: 2026-12-25
 aliases:
   - Enemy Combat & AI Systems
 tags:
@@ -103,7 +103,7 @@ The legacy combat model assumed `one Animator state -> one active interval -> on
 - **Dedicated Timers**:
   - `_patrolWaitUntil` (`EnemyPatrolGoal`): Exclusively tracks dwell waiting at patrol waypoints, configured via `PatrolWaitSeconds`.
   - `_postActionDecisionUntil` (`EnemyCombatGoal`): Exclusively gates combat decisions and attack initiation following action completion or interruption, configured via `PostActionDecisionDelaySeconds`.
-  - `_nextDecisionTime` (`EnemyController`): Continues to govern continuous decision tick evaluation (`DecisionIntervalSeconds`).
+  - `_nextDecisionTime` (`EnemyController`): Continues to govern continuous decision tick evaluation (`DecisionInterval`).
 - **Elimination of Frame-by-Frame Timer Inflation**:
   - Removed `_waitUntil` assignment from defensive stun checks (`IsInCriticalState`, `IsParryStunned`, `IsGuardBroken`) and `_executor.BlocksDecisions`.
   - Blocked branches now stop the motor, zero locomotion, and return without modifying future decision delays.

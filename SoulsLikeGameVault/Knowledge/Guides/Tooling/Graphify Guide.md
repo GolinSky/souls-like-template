@@ -6,7 +6,7 @@ domains:
 status: current
 authority: advisory
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - graphify
 aliases:
@@ -28,10 +28,10 @@ Graphify turns `Assets/Scripts` into a knowledge graph (`graphify-out/graph.json
 
 - Scope (`.graphifyignore`): `Assets/Scripts/**` minus `Assets/Scripts/Editor/**` and the generated `Platform/Input/ProjectInputActions.cs`.
 - Rebuilds: git hooks (`post-commit`, `post-checkout`, installed by `graphify hook install`) rebuild the code graph after each commit or branch switch. There is no watcher, so uncommitted edits are not in the graph.
-- Current graph: built 2026-09-22 20:01, matching the last commit `4aceaa46`. Every uncommitted change since then is missing from it.
+- Freshness: `graphify-out/GRAPH_REPORT.md` names the commit the graph was built from. Compare it with `git rev-parse HEAD`.
 - Versions: CLI, hooks, skill and MCP all run `graphify` 0.9.125 (MCP pin `graphifyy[mcp]==0.9.125` since 2026-12-15).
 - MCP tools available in 0.9.125: `query_graph`, `affected`, `get_node`, `get_section`, `get_neighbors`, `get_community`, `god_nodes`, `graph_stats`, `shortest_path`, `import_cycles`, plus PR tools. Codex enables only `query_graph`, `get_node`, `get_neighbors`, `god_nodes`, `graph_stats`, `shortest_path`.
-- Size at the last build: 5,274 nodes, 10,527 edges, 307 communities.
+- Size at `5c45c966` (2026-12-25): 4,874 nodes, 11,092 edges, 253 communities.
 
 ## Edge Cases
 

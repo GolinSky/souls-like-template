@@ -6,7 +6,7 @@ domains:
   - inventory
 status: needs-review
 authority: advisory
-updated: 2026-09-07
+updated: 2026-12-25
 context_keys:
   - inventory-ui
 aliases:
@@ -239,8 +239,8 @@ Managed by `InventoryViewStateController` manipulating `CanvasGroup` visibility 
 | :--- | :--- | :--- |
 | [`InventoryUi`](../../../../Assets/Scripts/Ui/Inventory/InventoryUi.cs) | `SoulsLike.Ui.Inventory` | Root View component (inherits `BaseUi`). Manages grid instantiation, column sub-views, and 5-column navigation. |
 | [`InventoryUiController`](../../../../Assets/Scripts/Ui/Inventory/InventoryUiController.cs) | `SoulsLike.Ui.Inventory` | Controller / Presenter. Handles category filtering, item focus/submission, stat calculations, and view state actions. |
-| [`IInventoryPresenter`](../../../../Assets/Scripts/Ui/Inventory/IInventoryPresenter.cs) | `SoulsLike.Ui.Inventory` | Presenter contract defining `SelectPrimaryCategory`, `SelectSubCategory`, `OnItemFocused`, `OnItemSubmitted`, `CloseInventory`, `ToggleLoreView`, `ToggleSimpleView`. |
-| [`IInventoryRoute`](../../../../Assets/Scripts/Ui/Inventory/IInventoryRoute.cs) | `SoulsLike.Ui.Inventory` | Pause navigation route interface. Exposes `Open(itemTypes, onSelected)` for modal equipment item selection. |
+| [`IInventoryPresenter`](../../../../Assets/Scripts/Ui/Inventory/IInventoryPresenter.cs) | `SoulsLike.Ui.Inventory` | Presenter contract defining `SelectPrimaryCategory`, `SelectSubCategory`, `OnItemFocused`, `OnItemSubmitted`, `ToggleLoreView`, `ToggleSimpleView`. |
+| [`IInventoryRoute`](../../../../Assets/Scripts/Ui/Inventory/IInventoryRoute.cs) | `SoulsLike.Ui.Inventory` | Pause navigation route interface. Exposes `Open(itemTypes, itemSelected)` for modal equipment item selection. |
 | [`InventoryViewStateController`](../../../../Assets/Scripts/Ui/Inventory/InventoryViewStateController.cs) | `SoulsLike.Ui.Inventory` | View state switcher orchestrating `CanvasGroup` visibility for DualPanel, LoreView, and SimpleView. |
 | [`InventorySlotUI`](../../../../Assets/Scripts/Ui/Inventory/InventorySlotUI.cs) | `SoulsLike.Ui.Inventory` | Grid slot widget handling icons, badges, stack quantities, unmet overlays, and EventSystem focus. |
 | [`ItemDetailsUi`](../../../../Assets/Scripts/Ui/Inventory/ItemDetailsUi.cs) | `SoulsLike.Ui.Inventory` | Detailed item specs card (damage ratings, scaling grades, requirements, weapon skill). |
@@ -249,10 +249,10 @@ Managed by `InventoryViewStateController` manipulating `CanvasGroup` visibility 
 | [`InventoryItemViewData`](../../../../Assets/Scripts/Ui/Inventory/Data/InventoryItemViewData.cs) | `SoulsLike.Ui.Inventory` | UI presentation data model computed from `InventoryEntry`, `ItemCatalog`, `EquipmentComponent`, and `CharacterAttributeStats`. |
 
 ### VContainer DI Registration & Lifecycle
-`InventoryUiController` is registered as a Singleton in `CharacterFactory.cs` under the player's `CharacterScope`:
+`InventoryUiController` is registered as a Singleton in `CharacterScopeInstaller.cs`, the player's scope:
 
 ```csharp
-// Registered in CharacterFactory.cs
+// Registered in CharacterScopeInstaller.cs
 builder.Register<InventoryUiController>(Lifetime.Singleton)
        .AsSelf()
        .AsImplementedInterfaces();

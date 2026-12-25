@@ -9,12 +9,14 @@ status: current
 authority: advisory
 verified: 2026-09-07
 source_commit: fcaf410d
+updated: 2026-12-25
 context_keys:
   - layer-architecture
 aliases:
   - LAYER_SERVICE_SYSTEM_ARCHITECTURE
 tags:
   - architecture/verified
+  - flag/issue
 ---
 # Layer Service System Architecture Guide
 
@@ -122,6 +124,9 @@ namespace SoulsLike.Platform.Layer
 }
 ```
 
+> [!warning] Conflict with source (`flag/issue`, 2026-12-25)
+> `LayerService` checks nothing itself, so the exceptions named below do not exist. A missing key fails in the dictionary lookup; a zero or multi-bit mask passes, and `GetLayer` returns the highest set bit. `LayerData` has no `OnValidate` either (5.2). Next action: decide whether the code should check, or correct this note.
+
 #### Contract Guarantees:
 - `GetLayerMask(LayerName)`: Always returns a bitmask with exactly one bit set. Throws `InvalidOperationException` if missing, zero, or multi-bit.
 - `GetLayer(LayerName)`: Returns the integer layer index (0–31).
@@ -133,7 +138,7 @@ namespace SoulsLike.Platform.Layer
 Located at canonical path `Assets/Settings/Data/LayerData.asset`:
 
 ```csharp
-public class LayerData : Model.Data
+public class LayerData : SoulsLike.Core.Data
 {
     [SerializeField] private SerializedDictionary<LayerName, LayerMask> singleLayers;
     [SerializeField] private SerializedDictionary<LayerMaskName, LayerMask> sharedMasks;

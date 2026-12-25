@@ -6,7 +6,7 @@ domains:
   - equipment
 status: needs-review
 authority: advisory
-updated: 2026-09-14
+updated: 2026-12-25
 context_keys:
   - equipment-ui
 aliases:
@@ -182,10 +182,10 @@ Focus state is retained when `Bind` refreshes an item. `EquipmentUi.Show` restor
 | [`EquipmentSlotCatalog`](../../../../Assets/Scripts/Gameplay/Equipment/EquipmentSlots.cs) | `SoulsLike.Gameplay.Equipment` | Static catalog defining slot groups, compatibility groups, cyclability, and display names for all 28 slots. |
 
 ### VContainer DI Registration & Lifecycle
-`EquipmentUiController` is registered as a Singleton in `CharacterFactory.cs` under the player's `CharacterScope`:
+`EquipmentUiController` is registered as a Singleton in `CharacterScopeInstaller.cs`, the player's scope:
 
 ```csharp
-// Registered in CharacterFactory.cs
+// Registered in CharacterScopeInstaller.cs
 builder.Register<EquipmentUiController>(Lifetime.Singleton)
        .AsSelf()
        .AsImplementedInterfaces();

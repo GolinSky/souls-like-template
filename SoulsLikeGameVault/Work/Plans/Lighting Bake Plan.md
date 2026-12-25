@@ -25,7 +25,7 @@ Each scene will bake with the 27 `PointLights` and 33 `SpotLights` from the actu
 
 ## Implementation Changes
 
-- Surgically update `Assets/Editor/LocationBakeTool.cs`:
+- Surgically update `Assets/Scripts/Editor/LocationBakeTool.cs`:
   - Copy only the complete `PointLights` and `SpotLights` hierarchies, preserving world transforms and component properties.
   - Fail immediately if either required source root is missing.
   - Remove every existing `_BakeCopiedLightsContainer`, including inactive duplicates; this fixes the current duplicates in Blueprints, CandleHolder, and Candles.

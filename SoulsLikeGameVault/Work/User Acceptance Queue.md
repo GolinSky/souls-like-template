@@ -41,7 +41,7 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 
 ### HDRP to URP Migration
 
-The migration is complete and uncommitted. Known differences: [[History/Records/2026-12-25 HDRP to URP Migration]].
+The migration is complete (commit `e76deade`). Known differences: [[History/Records/2026-12-25 HDRP to URP Migration]].
 
 - [ ] [[Work/Review/HDRP to URP Migration]] — first Editor open: let materials reimport; nothing is pink and the Console shows no errors. Unity creates `ProjectSettings/URPProjectSettings.asset`.
 - [ ] [[Work/Review/HDRP to URP Migration]] — `DefaultLocation` interior: accept or tune shadow darkness, the brighter and bluer floor, carpet detail, the rose window (white, was warm gold), item glow (thinner, greenish) and bloom (hotter).

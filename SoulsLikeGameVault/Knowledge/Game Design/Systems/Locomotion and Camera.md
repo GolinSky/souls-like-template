@@ -11,7 +11,7 @@ domains:
   - targeting
 status: proposed
 authority: advisory
-updated: 2026-09-07
+updated: 2026-12-25
 aliases:
   - System Specification - Souls-like Locomotion & Camera System
 tags:
@@ -21,6 +21,9 @@ tags:
 # System Specification: Souls-like Locomotion & Camera System
 
 > Authoritative specification for the 3rd-person character locomotion, Cinemachine 3 camera controller, and target-lock tracking system in SoulsLikeTemplate.
+
+> [!warning] Needs review (2026-12-25)
+> Most camera numbers below no longer match the constants in `CameraService`: sensitivity, pitch clamps, lock-on pitch and heading distances, follow smoothing and airborne lag. For example, the pitch clamps are -30° and 70° in code, -80° and 80° here. Live source wins; decide whether this spec or the code holds the intended values.
 
 ---
 
@@ -63,7 +66,7 @@ flowchart TD
   - Pointer (Mouse): `MouseYawDegreesPerPixel = 0.15°/px`, `MousePitchDegreesPerPixel = 0.15°/px`.
   - Gamepad Stick: `StickYawDegreesPerSecond = 180°/s`, `StickPitchDegreesPerSecond = 135°/s`.
 - **Clamping**: Clamped between `BottomClamp = -80.0°` and `TopClamp = 80.0°`.
-- **Shoulder Angle Toggle**: `SwitchAngle()` triggers DOTween tweening of `CameraSide` ($0.0 \leftrightarrow 1.0$) with `SwitchAngleDuration = 0.25s`.
+- **Shoulder Side**: `CameraSide` comes from the rig settings in `CameraData` (default `0.5`, centered). There is no shoulder toggle.
 - **Collision Handling**: Cinemachine Third Person Follow damping and collision raycasts.
 
 ### 2.2 Character Orientation & Facing
@@ -123,8 +126,8 @@ To keep jumping and landing readable without jarring camera snaps, [`CameraServi
 
 ## 5. Transition Logic & Break Conditions
 
-### 5.1 Lock-On Acquisition (`OnLockOnButtonPressed`)
-1. [`PlayerController.HandleLockOnInput`](../../../../Assets/Scripts/Gameplay/Character/PlayerController.cs) invokes [`TargetingService.TryAcquireTarget`](../../../../Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs).
+### 5.1 Lock-On Acquisition
+1. [`PlayerSessionCoordinator.HandleLockOnInput`](../../../../Assets/Scripts/Gameplay/Character/PlayerSession/PlayerSessionCoordinator.cs) invokes [`TargetingService.TryAcquireTarget`](../../../../Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs).
 2. `TargetingService` iterates all registered `EntityType.Enemy` candidates within `MAX_LOCK_ON_DISTANCE = 20.0m` and selects the closest alive entity.
 3. **On Success**:
    - `Character.SetLockOnTarget(true, entityId)` engages locked movement and target-facing orientation.
