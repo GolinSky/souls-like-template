@@ -210,22 +210,5 @@ namespace SoulsLike.Ui.FpsCounter
                 Destroy(_backgroundTexture);
             }
         }
-
-        /// <summary>
-        /// Resets Min/Max FPS stats tracking.
-        /// </summary>
-        public void ResetMinMax()
-        {
-            _minFps = float.MaxValue;
-            _maxFps = 0f;
-        }
-
-        /// <summary>
-        /// Show or hide the FPS counter programmatically.
-        /// </summary>
-        public void SetVisible(bool visible)
-        {
-            showFpsCounter = visible;
-        }
     }
 }

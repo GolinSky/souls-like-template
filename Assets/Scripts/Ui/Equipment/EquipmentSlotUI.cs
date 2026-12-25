@@ -39,7 +39,6 @@ namespace SoulsLike.Ui.Equipment
         public EquipmentSlotId SlotId { get; private set; }
         public InventoryItemViewData CurrentItem { get; private set; }
         public bool IsLocked { get; private set; }
-        public bool IsEmpty => CurrentItem == null;
         public Sprite EmptyIcon => emptyIcon;
 
         public event Action<EquipmentSlotUI> SlotFocused;

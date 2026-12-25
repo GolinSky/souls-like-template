@@ -49,11 +49,6 @@ namespace SoulsLike.Ui.Settings
             }
         }
 
-        public void SetVisible(bool visible)
-        {
-            gameObject.SetActive(visible);
-        }
-
         public void SetFloat(float value, string displayValue)
         {
             if (slider != null)

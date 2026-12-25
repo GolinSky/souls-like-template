@@ -54,12 +54,6 @@ namespace SoulsLike.Ui.Inventory
             }
         }
 
-        public void CycleState()
-        {
-            int next = ((int)CurrentState + 1) % 3;
-            SetState((InventoryViewState)next);
-        }
-
         public void ToggleLoreView()
         {
             if (CurrentState == InventoryViewState.LoreView)

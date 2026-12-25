@@ -30,9 +30,5 @@ namespace UI.Base
             var match = buttonMappings.Find(x => x.inputType == type);
             return match?.buttonPrefab;
         }
-
-#if UNITY_EDITOR
-        public IReadOnlyList<ButtonTypeMap> Editor_GetMappings() => buttonMappings;
-#endif
     }
 }

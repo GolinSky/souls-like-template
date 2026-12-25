@@ -7,7 +7,6 @@ namespace SoulsLike.Ui.LevelUp
     {
         public const string INCREASED_COLOR_HEX = "7CB5EC";
         public const string UNAFFORDABLE_COLOR_HEX = "E05252";
-        public const string DEFAULT_TEXT_COLOR_HEX = "DDD6C8";
 
         public static string FormatWholeNumber(int value)
         {
