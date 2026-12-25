@@ -10,9 +10,6 @@ namespace SoulsLike.Ui.Status
 {
     public sealed class StatusUi : BaseUi
     {
-        private const float REFERENCE_WIDTH = 1920f;
-        private const float REFERENCE_HEIGHT = 1080f;
-
         [Header("Reference Layout")]
         [SerializeField] private RectTransform contentRoot;
 
@@ -194,18 +191,7 @@ namespace SoulsLike.Ui.Status
 
         private void FitContentToRoot()
         {
-            contentRoot.anchorMin = new Vector2(0.5f, 0.5f);
-            contentRoot.anchorMax = new Vector2(0.5f, 0.5f);
-            contentRoot.pivot = new Vector2(0.5f, 0.5f);
-            contentRoot.anchoredPosition = Vector2.zero;
-            contentRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, REFERENCE_WIDTH);
-            contentRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, REFERENCE_HEIGHT);
-
-            Rect rootRect = _rootRectTransform.rect;
-            float scale = Mathf.Min(
-                rootRect.width / REFERENCE_WIDTH,
-                rootRect.height / REFERENCE_HEIGHT);
-            contentRoot.localScale = Vector3.one * scale;
+            ReferenceResolutionFitter.Fit(contentRoot, _rootRectTransform);
         }
 
         private static void ConfigureNavigation(
