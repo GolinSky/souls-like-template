@@ -13,8 +13,6 @@ namespace SoulsLike.Platform.Cameras
     public class CameraService : MonoBehaviour, ICameraService
     {
         private const float DIRECTION_THRESHOLD_SQR = 0.0001f;
-        private const float SWITCH_ANGLE_DURATION = 0.4f;
-        private const Ease SWITCH_ANGLE_EASE = Ease.InOutQuad;
         private const float ZOOM_FOV = 48f;
         private const float ZOOM_DURATION = 0.3f;
         private const Ease ZOOM_EASE = Ease.OutSine;
@@ -95,7 +93,6 @@ namespace SoulsLike.Platform.Cameras
         [SerializeField] private float debugCameraTargetDistance = 3.3f;
 #endif
 
-        private Tween _switchTween;
         private Tween _zoomTween;
         private Tween _rigTween;
         private Tween _lockAimTiltTween;
@@ -134,7 +131,6 @@ namespace SoulsLike.Platform.Cameras
         private void OnDestroy()
         {
             _settingsService?.UnregisterCameraService(this);
-            _switchTween?.Kill();
             _zoomTween?.Kill();
             _rigTween?.Kill();
             _lockAimTiltTween?.Kill();
@@ -243,27 +239,6 @@ namespace SoulsLike.Platform.Cameras
         public float GetYaw()
         {
             return _cinemachineTargetYaw;
-        }
-
-        public void SwitchAngle()
-        {
-            _switchTween?.Kill();
-
-            float currentFreeSide = _freeLookCamera.CameraSide;
-            float targetSide = currentFreeSide < 0.5f ? 1.0f : 0.0f;
-            _freeLookCamera.CameraSide = targetSide;
-
-            if (_lockOnTargetEntityId.HasValue || _lockBlend > 0.001f)
-            {
-                return;
-            }
-
-            _switchTween = DOTween.To(
-                () => cinemachineThirdPersonFollow.CameraSide,
-                value => cinemachineThirdPersonFollow.CameraSide = value,
-                targetSide,
-                SWITCH_ANGLE_DURATION)
-                .SetEase(SWITCH_ANGLE_EASE);
         }
 
         public void SetZoom(bool isZoomed)

@@ -24,11 +24,6 @@ namespace SoulsLike.Platform.Scenes
             return _sceneData.GetSceneById(activeScene);
         }
 
-        public SceneType GetSceneByPath(string scenePath)
-        {
-            return _sceneData.GetSceneByPath(scenePath);
-        }
-
         public bool TryGetDependencies(SceneType sceneType, out SceneReference[] scenesToLoad) =>
             _sceneData.TryGetDependencies(sceneType, out scenesToLoad);
     }

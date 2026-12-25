@@ -56,13 +56,6 @@ namespace SoulsLike.Platform.Storage
 
         public T GetData<T>(Enum key, T defaultValue = default) => GetData<T>(key.ToString(), defaultValue);
 
-        public bool HasData(string key)
-        {
-            return File.Exists(GetFilePath(key));
-        }
-
-        public bool HasData(Enum key) => HasData(key.ToString());
-
         public void DeleteData(string key)
         {
             try

@@ -141,28 +141,6 @@ namespace SoulsLike.Platform.Save
             TryCloudDelete(fileName);
         }
 
-        public void DeleteAll()
-        {
-            try
-            {
-                if (Directory.Exists(_saveFolderPath))
-                {
-                    string[] files = Directory.GetFiles(_saveFolderPath, "*" + FILE_EXTENSION);
-                    foreach (string file in files)
-                    {
-                        File.Delete(file);
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"[SaveService] Failed to delete all saves: {e.Message}");
-            }
-
-            PlayerPrefs.DeleteAll();
-            PlayerPrefs.Save();
-        }
-
         private string GetFilePath(string fileName)
         {
             return Path.Combine(_saveFolderPath, fileName + FILE_EXTENSION);

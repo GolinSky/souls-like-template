@@ -9,7 +9,6 @@ namespace SoulsLike.Platform.Cameras
         void UpdateFollowTarget(bool grounded, float verticalVelocity);
         void UpdateRotation(Vector2 look);
         float GetYaw();
-        void SwitchAngle();
         void SetLockOnTarget(long? targetEntityId);
         void ClearLockOnTarget();
         void RecenterCamera();

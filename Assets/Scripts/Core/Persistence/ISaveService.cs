@@ -6,6 +6,5 @@ namespace SoulsLike.Core
         void Save<T>(string fileName, T data);
         T Load<T>(string fileName);
         void Delete(string fileName);
-        void DeleteAll();
     }
 }

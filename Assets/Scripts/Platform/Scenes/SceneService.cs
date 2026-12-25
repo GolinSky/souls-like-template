@@ -60,11 +60,6 @@ namespace SoulsLike.Platform.Scenes
         }
 
 
-        public SceneType GetSceneType(string scenePathOrName)
-        {
-            return _sceneModel.GetSceneByPath(scenePathOrName);
-        }
-
         private async UniTask<AsyncOperationHandle<SceneInstance>> LoadLoadingScene(SceneReference loadingScene)
         {
             var operation = StartSceneLoad(loadingScene, LoadSceneMode.Single);

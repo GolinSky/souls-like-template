@@ -209,18 +209,12 @@ namespace SoulsLike.Editor.Tests.Settings
             {
                 Data = null;
             }
-
-            public void DeleteAll()
-            {
-                Data = null;
-            }
         }
 
         private sealed class FakeAudioService : IAudioService
         {
             public AudioSettingsData Applied { get; private set; } = new();
             public float BaseVolume => 1f;
-            public IAudioSettingsData CurrentSettings => Applied;
 
             public void AddObserver(SoulsLike.Core.IObserver<IAudioSettingsData> observer)
             {
@@ -266,8 +260,6 @@ namespace SoulsLike.Editor.Tests.Settings
             {
             }
 
-            public string SaveBindingOverrides() => string.Empty;
-
             public void LoadBindingOverrides(string bindingOverridesJson)
             {
                 if (ThrowOnInvalidJson && bindingOverridesJson == "bad-json")
@@ -306,16 +298,6 @@ namespace SoulsLike.Editor.Tests.Settings
             public SettingsCapabilities Capabilities => new(false, true);
 
             public IReadOnlyList<DisplayModeData> GetAvailableDisplayModes() => Modes;
-
-            public GraphicsSettingsData GetCurrentSettings()
-            {
-                return new GraphicsSettingsData
-                {
-                    WindowMode = FullScreenMode.FullScreenWindow,
-                    DisplayMode = SettingsDataUtility.Copy(Modes[0]),
-                    QualityLevelName = QualitySettings.names[QualitySettings.GetQualityLevel()]
-                };
-            }
 
             public void Apply(GraphicsSettingsData settings)
             {

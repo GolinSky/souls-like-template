@@ -114,11 +114,6 @@ namespace SoulsLike.Editor.Tests.Spawn
             {
                 Data = null;
             }
-
-            public void DeleteAll()
-            {
-                Data = null;
-            }
         }
 
         private sealed class FakeSceneService : ISceneService
@@ -129,8 +124,6 @@ namespace SoulsLike.Editor.Tests.Spawn
             public SceneType DefaultScene { get; set; }
 
             public Cysharp.Threading.Tasks.UniTask LoadScene(SceneType sceneType) => default;
-
-            public SceneType GetSceneType(string scenePathOrName) => default;
         }
     }
 }

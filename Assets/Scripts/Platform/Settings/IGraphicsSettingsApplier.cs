@@ -6,7 +6,6 @@ namespace SoulsLike.Platform.Settings
     {
         SettingsCapabilities Capabilities { get; }
         IReadOnlyList<DisplayModeData> GetAvailableDisplayModes();
-        GraphicsSettingsData GetCurrentSettings();
         void Apply(GraphicsSettingsData settings);
     }
 }

@@ -152,10 +152,6 @@ namespace SoulsLike.Editor.Tests.EnemyHealth
             }
 
             public float GetYaw() => 0f;
-            public void SwitchAngle()
-            {
-            }
-
             public void SetLockOnTarget(long? targetEntityId)
             {
             }

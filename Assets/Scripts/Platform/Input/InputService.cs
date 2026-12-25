@@ -19,7 +19,6 @@ namespace SoulsLike.Platform.Input
         bool WasUiBackConsumedThisFrame { get; }
 
         void ConsumeUiBack();
-        string SaveBindingOverrides();
         void LoadBindingOverrides(string bindingOverridesJson);
         void ClearBindingOverrides();
     }
@@ -101,11 +100,6 @@ namespace SoulsLike.Platform.Input
         public void ConsumeUiBack()
         {
             _uiBackConsumedFrame = Time.frameCount;
-        }
-
-        public string SaveBindingOverrides()
-        {
-            return _projectInputActions.asset.SaveBindingOverridesAsJson();
         }
 
         public void LoadBindingOverrides(string bindingOverridesJson)

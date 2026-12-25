@@ -207,7 +207,6 @@ namespace SoulsLike.Editor.Tests.Inventory
             public void SelectSubCategory(InventorySubCategory category) { }
             public void OnItemFocused(InventoryEntryId entryId) { }
             public void OnItemSubmitted(InventoryEntryId entryId) { }
-            public void CloseInventory() { }
             public void ToggleLoreView() { }
             public void ToggleSimpleView() { }
         }

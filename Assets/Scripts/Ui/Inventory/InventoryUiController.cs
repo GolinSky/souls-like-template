@@ -124,16 +124,6 @@ namespace SoulsLike.Ui.Inventory
             CloseRequested?.Invoke();
         }
 
-        public void CloseInventory()
-        {
-            if (_view.IsHidden)
-            {
-                return;
-            }
-
-            CloseRequested?.Invoke();
-        }
-
         public void ToggleLoreView() => _view.ToggleLoreView();
         public void ToggleSimpleView() => _view.ToggleSimpleView();
 

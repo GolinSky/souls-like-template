@@ -17,7 +17,6 @@ namespace SoulsLike.Platform.Audio
         }
 
         public float BaseVolume => _audioData != null ? _audioData.BaseVolume : 1f;
-        public IAudioSettingsData CurrentSettings => _settingsData;
 
         public void Initialize()
         {

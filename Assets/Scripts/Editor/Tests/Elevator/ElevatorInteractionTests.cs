@@ -271,8 +271,6 @@ namespace SoulsLike.Editor.Tests.Elevator
                 _data.TryGetValue(key, out object value) ? (T)value : defaultValue;
 
             public T GetData<T>(Enum key, T defaultValue = default) => GetData(key.ToString(), defaultValue);
-            public bool HasData(string key) => _data.ContainsKey(key);
-            public bool HasData(Enum key) => HasData(key.ToString());
             public void DeleteData(string key) => _data.Remove(key);
             public void DeleteData(Enum key) => DeleteData(key.ToString());
         }
@@ -285,7 +283,6 @@ namespace SoulsLike.Editor.Tests.Elevator
             public void UpdateFollowTarget(bool grounded, float verticalVelocity) { }
             public void UpdateRotation(Vector2 look) { }
             public float GetYaw() => 0f;
-            public void SwitchAngle() { }
             public void SetLockOnTarget(long? targetEntityId) { }
             public void ClearLockOnTarget() { }
             public void RecenterCamera() { }

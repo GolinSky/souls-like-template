@@ -40,16 +40,6 @@ namespace SoulsLike.Platform.Settings
             return modes;
         }
 
-        public GraphicsSettingsData GetCurrentSettings()
-        {
-            return new GraphicsSettingsData
-            {
-                WindowMode = Screen.fullScreenMode,
-                DisplayMode = ToDisplayMode(Screen.currentResolution),
-                QualityLevelName = QualitySettings.names[QualitySettings.GetQualityLevel()]
-            };
-        }
-
         public void Apply(GraphicsSettingsData settings)
         {
             int qualityLevel = GetQualityLevel(settings.QualityLevelName);
