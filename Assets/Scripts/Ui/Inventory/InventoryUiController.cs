@@ -191,7 +191,7 @@ namespace SoulsLike.Ui.Inventory
             _view.PopulateGrid(items);
             _view.DisplayGridHeader(_primaryCategory, items.Count);
             EquipmentLoadout loadout = _equipment.BuildLoadout();
-            float equipWeight = CalculateEquipmentWeight();
+            float equipWeight = _equipment.CalculateEquippedWeight();
             float maxEquipWeight = 45f + _character.Attributes.Endurance * 1.5f;
             int rightAttack = loadout.AssignedRight == null
                 ? 0
@@ -220,25 +220,6 @@ namespace SoulsLike.Ui.Inventory
                 _itemCatalog,
                 _equipment,
                 _character.Attributes);
-        }
-
-        private float CalculateEquipmentWeight()
-        {
-            float total = 0f;
-            var countedEntries = new HashSet<InventoryEntryId>();
-            foreach (EquipmentSlotId slotId in Enum.GetValues(typeof(EquipmentSlotId)))
-            {
-                InventoryEntryId? entryId = _equipment.GetAssignedEntryId(slotId);
-                if (!entryId.HasValue || !countedEntries.Add(entryId.Value))
-                {
-                    continue;
-                }
-
-                InventoryEntry entry = _inventory.GetRequiredEntry(entryId.Value);
-                total += _itemCatalog.GetItem(entry.ItemId).Weight;
-            }
-
-            return total;
         }
 
         private bool MatchesSubCategory(

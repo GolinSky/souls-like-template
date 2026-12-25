@@ -215,6 +215,25 @@ namespace SoulsLike.Gameplay.Equipment
             return result;
         }
 
+        public float CalculateEquippedWeight()
+        {
+            float total = 0f;
+            var countedEntries = new HashSet<InventoryEntryId>();
+            foreach (EquipmentSlotId slotId in Enum.GetValues(typeof(EquipmentSlotId)))
+            {
+                InventoryEntryId? entryId = Model.GetAssignedEntryId(slotId);
+                if (!entryId.HasValue || !countedEntries.Add(entryId.Value))
+                {
+                    continue;
+                }
+
+                InventoryEntry entry = _inventory.GetRequiredEntry(entryId.Value);
+                total += _itemCatalog.GetItem(entry.ItemId).Weight;
+            }
+
+            return total;
+        }
+
         private EquippedItemContext ResolveActiveItem(EquipmentSlotGroup group)
         {
             return ResolveSlot(Model.GetActiveSlot(group));

@@ -153,7 +153,7 @@ namespace SoulsLike.Ui.Status
 
         private void Refresh()
         {
-            _equipmentWeight = CalculateEquipmentWeight();
+            _equipmentWeight = _equipment.CalculateEquippedWeight();
             _equipmentCapacity = 45f + _character.Attributes.Endurance * 1.5f;
             _displayedPoise = RoundDisplayPoise(_combatDefense.CurrentPoise);
             _view.DisplayProfile(_character.HeldCurrency);
@@ -184,25 +184,6 @@ namespace SoulsLike.Ui.Status
             }
 
             return attacks;
-        }
-
-        private float CalculateEquipmentWeight()
-        {
-            float total = 0f;
-            var countedEntries = new HashSet<InventoryEntryId>();
-            foreach (EquipmentSlotId slotId in Enum.GetValues(typeof(EquipmentSlotId)))
-            {
-                InventoryEntryId? entryId = _equipment.GetAssignedEntryId(slotId);
-                if (!entryId.HasValue || !countedEntries.Add(entryId.Value))
-                {
-                    continue;
-                }
-
-                InventoryEntry entry = _inventory.GetRequiredEntry(entryId.Value);
-                total += _itemCatalog.GetItem(entry.ItemId).Weight;
-            }
-
-            return total;
         }
 
         private void HandleHealthStatsChanged(HealthStats healthStats)

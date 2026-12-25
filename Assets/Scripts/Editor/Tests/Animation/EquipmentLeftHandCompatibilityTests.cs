@@ -43,6 +43,26 @@ namespace SoulsLike.Editor.Tests.Animation
         }
 
         [Test]
+        public void CalculateEquippedWeight_SumsAssignedItemsOnly()
+        {
+            EquipmentComponent equipment = CreateEquipmentComponent(
+                out InventoryComponent inventory);
+            InventoryEntry weapon = inventory.Add(ItemId.GreatSword, 1).Single();
+            InventoryEntry shield = inventory.Add(ItemId.WoodenShield, 1).Single();
+            ItemCatalog catalog = CreateItemCatalog();
+            float weaponWeight = catalog.GetItem(ItemId.GreatSword).Weight;
+            float shieldWeight = catalog.GetItem(ItemId.WoodenShield).Weight;
+
+            Assert.That(equipment.CalculateEquippedWeight(), Is.Zero);
+
+            equipment.Assign(EquipmentSlotId.RightHand1, weapon.EntryId);
+            Assert.That(equipment.CalculateEquippedWeight(), Is.EqualTo(weaponWeight));
+
+            equipment.Assign(EquipmentSlotId.LeftHand1, shield.EntryId);
+            Assert.That(equipment.CalculateEquippedWeight(), Is.EqualTo(weaponWeight + shieldWeight));
+        }
+
+        [Test]
         public void IsCompatible_RightHandWeaponAndLeftHandShield_AreSupported()
         {
             ItemCatalog catalog = CreateItemCatalog();
