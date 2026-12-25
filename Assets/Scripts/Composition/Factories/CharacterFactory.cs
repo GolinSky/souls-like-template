@@ -1,7 +1,7 @@
 using System;
 using SoulsLike.Entities.Character;
-using SoulsLike.Services.Repository;
 using UnityEngine;
+using SoulsLike.Platform.Assets;
 using VContainer.Unity;
 
 namespace SoulsLike.Composition

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Services.Audio.Data
+namespace SoulsLike.Platform.Audio
 {
     [Serializable]
     public class AudioSettingsData : IAudioSettingsData

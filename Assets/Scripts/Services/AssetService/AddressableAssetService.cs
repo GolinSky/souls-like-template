@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace SoulsLike.Services.Repository
+namespace SoulsLike.Platform.Assets
 {
     public interface IAssetService
     {

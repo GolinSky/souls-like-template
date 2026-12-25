@@ -5,6 +5,7 @@ using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Items;
+using SoulsLike.Platform.Assets;
 using SoulsLike.Ui.Equipment;
 using SoulsLike.Ui.Inventory;
 using TMPro;

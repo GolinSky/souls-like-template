@@ -1,4 +1,4 @@
-﻿using SoulsLike.Services.Repository;
+﻿using SoulsLike.Platform.Assets;
 using VContainer;
 using VContainer.Unity;
 

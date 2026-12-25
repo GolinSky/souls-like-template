@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace SoulsLike.Rendering
+namespace SoulsLike.Platform.Rendering
 {
     [ExecuteAlways]
     [RequireComponent(typeof(Volume))]

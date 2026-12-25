@@ -4,6 +4,7 @@ using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Items;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using SoulsLike.Ui.Inventory.Data;
 using UnityEngine;

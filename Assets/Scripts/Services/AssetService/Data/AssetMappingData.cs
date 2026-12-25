@@ -2,7 +2,7 @@
 using UnityEngine.AddressableAssets;
 using SoulsLike.Core;
 
-namespace SoulsLike
+namespace SoulsLike.Platform.Assets
 {
     [CreateAssetMenu(fileName = "AssetMappingData", menuName = "Data/AssetMappingData")]
     public class AssetMappingData : ScriptableObject

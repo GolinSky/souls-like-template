@@ -1,6 +1,7 @@
 using System;
 using SoulsLike.Flow;
 using SoulsLike.Interactions;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using SoulsLike.Services.Fade;
 using SoulsLike.Ui.LevelUp;

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     public interface IGraphicsSettingsApplier
     {

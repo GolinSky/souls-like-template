@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Audio.Data
+namespace SoulsLike.Platform.Audio
 {
     public interface IAudioSettingsData
     {

@@ -1,7 +1,7 @@
 using System;
 using SoulsLike.Flow;
-using SoulsLike.Services.CameraService;
-using SoulsLike.Services.Navigation;
+using SoulsLike.Platform.Cameras;
+using SoulsLike.Platform.Navigation;
 using SoulsLike.Services.Spawn;
 using SoulsLike.Services.Targeting;
 using SoulsLike.Services.Travel;

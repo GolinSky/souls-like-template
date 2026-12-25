@@ -1,7 +1,7 @@
-using SoulsLike.Services.Settings;
 using UnityEngine;
+using SoulsLike.Platform.Settings;
 
-namespace SoulsLike.Services.CameraService
+namespace SoulsLike.Platform.Cameras
 {
     public interface ICameraService
     {

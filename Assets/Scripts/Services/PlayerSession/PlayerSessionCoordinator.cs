@@ -7,7 +7,8 @@ using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
 using SoulsLike.Interactions;
 using SoulsLike.Items;
-using SoulsLike.Services.CameraService;
+using SoulsLike.Platform.Cameras;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services.Targeting;
 using VContainer.Unity;
 

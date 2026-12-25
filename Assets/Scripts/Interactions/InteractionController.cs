@@ -4,9 +4,9 @@ using Cysharp.Threading.Tasks;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.BaseEntity.EntityCommands;
 using SoulsLike.Entities.Character;
-using SoulsLike.Services;
-using SoulsLike.Services.Layer;
 using UnityEngine;
+using SoulsLike.Platform.Input;
+using SoulsLike.Platform.Layer;
 using VContainer.Unity;
 
 namespace SoulsLike.Interactions

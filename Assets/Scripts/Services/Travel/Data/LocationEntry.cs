@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SoulsLike.Services.Scenes.Data;
 using UnityEngine;
+using SoulsLike.Platform.Scenes;
 
 namespace SoulsLike.Services.Travel.Data
 {

@@ -1,5 +1,5 @@
-using SoulsLike.Services.Repository;
 using UnityEngine;
+using SoulsLike.Platform.Assets;
 using VContainer;
 
 namespace SoulsLike.Composition

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace SoulsLike.Services.Navigation
+namespace SoulsLike.Platform.Navigation
 {
     public interface INavMeshService
     {

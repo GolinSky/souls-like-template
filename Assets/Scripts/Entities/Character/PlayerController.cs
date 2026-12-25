@@ -1,6 +1,6 @@
 using SoulsLike.Entities.Character.Input;
-using SoulsLike.Services;
-using SoulsLike.Services.CameraService;
+using SoulsLike.Platform.Cameras;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services.PlayerSession;
 using UnityEngine;
 using VContainer.Unity;

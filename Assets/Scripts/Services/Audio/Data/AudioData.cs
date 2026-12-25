@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Services.Audio.Data
+namespace SoulsLike.Platform.Audio
 {
     [CreateAssetMenu(fileName = "AudioData", menuName = "Data/AudioData")]
     public class AudioData : ScriptableObject

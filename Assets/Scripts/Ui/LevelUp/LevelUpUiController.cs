@@ -7,6 +7,7 @@ using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Items;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using SoulsLike.Ui.Status;
 using UnityEngine;

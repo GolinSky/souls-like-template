@@ -1,6 +1,6 @@
 using UnityEngine.SceneManagement;
 
-namespace SoulsLike.Services.Scenes.Data
+namespace SoulsLike.Platform.Scenes
 {
     public class SceneModel: SoulsLike.Core.Model
     {

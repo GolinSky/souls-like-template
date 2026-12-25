@@ -5,10 +5,10 @@ using Cysharp.Threading.Tasks;
 using SoulsLike.Core;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.BaseEntity.EntityCommands;
-using SoulsLike.Services.Storage;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AI;
+using SoulsLike.Platform.Storage;
 using VContainer;
 using VContainer.Unity;
 

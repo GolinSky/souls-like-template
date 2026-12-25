@@ -1,9 +1,8 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using NUnit.Framework;
-using SoulsLike.Services.Layer;
-using SoulsLike.Services.Layer.Data;
 using UnityEngine;
+using SoulsLike.Platform.Layer;
 
 namespace SoulsLike.Editor.Tests.Layer
 {

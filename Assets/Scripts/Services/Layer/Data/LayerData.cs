@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Core;
 
-namespace SoulsLike.Services.Layer.Data
+namespace SoulsLike.Platform.Layer
 {
     [CreateAssetMenu(fileName = "LayerData", menuName = "Data/LayerData")]
     public class LayerData : SoulsLike.Core.Data

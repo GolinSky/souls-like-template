@@ -1,6 +1,6 @@
 using System;
+using SoulsLike.Platform.Scenes;
 using SoulsLike.Services;
-using SoulsLike.Services.Scenes;
 using UnityEngine;
 using VContainer.Unity;
 

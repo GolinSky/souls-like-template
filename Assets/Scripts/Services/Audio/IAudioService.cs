@@ -1,7 +1,6 @@
 using SoulsLike.Core;
-using SoulsLike.Services.Audio.Data;
 
-namespace SoulsLike.Services.Audio
+namespace SoulsLike.Platform.Audio
 {
     public interface IAudioService
     {

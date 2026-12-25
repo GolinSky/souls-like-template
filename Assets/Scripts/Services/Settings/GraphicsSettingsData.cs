@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     [Serializable]
     public sealed class GraphicsSettingsData

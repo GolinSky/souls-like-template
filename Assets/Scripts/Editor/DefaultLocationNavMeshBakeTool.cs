@@ -9,7 +9,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
-using SoulsLike.Services.Layer;
+using SoulsLike.Platform.Layer;
 using Object = UnityEngine.Object;
 
 namespace SoulsLike.Editor

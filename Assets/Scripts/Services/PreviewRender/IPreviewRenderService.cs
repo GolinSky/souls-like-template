@@ -1,7 +1,7 @@
 using SoulsLike.Entities.Character.Components;
 using UnityEngine.UI;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Platform.PreviewRender
 {
     public interface IPreviewRenderService
     {

@@ -3,7 +3,7 @@ using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace SoulsLike.Services.Storage
+namespace SoulsLike.Platform.Storage
 {
     public class StorageRegistry : IStorageRegistry
     {

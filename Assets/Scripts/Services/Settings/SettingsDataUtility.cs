@@ -1,7 +1,7 @@
-using SoulsLike.Services.Audio.Data;
 using UnityEngine;
+using SoulsLike.Platform.Audio;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     public static class SettingsDataUtility
     {

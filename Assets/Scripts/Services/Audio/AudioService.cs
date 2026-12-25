@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Services.Audio.Data;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.Audio
+namespace SoulsLike.Platform.Audio
 {
     public class AudioService : IAudioService, IInitializable, IDisposable
     {

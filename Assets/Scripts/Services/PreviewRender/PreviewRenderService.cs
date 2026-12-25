@@ -1,10 +1,10 @@
 using SoulsLike.Entities.Character.Components;
-using SoulsLike.Services.Layer;
 using UnityEngine;
 using UnityEngine.UI;
+using SoulsLike.Platform.Layer;
 using VContainer;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Platform.PreviewRender
 {
     public class PreviewRenderService : MonoBehaviour, IPreviewRenderService
     {

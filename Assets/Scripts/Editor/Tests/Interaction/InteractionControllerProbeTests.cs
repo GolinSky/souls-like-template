@@ -8,7 +8,7 @@ using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.BaseEntity.EntityCommands;
 using SoulsLike.Entities.Character;
 using SoulsLike.Interactions;
-using SoulsLike.Services.Layer;
+using SoulsLike.Platform.Layer;
 using UnityEngine;
 
 namespace SoulsLike.Editor.Tests.Interaction

@@ -1,13 +1,11 @@
 using System;
 using DG.Tweening;
 using SoulsLike.Flow;
-using SoulsLike.Services.Audio.Data;
-using SoulsLike.Services.Scenes;
-using SoulsLike.Services.Scenes.Data;
 using UnityEngine;
+using SoulsLike.Platform.Scenes;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.Audio
+namespace SoulsLike.Platform.Audio
 {
     public class AmbienceSystem : IAmbienceSystem, IInitializable, ITickable, IDisposable, Core.IObserver<IAudioSettingsData>, ICombatStateObserver
     {

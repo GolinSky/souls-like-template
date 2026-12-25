@@ -6,6 +6,7 @@ using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Enemy;
 using SoulsLike.Flow;
 using SoulsLike.Interactions;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using UnityEngine;
 using VContainer.Unity;

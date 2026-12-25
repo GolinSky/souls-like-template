@@ -1,5 +1,4 @@
-using SoulsLike.Services.Scenes;
-using SoulsLike.Services.Scenes.Data;
+using SoulsLike.Platform.Scenes;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 

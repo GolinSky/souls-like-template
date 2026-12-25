@@ -7,9 +7,9 @@ using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Flow;
-using SoulsLike.Services.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using SoulsLike.Platform.Navigation;
 using VContainer.Unity;
 
 namespace SoulsLike.Entities.Enemy

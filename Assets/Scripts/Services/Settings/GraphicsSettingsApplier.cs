@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     public sealed class GraphicsSettingsApplier : IGraphicsSettingsApplier
     {

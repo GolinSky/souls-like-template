@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Services.Audio;
-using SoulsLike.Services.CameraService;
-using SoulsLike.Services.Save;
 using UnityEngine;
+using SoulsLike.Platform.Audio;
+using SoulsLike.Platform.Cameras;
+using SoulsLike.Platform.Input;
+using SoulsLike.Platform.Save;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     public sealed class SettingsService : ISettingsService, IInitializable
     {

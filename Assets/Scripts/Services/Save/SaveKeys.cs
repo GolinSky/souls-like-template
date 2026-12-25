@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Save
+namespace SoulsLike.Platform.Save
 {
     public enum SaveKeys
     {

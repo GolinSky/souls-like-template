@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Scenes.Data;
+namespace SoulsLike.Platform.Scenes;
 public sealed class SceneReference(string path)
 {
     public string ScenePath => path;

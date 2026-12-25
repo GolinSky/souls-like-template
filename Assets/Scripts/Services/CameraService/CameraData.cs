@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Services.CameraService
+namespace SoulsLike.Platform.Cameras
 {
     [CreateAssetMenu(fileName = "CameraData", menuName = "Data/CameraData")]
     public sealed class CameraData : ScriptableObject

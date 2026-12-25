@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using SoulsLike.Interactions;
-using SoulsLike.Services.Layer;
+using SoulsLike.Platform.Layer;
 using UnityEngine;
 
 namespace SoulsLike.Editor.Tests.Spawn

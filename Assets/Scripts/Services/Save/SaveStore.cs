@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Save
+namespace SoulsLike.Platform.Save
 {
     /// <summary>
     /// Thin per-key wrapper over <see cref="ISaveService"/>. Centralises the

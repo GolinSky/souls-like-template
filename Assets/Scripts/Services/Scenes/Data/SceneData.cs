@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using SoulsLike.Core;
 
-namespace SoulsLike.Services.Scenes.Data
+namespace SoulsLike.Platform.Scenes
 {
     [CreateAssetMenu(fileName = "SceneData", menuName = "Data/SceneData")]
     public class SceneData : SoulsLike.Core.Data

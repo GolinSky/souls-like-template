@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Layer
+namespace SoulsLike.Platform.Layer
 {
     public enum LayerMaskName
     {

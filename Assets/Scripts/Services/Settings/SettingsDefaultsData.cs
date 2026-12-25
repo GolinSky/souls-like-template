@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     [CreateAssetMenu(fileName = "SettingsDefaultsData", menuName = "Data/SettingsDefaultsData")]
     public sealed class SettingsDefaultsData : ScriptableObject

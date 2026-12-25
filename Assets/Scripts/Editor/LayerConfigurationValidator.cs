@@ -5,8 +5,7 @@ using System.Linq;
 using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Enemy;
 using SoulsLike.Interactions;
-using SoulsLike.Services.Layer;
-using SoulsLike.Services.Layer.Data;
+using SoulsLike.Platform.Layer;
 using UnityEditor;
 using UnityEngine;
 

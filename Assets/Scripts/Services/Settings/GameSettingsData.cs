@@ -1,7 +1,7 @@
 using System;
-using SoulsLike.Services.Audio.Data;
+using SoulsLike.Platform.Audio;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     [Serializable]
     public sealed class GameSettingsData

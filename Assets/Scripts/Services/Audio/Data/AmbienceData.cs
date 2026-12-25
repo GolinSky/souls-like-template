@@ -1,8 +1,8 @@
 using System;
-using SoulsLike.Services.Scenes.Data;
 using UnityEngine;
+using SoulsLike.Platform.Scenes;
 
-namespace SoulsLike.Services.Audio.Data
+namespace SoulsLike.Platform.Audio
 {
     [CreateAssetMenu(fileName = "AmbienceData", menuName = "Data/AmbienceData")]
     public class AmbienceData : ScriptableObject

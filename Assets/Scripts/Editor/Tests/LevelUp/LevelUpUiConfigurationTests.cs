@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
+using SoulsLike.Platform.Assets;
 using SoulsLike.Ui.Grace;
 using SoulsLike.Ui.LevelUp;
 using UnityEditor;

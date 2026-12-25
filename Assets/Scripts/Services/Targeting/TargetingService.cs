@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.BaseEntity.EntityCommands;
-using SoulsLike.Services.CameraService;
+using SoulsLike.Platform.Cameras;
 using UnityEngine;
 
 namespace SoulsLike.Services.Targeting

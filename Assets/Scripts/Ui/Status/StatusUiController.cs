@@ -6,6 +6,7 @@ using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Items;
+using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using SoulsLike.Ui.PauseNavigation;
 using VContainer.Unity;

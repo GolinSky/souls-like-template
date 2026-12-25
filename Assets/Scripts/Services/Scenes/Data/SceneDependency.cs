@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace SoulsLike.Services.Scenes.Data
+namespace SoulsLike.Platform.Scenes
 {
     [Serializable]
     public struct SceneDependency

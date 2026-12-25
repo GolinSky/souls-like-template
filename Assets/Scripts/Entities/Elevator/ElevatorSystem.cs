@@ -5,9 +5,9 @@ using Cysharp.Threading.Tasks;
 using SoulsLike.Core;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.BaseEntity.EntityCommands;
-using SoulsLike.Services.CameraService;
-using SoulsLike.Services.Storage;
 using UnityEngine;
+using SoulsLike.Platform.Cameras;
+using SoulsLike.Platform.Storage;
 using VContainer;
 using VContainer.Unity;
 

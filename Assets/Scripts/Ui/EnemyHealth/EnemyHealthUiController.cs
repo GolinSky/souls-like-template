@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Entities.Enemy;
+using SoulsLike.Platform.Cameras;
 using SoulsLike.Services;
-using SoulsLike.Services.CameraService;
 using UnityEngine;
 using VContainer.Unity;
 

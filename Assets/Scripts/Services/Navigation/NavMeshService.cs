@@ -3,7 +3,7 @@ using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace SoulsLike.Services.Navigation
+namespace SoulsLike.Platform.Navigation
 {
     public sealed class NavMeshService : INavMeshService
     {

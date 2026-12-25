@@ -1,7 +1,6 @@
-using SoulsLike.Services.Layer.Data;
 using UnityEngine;
 
-namespace SoulsLike.Services.Layer
+namespace SoulsLike.Platform.Layer
 {
     public class LayerService : ILayerService
     {

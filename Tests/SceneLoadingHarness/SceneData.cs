@@ -1,5 +1,5 @@
 using UnityEngine.SceneManagement;
-namespace SoulsLike.Services.Scenes.Data;
+namespace SoulsLike.Platform.Scenes;
 public sealed class SceneData
 {
     public SceneType DefaultScene => SceneType.DefaultLocation;

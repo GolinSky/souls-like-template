@@ -1,8 +1,7 @@
 using SoulsLike.Core;
-using SoulsLike.Services.Audio;
-using SoulsLike.Services.Audio.Data;
 using UnityEngine;
 using UnityEngine.Audio;
+using SoulsLike.Platform.Audio;
 using VContainer;
 
 namespace SoulsLike.Entities.Character.Components

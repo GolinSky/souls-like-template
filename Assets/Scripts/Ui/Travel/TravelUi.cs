@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SoulsLike.Services.Scenes.Data;
+using SoulsLike.Platform.Scenes;
 using SoulsLike.Services.Travel.Data;
 using SoulsLike.Ui.Base;
 using TMPro;

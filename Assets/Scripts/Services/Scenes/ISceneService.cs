@@ -1,8 +1,7 @@
 using System;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Services.Scenes.Data;
 
-namespace SoulsLike.Services.Scenes
+namespace SoulsLike.Platform.Scenes
 {
     public interface ISceneService 
     {

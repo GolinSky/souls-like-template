@@ -7,7 +7,7 @@ using UnityEngine;
 using Steamworks;
 #endif
 
-namespace SoulsLike.Services.Save
+namespace SoulsLike.Platform.Save
 {
     /// <summary>
     /// Persists JSON to local disk. When Steam is initialised and Cloud (UFS) is

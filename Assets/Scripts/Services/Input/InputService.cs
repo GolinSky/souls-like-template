@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using VContainer.Unity;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Platform.Input
 {
     public interface IInputService
     {

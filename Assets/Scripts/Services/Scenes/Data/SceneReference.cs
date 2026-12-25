@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 #endif
 using UnityEngine;
 
-namespace SoulsLike.Services.Scenes.Data
+namespace SoulsLike.Platform.Scenes
 {
 	/// <summary>
 	/// Keeps reference to a scene asset and tracks it's path, so it can be used in the game runtime.

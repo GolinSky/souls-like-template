@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Services.Scenes.Data;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
 
 
-namespace SoulsLike.Services.Scenes
+namespace SoulsLike.Platform.Scenes
 {
     public class SceneService : ISceneService 
     {

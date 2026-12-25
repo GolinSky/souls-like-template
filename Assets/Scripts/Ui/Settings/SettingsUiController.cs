@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
+using SoulsLike.Platform.Settings;
 using SoulsLike.Services;
-using SoulsLike.Services.Settings;
 using UnityEngine;
 using VContainer.Unity;
 

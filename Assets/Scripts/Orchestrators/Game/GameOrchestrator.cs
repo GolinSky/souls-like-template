@@ -1,8 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
-using SoulsLike.Services;
-using SoulsLike.Services.Scenes;
-using SoulsLike.Services.Scenes.Data;
 using UnityEngine;
+using SoulsLike.Platform.Input;
+using SoulsLike.Platform.Scenes;
 using VContainer.Unity;
 
 namespace SoulsLike.Flow

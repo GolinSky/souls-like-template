@@ -7,9 +7,9 @@ using NUnit.Framework;
 using SoulsLike.Core;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.Elevator;
-using SoulsLike.Services.CameraService;
-using SoulsLike.Services.Settings;
-using SoulsLike.Services.Storage;
+using SoulsLike.Platform.Cameras;
+using SoulsLike.Platform.Settings;
+using SoulsLike.Platform.Storage;
 using UnityEngine;
 
 namespace SoulsLike.Editor.Tests.Elevator

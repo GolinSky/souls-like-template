@@ -1,8 +1,8 @@
 using System;
 using SoulsLike.Entities.Enemy;
-using SoulsLike.Services.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using SoulsLike.Platform.Navigation;
 using VContainer.Unity;
 
 namespace SoulsLike.Composition

@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     public enum SettingsApplyResult
     {

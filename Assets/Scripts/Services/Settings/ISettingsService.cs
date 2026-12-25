@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using SoulsLike.Services.CameraService;
+using SoulsLike.Platform.Cameras;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     public interface ISettingsService
     {

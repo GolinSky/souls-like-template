@@ -1,6 +1,6 @@
 using System;
 
-namespace SoulsLike.Services.Settings
+namespace SoulsLike.Platform.Settings
 {
     [Serializable]
     public sealed class ControlsSettingsData

@@ -1,4 +1,4 @@
-using SoulsLike.Services.Scenes.Data;
+using SoulsLike.Platform.Scenes;
 using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 

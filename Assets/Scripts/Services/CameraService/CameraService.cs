@@ -5,11 +5,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.BaseEntity.EntityCommands;
-using SoulsLike.Services;
-using SoulsLike.Services.Settings;
+using SoulsLike.Platform.Input;
+using SoulsLike.Platform.Settings;
 using VContainer;
 
-namespace SoulsLike.Services.CameraService
+namespace SoulsLike.Platform.Cameras
 {
     public class CameraService : MonoBehaviour, ICameraService
     {

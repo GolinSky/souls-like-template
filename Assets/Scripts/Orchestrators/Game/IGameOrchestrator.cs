@@ -1,5 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
-using SoulsLike.Services.Scenes.Data;
+using SoulsLike.Platform.Scenes;
 
 namespace SoulsLike.Flow
 {
