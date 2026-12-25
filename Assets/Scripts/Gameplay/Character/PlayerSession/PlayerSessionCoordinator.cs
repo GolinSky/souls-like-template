@@ -11,7 +11,7 @@ using VContainer.Unity;
 namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Owns local input, targeting, interaction, death, and rest binding for one actor.</summary>
-    public sealed class PlayerSessionCoordinator : IPlayerSession, IInitializable, IGameStateObserver, IDisposable
+    public sealed class PlayerSessionCoordinator : IInitializable, IGameStateObserver, IDisposable
     {
         private readonly Character _character;
         private readonly HealthComponent _healthComponent;

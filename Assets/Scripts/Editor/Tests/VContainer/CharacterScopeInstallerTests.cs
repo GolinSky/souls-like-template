@@ -40,22 +40,16 @@ namespace SoulsLike.Editor.Tests.DependencyInjection
 
             using IObjectResolver container = builder.Build();
 
-            Assert.That(container.TryGetRegistration(typeof(IPlayerSession), out Registration sessionRegistration), Is.True);
+            Assert.That(container.TryGetRegistration(typeof(PlayerSessionCoordinator), out Registration sessionRegistration), Is.True);
             Assert.That(sessionRegistration.ImplementationType, Is.EqualTo(typeof(PlayerSessionCoordinator)));
             Assert.That(sessionRegistration.Lifetime, Is.EqualTo(Lifetime.Singleton));
             Assert.That(sessionRegistration.InterfaceTypes, Is.EquivalentTo(new[]
             {
                 typeof(PlayerSessionCoordinator),
-                typeof(IPlayerSession),
                 typeof(IGameStateObserver),
                 typeof(IDisposable),
                 typeof(IInitializable)
             }));
-
-            Assert.That(
-                container.TryGetRegistration(typeof(PlayerSessionCoordinator), out Registration concreteRegistration),
-                Is.True);
-            Assert.That(concreteRegistration, Is.SameAs(sessionRegistration));
         }
     }
 }

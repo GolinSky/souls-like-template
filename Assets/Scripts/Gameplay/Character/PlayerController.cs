@@ -11,13 +11,13 @@ namespace SoulsLike.Gameplay.Characters
         private readonly IInputService _inputService;
         private readonly ICameraService _cameraService;
         private readonly PlayerInputReader _inputReader;
-        private readonly IPlayerSession _session;
+        private readonly PlayerSessionCoordinator _session;
 
         public PlayerController(
             IInputService inputService,
             ICameraService cameraService,
             PlayerInputReader inputReader,
-            IPlayerSession session)
+            PlayerSessionCoordinator session)
         {
             _inputService = inputService;
             _cameraService = cameraService;
