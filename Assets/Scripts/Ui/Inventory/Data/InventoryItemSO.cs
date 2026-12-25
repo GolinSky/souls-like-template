@@ -1,18 +1,8 @@
+using SoulsLike.Gameplay.Equipment;
 using UnityEngine;
 
 namespace SoulsLike.Ui.Inventory
 {
-    public enum ScalingGrade
-    {
-        None,
-        E,
-        D,
-        C,
-        B,
-        A,
-        S
-    }
-
     [CreateAssetMenu(fileName = "NewInventoryItem", menuName = "SoulsLike/UI/Inventory Item")]
     public class InventoryItemSO : ScriptableObject
     {
