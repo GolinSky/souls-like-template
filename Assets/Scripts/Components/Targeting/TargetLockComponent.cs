@@ -1,7 +1,8 @@
 using UnityEngine;
+using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Entities.Character.Components.Targeting
+namespace SoulsLike.Gameplay.Combat
 {
     public class TargetLockComponent : BaseComponent
     {

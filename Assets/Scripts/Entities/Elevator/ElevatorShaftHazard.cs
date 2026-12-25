@@ -1,5 +1,5 @@
 using System;
-using SoulsLike.Entities.Character.Components.Health;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using UnityEngine;
 

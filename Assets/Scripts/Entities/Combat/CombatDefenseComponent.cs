@@ -1,11 +1,10 @@
 using System;
-using SoulsLike.Entities.Character.Components.Health;
 using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public sealed class CombatDefenseComponent : BaseComponent<CombatDefenseModel>, IEntityComponent, IInitializable, IDisposable
     {

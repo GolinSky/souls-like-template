@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Ui.Base;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components.Health;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Ui.Base;
 using TMPro;
 using UnityEngine;

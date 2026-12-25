@@ -1,14 +1,14 @@
 using System;
 using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Components.Attack;
 using SoulsLike.Entities.Character.Components.Equipment;
+using SoulsLike.Entities.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;
 using UnityEngine.Audio;
 using VContainer;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public sealed class PlayerMeleeCombatRelay : MonoBehaviour
     {

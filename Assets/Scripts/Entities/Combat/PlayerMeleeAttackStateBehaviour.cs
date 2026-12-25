@@ -1,6 +1,7 @@
 using UnityEngine;
+using SoulsLike.Entities.Combat;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public sealed class PlayerMeleeAttackStateBehaviour : StateMachineBehaviour
     {

@@ -4,7 +4,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Cameras;
 using UnityEngine;
 
-namespace SoulsLike.Services.Targeting
+namespace SoulsLike.Gameplay.Combat
 {
     public interface ITargetingService
     {

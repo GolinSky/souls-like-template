@@ -1,4 +1,6 @@
-namespace SoulsLike.Entities.Character.Components.Targeting
+using SoulsLike.Entities.Character;
+
+namespace SoulsLike.Gameplay.Combat
 {
     public enum TargetLockAnchorType
     {

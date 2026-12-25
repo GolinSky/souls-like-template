@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using MPUIKIT;
-using SoulsLike.Entities.Character.Components.Health;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Ui.Base;
 using UnityEngine;
 

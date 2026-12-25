@@ -45,7 +45,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode");
             Type moveType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMove");
-            Type actionType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionDefinition");
+            Type actionType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionDefinition");
             var gameObject = new GameObject("EnemyActionExecutor");
             ScriptableObject action = ScriptableObject.CreateInstance(actionType);
             try

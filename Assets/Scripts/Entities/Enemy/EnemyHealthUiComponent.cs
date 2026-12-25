@@ -1,6 +1,6 @@
 using System;
-using SoulsLike.Entities.Character.Components.Health;
 using UnityEngine;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;

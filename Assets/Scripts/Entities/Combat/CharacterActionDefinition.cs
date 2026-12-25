@@ -1,6 +1,7 @@
 using UnityEngine;
+using SoulsLike.Entities.Combat;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     [CreateAssetMenu(fileName = "CharacterActionDefinition", menuName = "Combat/Character Action")]
     public sealed class CharacterActionDefinition : ScriptableObject

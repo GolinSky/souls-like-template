@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public enum HitDirection
     {

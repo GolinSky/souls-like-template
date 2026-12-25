@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Health
+namespace SoulsLike.Gameplay.Combat
 {
     public class HealthModel : SoulsLike.Core.Model, IHealthData
     {

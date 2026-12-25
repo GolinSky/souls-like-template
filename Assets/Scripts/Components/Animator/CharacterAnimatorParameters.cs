@@ -1,6 +1,6 @@
 using System;
-using SoulsLike.Entities.Character.Components.Attack;
 using UnityEngine;
+using SoulsLike.Gameplay.Combat;
 
 namespace SoulsLike.Entities.Character.Components
 {

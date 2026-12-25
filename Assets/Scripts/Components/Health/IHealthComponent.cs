@@ -1,4 +1,6 @@
-namespace SoulsLike.Entities.Character.Components.Health
+using SoulsLike.Entities.Character;
+
+namespace SoulsLike.Gameplay.Combat
 {
     public interface IHealthComponent
     {

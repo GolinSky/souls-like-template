@@ -1,8 +1,8 @@
 using System;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Services;
-using SoulsLike.Services.Targeting;
 using UnityEngine;
 using VContainer.Unity;
 

@@ -1,8 +1,8 @@
 using System;
 using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Items;
 using SoulsLike.Interactions;
 using SoulsLike.Services;

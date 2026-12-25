@@ -1,6 +1,7 @@
 using System;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Health
+namespace SoulsLike.Gameplay.Combat
 {
     [Serializable]
     public struct HealthStatUpdate

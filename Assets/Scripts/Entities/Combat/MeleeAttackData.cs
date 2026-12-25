@@ -1,6 +1,7 @@
 using System;
+using SoulsLike.Entities.Combat;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     [Serializable]
     public struct MeleeAttackData

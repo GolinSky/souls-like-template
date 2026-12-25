@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     [Serializable]
     public struct CharacterActionHitDefinition

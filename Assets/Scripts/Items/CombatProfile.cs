@@ -1,5 +1,5 @@
 using UnityEngine;
-using SoulsLike.Entities.Combat;
+using SoulsLike.Gameplay.Combat;
 
 namespace SoulsLike.Items
 {

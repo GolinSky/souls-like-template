@@ -1,10 +1,10 @@
 using System;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Navigation;
 using SoulsLike.Services.Spawn;
-using SoulsLike.Services.Targeting;
 using SoulsLike.Services.Travel;
 using SoulsLike.Entities.Character;
 using SoulsLike.Interactions;

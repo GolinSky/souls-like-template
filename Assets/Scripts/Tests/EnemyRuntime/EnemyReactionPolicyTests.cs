@@ -22,7 +22,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             Type controllerType = GetRequiredType(
                 "SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type resultType = GetRequiredType(
-                "SoulsLike.Entities.Combat.MeleeHitResultType");
+                "SoulsLike.Gameplay.Combat.MeleeHitResultType");
             MethodInfo method = controllerType.GetMethod(
                 "ResolveDefenderReaction",
                 BindingFlags.Static | BindingFlags.NonPublic);
@@ -37,11 +37,11 @@ namespace SoulsLike.Tests.EnemyRuntime
         public void UninterruptibleHyperArmorRejectsPoiseStagger()
         {
             Type defenseType = GetRequiredType(
-                "SoulsLike.Entities.Combat.CombatDefenseComponent");
+                "SoulsLike.Gameplay.Combat.CombatDefenseComponent");
             Type defenseDataType = GetRequiredType(
-                "SoulsLike.Entities.Combat.CombatDefenseData");
+                "SoulsLike.Gameplay.Combat.CombatDefenseData");
             Type defenseModelType = GetRequiredType(
-                "SoulsLike.Entities.Combat.CombatDefenseModel");
+                "SoulsLike.Gameplay.Combat.CombatDefenseModel");
             var gameObject = new GameObject("Defense");
             ScriptableObject defenseData = ScriptableObject.CreateInstance(defenseDataType);
             try
@@ -74,7 +74,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             Type controllerType = GetRequiredType(
                 "SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type resultType = GetRequiredType(
-                "SoulsLike.Entities.Combat.MeleeHitResultType");
+                "SoulsLike.Gameplay.Combat.MeleeHitResultType");
             MethodInfo method = controllerType.GetMethod(
                 "IsAttackerParried",
                 BindingFlags.Static | BindingFlags.NonPublic);

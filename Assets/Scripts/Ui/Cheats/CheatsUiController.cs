@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;

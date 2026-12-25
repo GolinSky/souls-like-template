@@ -5,11 +5,11 @@ SoulsLike.Entities.Character.Character -> SoulsLike.Flow.CombatState  # R3,R5; G
 SoulsLike.Entities.Character.Character -> SoulsLike.Flow.ICombatStateNotifier  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Entities.Character.CharacterActorTick -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Entities.Character.CharacterActorTick -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Entities.Character.Components.Health.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
+SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Entities.Character.Components.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Entities.Character.Components.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Entities.Character.Components.Movement.MovementModel -> UnityEngine.Mathf  # R7; Gameplay/Movement -> UnityEngine
-SoulsLike.Entities.Combat.CombatDefenseModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
+SoulsLike.Gameplay.Combat.CombatDefenseModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Entities.Elevator.ElevatorSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
 SoulsLike.Gameplay.Enemy.EnemyController -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Enemy -> Flow
 SoulsLike.Gameplay.Enemy.EnemyController -> SoulsLike.Flow.ICombatStateNotifier  # R3,R5; Gameplay/Enemy -> Flow

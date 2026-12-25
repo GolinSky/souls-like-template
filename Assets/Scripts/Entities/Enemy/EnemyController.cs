@@ -1,12 +1,11 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.Character.Components.Health;
-using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Flow;
 using UnityEngine;
 using UnityEngine.AI;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Navigation;
 using VContainer.Unity;

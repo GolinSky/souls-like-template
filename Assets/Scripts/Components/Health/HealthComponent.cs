@@ -1,10 +1,11 @@
 using System;
+using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Runtime;
 using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character.Components.Health
+namespace SoulsLike.Gameplay.Combat
 {
     /// <summary>Owns mutable health, focus, stamina, and invulnerability state for one actor.</summary>
     public class HealthComponent : BaseComponent<HealthModel>, IHealthComponent, IInitializable

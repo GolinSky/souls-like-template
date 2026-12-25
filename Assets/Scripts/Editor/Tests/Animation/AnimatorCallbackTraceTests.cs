@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using SoulsLike.Entities.Character.Components.Animations;
-using SoulsLike.Entities.Combat;
+using SoulsLike.Gameplay.Combat;
 using UnityEditor;
 using UnityEngine;
 

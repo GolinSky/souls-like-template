@@ -1,7 +1,7 @@
 using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Entities.Combat;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;

@@ -1,5 +1,5 @@
-using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Items;
 using UnityEngine;
 

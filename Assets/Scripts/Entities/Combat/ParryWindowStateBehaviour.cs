@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     //todo: use stats from shield/weapon -> parry equipment 
     public sealed class ParryWindowStateBehaviour : StateMachineBehaviour

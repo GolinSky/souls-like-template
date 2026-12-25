@@ -1,6 +1,6 @@
 using NUnit.Framework;
 using SoulsLike.Core;
-using SoulsLike.Entities.Combat;
+using SoulsLike.Gameplay.Combat;
 using UnityEngine;
 
 namespace SoulsLike.Editor.Tests.Combat

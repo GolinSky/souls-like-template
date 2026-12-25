@@ -1,16 +1,13 @@
 using SoulsLike;
 using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Components.Attack;
 using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Entities.Character.Components.Movement;
-using SoulsLike.Entities.Character.Components.Targeting;
 using SoulsLike.Entities.Character.Input;
 using SoulsLike.Entities.Character.Runtime;
-using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using SoulsLike.Items;

@@ -1,7 +1,7 @@
 using SoulsLike.Items;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public readonly struct MeleeHitRequest
     {

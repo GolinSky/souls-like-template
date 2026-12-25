@@ -184,7 +184,7 @@ namespace SoulsLike.Tests.EnemyRuntime
 
         private static object CreateAction(string actionId, object[] followUps)
         {
-            Type actionType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionDefinition");
+            Type actionType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionDefinition");
             object action = ScriptableObject.CreateInstance(actionType);
             SetPrivateField(
                 actionType,

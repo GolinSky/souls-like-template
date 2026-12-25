@@ -4,7 +4,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public sealed class MeleeHitboxController : MonoBehaviour
     {

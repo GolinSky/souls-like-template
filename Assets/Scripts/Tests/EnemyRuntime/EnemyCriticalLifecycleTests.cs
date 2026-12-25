@@ -10,7 +10,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void HealthComponent_RecoveryInvulnerability_OperatesIndependentlyFromGraceAndCheat()
         {
-            Type healthType = GetRequiredType("SoulsLike.Entities.Character.Components.Health.HealthComponent");
+            Type healthType = GetRequiredType("SoulsLike.Gameplay.Combat.HealthComponent");
             var gameObject = new GameObject("HealthComponentTest");
             try
             {
@@ -56,10 +56,10 @@ namespace SoulsLike.Tests.EnemyRuntime
         public void Executor_GetUpLifecycle_TransitionsModeAndTogglesRecoveryInvulnerability()
         {
             Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
-            Type healthType = GetRequiredType("SoulsLike.Entities.Character.Components.Health.HealthComponent");
-            Type defenseType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseComponent");
-            Type defenseDataType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseData");
-            Type defenseModelType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseModel");
+            Type healthType = GetRequiredType("SoulsLike.Gameplay.Combat.HealthComponent");
+            Type defenseType = GetRequiredType("SoulsLike.Gameplay.Combat.CombatDefenseComponent");
+            Type defenseDataType = GetRequiredType("SoulsLike.Gameplay.Combat.CombatDefenseData");
+            Type defenseModelType = GetRequiredType("SoulsLike.Gameplay.Combat.CombatDefenseModel");
             Type motorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyNavigationMotor");
             Type navMeshAgentType = GetRequiredType("UnityEngine.AI.NavMeshAgent");
             Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode");

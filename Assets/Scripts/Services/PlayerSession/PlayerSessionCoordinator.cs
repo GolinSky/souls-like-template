@@ -1,15 +1,14 @@
 using System;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using SoulsLike.Items;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services.Targeting;
 using VContainer.Unity;
 
 namespace SoulsLike.Services.PlayerSession

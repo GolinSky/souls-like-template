@@ -1,6 +1,6 @@
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
+using SoulsLike.Gameplay.Combat;
 using VContainer.Unity;
 
 namespace SoulsLike.Entities.Character

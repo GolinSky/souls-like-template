@@ -1,4 +1,4 @@
-using SoulsLike.Entities.Character.Components.Health;
+using SoulsLike.Gameplay.Combat;
 
 namespace SoulsLike.Entities.Character
 {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using SoulsLike.Core;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     /// <summary>Stores authored guard, poise, stance, and critical opportunity values.</summary>
     [CreateAssetMenu(fileName = "CombatDefenseData", menuName = "Data/Combat/CombatDefenseData")]

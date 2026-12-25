@@ -10,7 +10,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void CharacterActionDefinition_GetHitDefinition_ReturnsFallbackWhenEmpty()
         {
-            Type actionDefType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionDefinition");
+            Type actionDefType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionDefinition");
             ScriptableObject action = ScriptableObject.CreateInstance(actionDefType);
             try
             {
@@ -35,8 +35,8 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void CharacterActionDefinition_GetHitDefinition_ReturnsIndexedDefinitionWhenPopulated()
         {
-            Type actionDefType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionDefinition");
-            Type hitDefType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionHitDefinition");
+            Type actionDefType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionDefinition");
+            Type hitDefType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionHitDefinition");
             ScriptableObject action = ScriptableObject.CreateInstance(actionDefType);
             try
             {
@@ -45,11 +45,11 @@ namespace SoulsLike.Tests.EnemyRuntime
                 ConstructorInfo ctor = hitDefType.GetConstructor(new[]
                 {
                     typeof(float), typeof(float), typeof(float), typeof(float),
-                    GetRequiredType("SoulsLike.Entities.Combat.ImpactLevel"),
+                    GetRequiredType("SoulsLike.Gameplay.Combat.ImpactLevel"),
                     typeof(bool), typeof(bool)
                 });
 
-                Type impactType = GetRequiredType("SoulsLike.Entities.Combat.ImpactLevel");
+                Type impactType = GetRequiredType("SoulsLike.Gameplay.Combat.ImpactLevel");
                 object lightImpact = Enum.Parse(impactType, "Light");
                 object mediumImpact = Enum.Parse(impactType, "Medium");
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using SoulsLike.Core;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     /// <summary>Owns mutable combat-defense meters, gates, and recovery timers.</summary>
     public sealed class CombatDefenseModel : SoulsLike.Core.Model

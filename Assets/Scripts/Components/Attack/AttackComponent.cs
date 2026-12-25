@@ -1,5 +1,6 @@
 using System;
 using SoulsLike.Core;
+using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components.Animations;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Runtime;
@@ -8,7 +9,7 @@ using SoulsLike.Items;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character.Components.Attack
+namespace SoulsLike.Gameplay.Combat
 {
     public readonly struct AttackExecutionContext
     {

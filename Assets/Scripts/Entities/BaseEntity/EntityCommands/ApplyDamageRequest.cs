@@ -1,5 +1,5 @@
-using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Combat;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Items;
 
 namespace SoulsLike.Gameplay.Entities

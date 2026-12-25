@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Combat;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
+using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using VContainer;
 

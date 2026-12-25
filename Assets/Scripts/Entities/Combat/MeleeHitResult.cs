@@ -1,6 +1,5 @@
-using SoulsLike.Entities.Character.Components.Health;
 
-namespace SoulsLike.Entities.Combat
+namespace SoulsLike.Gameplay.Combat
 {
     public readonly struct MeleeHitResult
     {

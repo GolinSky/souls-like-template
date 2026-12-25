@@ -1,8 +1,8 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
-using SoulsLike.Entities.Character.Components.Targeting;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Combat;
 
 namespace SoulsLike.Editor.Tests.Targeting
 {
