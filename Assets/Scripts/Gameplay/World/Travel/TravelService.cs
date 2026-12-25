@@ -15,7 +15,8 @@ namespace SoulsLike.Gameplay.World
             _characterSpawnService = characterSpawnService;
         }
 
-        public UniTask Travel(GraceId graceId) =>
-            _gameOrchestrator.LoadLevel(_characterSpawnService.PrepareGraceSpawn(graceId));
+        // Async, so a rejected request faults the returned task instead of throwing into the caller.
+        public async UniTask Travel(GraceId graceId) =>
+            await _gameOrchestrator.LoadLevel(_characterSpawnService.PrepareGraceSpawn(graceId));
     }
 }

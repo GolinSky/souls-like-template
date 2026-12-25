@@ -26,6 +26,8 @@ namespace SoulsLike.Platform.Scenes
 
         public SceneType DefaultScene => _sceneModel.DefaultScene;
 
+        public bool IsLoadingScene => _sceneModel.IsLoadingScene;
+
         public SceneService(SceneModel sceneModel)
         {
             _sceneModel = sceneModel;

@@ -37,7 +37,7 @@ namespace SoulsLike.Gameplay.World
 
         public SceneType PrepareResume()
         {
-            ClearPendingSpawn();
+            BeginSpawnRequest();
             if (!_store.Exists)
             {
                 return _sceneService.DefaultScene;
@@ -61,6 +61,7 @@ namespace SoulsLike.Gameplay.World
 
         public SceneType PrepareGraceSpawn(GraceId graceId)
         {
+            BeginSpawnRequest();
             _pendingSpawnKind = PendingSpawnKind.UnresolvedGrace;
             _pendingGraceId = graceId;
             return _locationData.GetLocation(graceId).Id;
@@ -157,6 +158,17 @@ namespace SoulsLike.Gameplay.World
             }
 
             return position;
+        }
+
+        /// <summary>Rejects a request during a transition, so the accepted request keeps its own spawn.</summary>
+        private void BeginSpawnRequest()
+        {
+            if (_sceneService.IsLoadingScene)
+            {
+                throw new InvalidOperationException("A spawn cannot be requested while a scene transition is in progress.");
+            }
+
+            ClearPendingSpawn();
         }
 
         private void ClearPendingSpawn()

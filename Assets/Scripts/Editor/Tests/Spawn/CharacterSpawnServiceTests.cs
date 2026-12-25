@@ -86,6 +86,31 @@ namespace SoulsLike.Editor.Tests.Spawn
             Assert.That(startsOnGrace, Is.False);
         }
 
+        [Test]
+        public void SpawnRequestDuringSceneLoad_IsRejectedAndKeepsTheAcceptedSpawn()
+        {
+            var save = new FakeSaveService
+            {
+                Data = new CharacterSpawnData
+                {
+                    HasCurrentPosition = true,
+                    CurrentPosition = new Vector3(1f, 2f, 3f)
+                }
+            };
+            var sceneService = new FakeSceneService { CurrentScene = SceneType.Workshop };
+            var service = new CharacterSpawnService(save, _locationData, sceneService);
+            service.PrepareResume();
+            sceneService.IsLoadingScene = true;
+
+            Assert.Throws<System.InvalidOperationException>(() => service.PrepareGraceSpawn(GraceId.WorkshopGrace01));
+            Assert.Throws<System.InvalidOperationException>(() => service.PrepareResume());
+            Assert.Throws<System.InvalidOperationException>(() => service.PrepareRespawn());
+
+            Assert.That(service.TryConsumeSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
+            Assert.That(position, Is.EqualTo(new Vector3(1f, 2f, 3f)));
+            Assert.That(startsOnGrace, Is.False);
+        }
+
         private CharacterSpawnService CreateService(FakeSaveService save)
         {
             return new CharacterSpawnService(
@@ -120,6 +145,7 @@ namespace SoulsLike.Editor.Tests.Spawn
         {
             public event System.Action<float> OnProgressUpdated;
             public event System.Action<SceneType> OnSceneChanged;
+            public bool IsLoadingScene { get; set; }
             public SceneType CurrentScene { get; set; }
             public SceneType DefaultScene { get; set; }
 
