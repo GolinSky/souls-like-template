@@ -5,7 +5,7 @@ Inspect the local Editor version, manifest, resolved packages, active Graphics
 and Quality render pipeline, existing errors, and open scenes first. In a fresh
 worktree, Git LFS pointers must be hydrated before binary assets can import.
 
-The selected candidate is ProBuilder `6.1.2` for Unity `6000.3.11f1`. The registry
+The installed version is ProBuilder `6.1.2` on Unity `6000.4.7f1`. The registry
 package declares Unity `6000.0` minimum and dependencies on Shader Graph
 `17.0.3`, Settings Manager `1.0.3`, IMGUI and physics. The project already uses
 Shader Graph/HDRP `17.4.0`; preserve those versions. Do not upgrade Pipeline or

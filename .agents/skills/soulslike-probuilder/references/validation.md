@@ -1,10 +1,12 @@
 # Validation and evidence
 
-The implementation run on 2026-09-08 explicitly skips tests at the user's
-request. Compilation and generated-asset import/persistence inspection are
-implementation checks, not evidence that regression tests passed.
+After a build, run `probuilder validate`, then repeat the build and confirm
+`HasChanges` is `false`. For a change to the builder code, run the Edit Mode
+fixture `PrototypeLevelBuilderTests`
+(`pwsh -File Tools/Tests/Run-EditModeTestsBatch.ps1 -Filter "PrototypeLevelBuilderTests"`
+with the project closed).
 
-For later authorized validation, inspect every loaded scene with
+With an open Editor, inspect every loaded scene with
 `unity command scene list_open` or `unity command assert_test_ready` before a scene reload or test. A dirty
 untitled scene blocks the operation; never open another scene to escape it.
 Follow the repository's asynchronous and time-boxed test protocol for Edit Mode.

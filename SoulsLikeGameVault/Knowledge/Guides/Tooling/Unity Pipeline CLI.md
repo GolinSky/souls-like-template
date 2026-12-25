@@ -7,7 +7,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - unity-cli
 aliases:
@@ -59,6 +59,7 @@ Verified live on 2026-12-15 against Unity `6000.4.7f1`, `unity` CLI `1.3.0`, `co
 ## Project Commands
 
 - `assert_test_ready` (group `global`; both `unity command assert_test_ready` and `unity command global assert_test_ready` work). Defined in `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs`. Returns `TEST_READY`, or fails with `BLOCKED_DIRTY_SCENE: <scenes>` when any loaded scene is dirty.
+- `probuilder status | build | inspect | validate`: graybox levels from a JSON spec. Contract: `.agents/skills/soulslike-probuilder/references/command-contract.md`.
 
 ## Everyday Commands
 

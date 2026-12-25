@@ -28,3 +28,8 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W1: play the main route once (main menu, load, fight, grace, inventory and equipment, death and respawn); nothing should differ from before.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W2: boot to main menu, load `DefaultLocation`; nothing should differ.
+
+### ProBuilder Integration and Agent Skills
+
+- [ ] [[Work/Plans/ProBuilder Integration and Agent Skills]] — decide the return ramp: it meets the platform edge 0.45 m below the platform top (step limit 0.30), so walking up should be blocked. Fix the spec, or keep it one-way.
+- [ ] [[Work/Plans/ProBuilder Integration and Agent Skills]] — walk `Assets/Prototypes/ProBuilder/Scenes/Combat Traversal Graybox.unity` with the real player (the scene has no player, camera or light): doorway passage, stairs up and down, ramp, repeated rolls, camera in the 2.4 m corridor, lock-on.

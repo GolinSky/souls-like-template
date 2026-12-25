@@ -7,7 +7,7 @@ domains:
   - agent-skills
 status: in-progress
 authority: advisory
-updated: 2026-09-14
+updated: 2026-12-25
 aliases:
   - ProBuilder AI Level Prototyping Plan
 tags:
@@ -16,6 +16,49 @@ tags:
 ---
 
 # ProBuilder Integration and Agent Skills
+
+## Local Execution — 2026-12-25
+
+Phases 3, 4 and 6 are done and the Phase 2 smoke scene exists. The plan stays in `Work/Plans/`: skill discovery in a real client and Phase 7 are `NOT_RUN`, and one layout decision is open.
+
+- Branch `fix/character-architecture`, started at `c46761d7`. Unity `6000.4.7f1`, `unity` CLI `1.3.0`, Pipeline `1.1.0`, HDRP `17.4.0`, ProBuilder `6.1.2`. The flat `pb_*` names and version pins below are historical.
+- Commits: `28799854` builder, commands and tests; `c966a41c` generated scenes and metadata; `7f3895a9` keeps a generated scene saved after its undo records flush.
+- Commands: `unity command probuilder status | build | inspect | validate`, exposed over MCP as `probuilder_status`, `probuilder_build`, `probuilder_inspect`, `probuilder_validate`. Contract: `.agents/skills/soulslike-probuilder/references/command-contract.md`.
+- No interactive Editor was opened. Scenes came from `ProBuilderBatch.BuildAndValidate`; live CLI and MCP calls went to a `-batchmode` Editor started without `-quit`.
+- Edit Mode tests, batch mode: 29/29 passed (`PrototypeLevelBuilderTests` 19, `DependencyDirectionTests` 4, `AssetKeyTests` 3, `ScopeRegistrationTests` 3).
+- The existing spec works as written and was not edited. Added `Specs/probuilder-smoke-test.json`.
+
+**Open decision — the spec against measured values:**
+
+| Finding | Spec | Measured | Source |
+|---|---|---|---|
+| Return ramp overlaps the platform by 1.8 m, so the ramp meets the platform edge 0.45 m below its top. Walking down is a drop; walking up should be blocked (not play-tested). | `return-ramp` centre x 4.2, length 6 | step offset 0.30 (player), 0.40 (enemy) | `Assets/Prefabs/Models/Character/Character.prefab`, `Assets/Prefabs/Models/Enemy/ErikaMeleeEnemy.prefab` |
+| Camera marker uses the old 3 m camera. The real camera would sit at about (0, 1.67, -6) for this spawn, which is inside the south wall. | `camera-placeholder` (1, 1.545, -5), spawn z -2 | distance 4.0, shoulder (0, 0.29, 0), follow target height 1.375 | `Assets/Prefabs/View/Camera/Gameplay Camera.prefab`, `Character.prefab` |
+| Ramp foot is wider than the path: z 18 to 19.2 has no floor beyond x 7.2. | `return-path` ends at z 18 | — | the spec |
+
+Other measured values: player and enemy capsule height 1.8; radius 0.28 and 0.32; slope limit 45 degrees. Steps rise 0.25, below both step offsets. The ramp slope is 14 degrees.
+
+| Test | Result | Evidence |
+|---|---|---|
+| CLI/bridge baseline | PASS | `unity command probuilder` and `assert_test_ready` answered from this project |
+| Package/compile | PASS | `6.1.2` in manifest and lockfile; compilation without errors |
+| Skill discovery | NOT_RUN | One ProBuilder skill exists and calls no foreign server; no client activation was recorded |
+| Editable mesh | PASS | `validate` → `editable-mesh`; cube 6 faces, 24 vertices |
+| Dimensions/pivot | PASS | `validate` → `transform`, `bounds` (1 mm tolerance) |
+| Collision | PASS | `validate` → `collider`, `doorway-open`; ray probes in `PrototypeLevelBuilderTests` |
+| Materials | PASS | `Mat_Gray_HDRP` resolves; shader targets `HDRenderPipeline`; rendered views show it |
+| Rebuild stability | PASS | Second build in a new process: `HasChanges` false, scene and metadata byte-identical |
+| Targeted change | PASS | Corridor width 2.4 → 2.0 on a temporary copy: only `corridor` differs; copy deleted |
+| Manual edit conflict | PASS | Test: `MANUAL_EDIT_CONFLICT`, edited vertices preserved |
+| Persistence | PASS | Second process reopened both scenes; the graybox inspection is identical |
+| Error path | PASS | Tests and a live `TARGET_OUT_OF_SCOPE`; nothing written |
+| Dirty-scene safety | PASS | Test: `BLOCKED_DIRTY_SCENE`, unsaved scene kept |
+| Import/.meta integrity | PASS | Every created asset has its `.meta`; Console has 0 errors |
+| Editor boundary | PASS | The only script in the graybox scene is `ProBuilderMesh` (18 parts) |
+| Regression tests | PASS | 29/29, 16 s; no run left active |
+| Gameplay checks | NOT_RUN | Phase 7; user checks are in [[Work/User Acceptance Queue]] |
+
+Views: overhead, player-height and ramp images were rendered off-screen from the batch Editor with a temporary light and camera. They are local, untracked files (`Logs/graybox-*.png`). The generated scenes contain no light, camera or player.
 
 ## Local Execution — 2026-09-08
 
@@ -125,13 +168,13 @@ Do not change `.obsidian`, vault credentials, ports, plugins, or MCP authenticat
 
 **Owner:** parent agent, with a narrowly scoped read-only context/architecture handoff when useful.
 
-- [ ] Read `AGENTS.md` and resolve `plan-workflow`, `vault-usage`, and applicable registry entries through `soulslike-context`. For relevant implementation details, inspect `layer-architecture`, `character-architecture`, and `locomotion-current` selectively rather than loading the whole vault. Add `entity-locator` only when interaction/targeting behavior enters scope. [R1][R4]
-- [ ] Record local branch/commit and `git status --short`. Never discard, auto-stash, or overwrite unrelated uncommitted work. Use an isolated integration branch according to the current workflow; do not push it without instruction.
-- [ ] Read the local Editor version, package manifest/lockfile, existing Editor tooling, and current skill installations. Inspect only relevant Unity configuration entries; do not export credentials into reports.
-- [ ] Confirm the installed **official** CLI path/version, selected project, reachable Editor, actual Pipeline version, compile state, current Console baseline, open scenes, and active render pipeline.
-- [ ] Discover available commands and parameter schemas before invoking unfamiliar commands. Record only the commands needed for this task, not a giant catalog in always-loaded instructions.
-- [ ] Locate actual player collider/controller settings, step/slope handling, camera collision/offset settings, collision layers, and representative enemy navigation parameters. Record source asset paths and measurements.
-- [ ] Agree the task's owned scene/asset paths in the plan record. Prefer a new dedicated prototype scene, not the production gameplay scene.
+- [x] Read `AGENTS.md` and resolve `plan-workflow`, `vault-usage`, and applicable registry entries through `soulslike-context`. For relevant implementation details, inspect `layer-architecture`, `character-architecture`, and `locomotion-current` selectively rather than loading the whole vault. Add `entity-locator` only when interaction/targeting behavior enters scope. [R1][R4]
+- [x] Record local branch/commit and `git status --short`. Never discard, auto-stash, or overwrite unrelated uncommitted work. Use an isolated integration branch according to the current workflow; do not push it without instruction.
+- [x] Read the local Editor version, package manifest/lockfile, existing Editor tooling, and current skill installations. Inspect only relevant Unity configuration entries; do not export credentials into reports.
+- [x] Confirm the installed **official** CLI path/version, selected project, reachable Editor, actual Pipeline version, compile state, current Console baseline, open scenes, and active render pipeline.
+- [x] Discover available commands and parameter schemas before invoking unfamiliar commands. Record only the commands needed for this task, not a giant catalog in always-loaded instructions.
+- [x] Locate actual player collider/controller settings, step/slope handling, camera collision/offset settings, collision layers, and representative enemy navigation parameters. Record source asset paths and measurements.
+- [x] Agree the task's owned scene/asset paths in the plan record. Prefer a new dedicated prototype scene, not the production gameplay scene.
 
 Useful **existing CLI discovery examples**; run from the verified project root and confirm flags with the installed binary:
 
@@ -152,14 +195,15 @@ Use `unity command list_open_scenes --json` when that command is present. Always
 
 **Owner:** parent or one assigned documentation writer. No Unity scene mutation in this phase.
 
-- [ ] Check whether `unity-cli` or `unity-package-management` already exists in repository/user discovery locations. Reuse an approved copy instead of creating duplicate names. Do not overwrite or modify the user's global copy.
-- [ ] Fetch each selected source into a temporary review location **outside** active skill-discovery directories and outside Unity's `Assets` folder. Fetch by repository URL, then record and pin the exact reviewed commit. Do not use a floating branch as an enduring installation pin.
-- [ ] Read selected `SKILL.md` files, their needed references/scripts, and license notices before activation. Reject unexpected installers, global configuration edits, auto-updaters, external uploads, secret handling, or instructions that conflict with repository policy.
-- [ ] Prefer a selective manual copy from the reviewed checkout. The Unity repository documents a skills installer, but installing everything is unnecessary; any installer used must be checked for version, supported flags, destinations, and side effects. [S1]
-- [ ] Copy the selected Unity-authored folders only when needed, preserving their reference structure and license notices. Keep upstream code under its original license; do not relabel everything MIT. [S3]
-- [ ] Adapt the two ProBuilder sources into `.agents/skills/soulslike-probuilder/`; do not install their original server-bound playbooks as active skills.
-- [ ] Create a provenance record with source URL, repository, source path, reviewed commit SHA, source blob SHA where known, fetched date, license, locally changed sections, and a content hash of the adopted copy.
+- [x] Check whether `unity-cli` or `unity-package-management` already exists in repository/user discovery locations. Reuse an approved copy instead of creating duplicate names. Do not overwrite or modify the user's global copy.
+- [x] Fetch each selected source into a temporary review location **outside** active skill-discovery directories and outside Unity's `Assets` folder. Fetch by repository URL, then record and pin the exact reviewed commit. Do not use a floating branch as an enduring installation pin.
+- [x] Read selected `SKILL.md` files, their needed references/scripts, and license notices before activation. Reject unexpected installers, global configuration edits, auto-updaters, external uploads, secret handling, or instructions that conflict with repository policy.
+- [x] Prefer a selective manual copy from the reviewed checkout. The Unity repository documents a skills installer, but installing everything is unnecessary; any installer used must be checked for version, supported flags, destinations, and side effects. [S1]
+- [x] Copy the selected Unity-authored folders only when needed, preserving their reference structure and license notices. Keep upstream code under its original license; do not relabel everything MIT. [S3]
+- [x] Adapt the two ProBuilder sources into `.agents/skills/soulslike-probuilder/`; do not install their original server-bound playbooks as active skills.
+- [x] Create a provenance record with source URL, repository, source path, reviewed commit SHA, source blob SHA where known, fetched date, license, locally changed sections, and a content hash of the adopted copy.
 - [ ] Review the earlier conversation's `unity-probuilder-prototyping/SKILL.md` as a **local draft reference only**. It has not been installed or project-tested. Correct its generic Play Mode instructions and keep just one active ProBuilder entry point.
+  - Open (2026-12-25): no record of that draft or its review exists in the repository.
 
 Recommended layout; new paths are proposed, not existing files:
 
@@ -192,14 +236,16 @@ Keep inactive upstream snapshots outside `.agents/skills/`, or rename them as cl
 
 **Owner:** `unity_operator`, using `soulslike-unity-assets` plus the reviewed setup guidance.
 
-- [ ] Inspect the local resolved package list. When ProBuilder is already present and working, record it and avoid an unnecessary upgrade.
-- [ ] When absent, query Package Manager for `com.unity.probuilder`; evaluate `6.1.2` against the actual Editor/project. Capture the resolved version and required dependency changes. [S8]
+- [x] Inspect the local resolved package list. When ProBuilder is already present and working, record it and avoid an unnecessary upgrade.
+- [x] When absent, query Package Manager for `com.unity.probuilder`; evaluate `6.1.2` against the actual Editor/project. Capture the resolved version and required dependency changes. [S8]
 - [ ] Prefer an already exposed supported package command. Otherwise use the public `UnityEditor.PackageManager.Client` API via the existing Editor connection and a bounded asynchronous operation. Do not busy-wait on the Editor main thread. [S2]
+  - Open (2026-12-25): ProBuilder was added in `30e5f953d`; the method used is not recorded.
 - [ ] Do not copy the external headless installer's process-exit behavior into a live Editor. Do not launch a second Editor on the same working directory. A separate closed-project/isolated-checkout batch route is only a fallback, not the normal workflow.
-- [ ] Reconnect after package import/domain reload as needed. Confirm completion from Package Manager state, manifest/lockfile, successful compilation, and re-discovered commands—not just from an install-request acknowledgment.
-- [ ] Review the package diff. Keep the Editor, Pipeline, HDRP, navigation, input, and camera versions unchanged unless a specific conflict proves otherwise and that additional change is separately approved.
-- [ ] Inspect the active render pipeline and assign existing compatible project materials explicitly. A package being installed does not prove its default preview material is compatible with the active pipeline.
-- [ ] Create one editable ProBuilder cube in an owned smoke-test scene through supported Editor APIs; inspect mesh/component data, attach the intended collider, persist it, and verify no new import/serialization errors.
+  - Open (2026-12-25): historical install step; not recorded.
+- [x] Reconnect after package import/domain reload as needed. Confirm completion from Package Manager state, manifest/lockfile, successful compilation, and re-discovered commands—not just from an install-request acknowledgment.
+- [x] Review the package diff. Keep the Editor, Pipeline, HDRP, navigation, input, and camera versions unchanged unless a specific conflict proves otherwise and that additional change is separately approved.
+- [x] Inspect the active render pipeline and assign existing compatible project materials explicitly. A package being installed does not prove its default preview material is compatible with the active pipeline.
+- [x] Create one editable ProBuilder cube in an owned smoke-test scene through supported Editor APIs; inspect mesh/component data, attach the intended collider, persist it, and verify no new import/serialization errors.
 
 UPM changes should be recorded in `Packages/manifest.json` and `Packages/packages-lock.json` through the normal resolution workflow. Do not alter `Library/PackageCache` to patch packages in place.
 
@@ -211,13 +257,13 @@ UPM changes should be recorded in `Packages/manifest.json` and `Packages/package
 
 Use `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs` as the existing local registration pattern. Add the smallest useful ProBuilder command class under the same tooling area, with separate files for separate top-level types. Inspect the installed Pipeline attribute/signature support before coding. Unity's upstream CLI reference documents project-defined `[CliCommand]` methods as the extension point. [R7][S9]
 
-- [ ] Discover whether suitable ProBuilder commands already exist. Reuse them when their behavior, scope, and persistence are acceptable.
-- [ ] Otherwise add a minimal Editor-only integration using the installed package's public API. Keep engine/scene operations on the main thread. Do not fork ProBuilder, use private reflection to patch it, or create a custom HTTP server.
-- [ ] First support a read-only capability check and one scoped generation operation. Use a small `eval` call only as a smoke test if it is actually available; do not build a permanent workflow from huge shell-escaped C# snippets.
-- [ ] Compile, rediscover the new command schema, and prove it through direct `unity command` execution.
-- [ ] Prove the same local capability is available through the existing MCP connection. Record its **actual** exposed tool name; reconnect the agent client after discovery changes if necessary.
-- [ ] Test a floor, segmented doorway, and one stair/ramp element. Inspect rendered bounds and collision opening independently.
-- [ ] Save and safely reload the fixture after a clean-scene preflight; verify topology/materials/colliders survived.
+- [x] Discover whether suitable ProBuilder commands already exist. Reuse them when their behavior, scope, and persistence are acceptable.
+- [x] Otherwise add a minimal Editor-only integration using the installed package's public API. Keep engine/scene operations on the main thread. Do not fork ProBuilder, use private reflection to patch it, or create a custom HTTP server.
+- [x] First support a read-only capability check and one scoped generation operation. Use a small `eval` call only as a smoke test if it is actually available; do not build a permanent workflow from huge shell-escaped C# snippets.
+- [x] Compile, rediscover the new command schema, and prove it through direct `unity command` execution.
+- [x] Prove the same local capability is available through the existing MCP connection. Record its **actual** exposed tool name; reconnect the agent client after discovery changes if necessary.
+- [x] Test a floor, segmented doorway, and one stair/ramp element. Inspect rendered bounds and collision opening independently.
+- [x] Save and safely reload the fixture after a clean-scene preflight; verify topology/materials/colliders survived.
 
 **Do not build the full level specification framework until these operations work.**
 
@@ -300,14 +346,17 @@ Every operation should return machine-readable status, project/scene identity, c
 
 **Owner:** one documentation writer, reviewed alongside the code.
 
-- [ ] Keep `SKILL.md` compact: scope, trigger conditions, routing, safety boundaries, build loop, and required report. Put detailed schemas/recipes under `references/` and load them only when needed.
-- [ ] Use a unique skill name (`soulslike-probuilder`) with matching folder name and valid YAML frontmatter. Add the missing frontmatter when adapting upstream text that does not have it.
-- [ ] Remove source-server commands, speculative flags, stale version pins, raw install snippets, and unsupported model/tool-specific metadata from the adapted skill.
-- [ ] Document actual command parameter names **after** the implementation is compiled and discovered. Proposed names in this plan are not evidence of registration.
-- [ ] Add a narrow conditional reference in `AGENTS.md`: `unity_operator` uses the domain skill for ProBuilder/graybox tasks; reviewer/test-runner use the same skill when reviewing/validating that work. Preserve existing required role skills.
+- [x] Keep `SKILL.md` compact: scope, trigger conditions, routing, safety boundaries, build loop, and required report. Put detailed schemas/recipes under `references/` and load them only when needed.
+- [x] Use a unique skill name (`soulslike-probuilder`) with matching folder name and valid YAML frontmatter. Add the missing frontmatter when adapting upstream text that does not have it.
+- [x] Remove source-server commands, speculative flags, stale version pins, raw install snippets, and unsupported model/tool-specific metadata from the adapted skill.
+- [x] Document actual command parameter names **after** the implementation is compiled and discovered. Proposed names in this plan are not evidence of registration.
+- [x] Add a narrow conditional reference in `AGENTS.md`: `unity_operator` uses the domain skill for ProBuilder/graybox tasks; reviewer/test-runner use the same skill when reviewing/validating that work. Preserve existing required role skills.
 - [ ] Keep any Gemini entry-point instructions as routing to the canonical workflow, not another copy of the ProBuilder manual. Gemini CLI documents `.agents/skills/` workspace discovery, as does Codex; verify discovery in the user's actual client. Do not assume Antigravity shares every Gemini CLI discovery behavior. [S13][S14]
+  - Open (2026-12-25): `GEMINI.md` routes correctly, but discovery in a Gemini, Codex or Antigravity client was not run.
 - [ ] Verify positive activation for “build a ProBuilder test arena” and negative activation for an unrelated C# bug fix. Check no duplicate ProBuilder skill is selected.
+  - Open (2026-12-25): NOT_RUN; needs a client that reads `.agents/skills/`.
 - [ ] After integration succeeds, add a short canonical workflow note in the vault and a narrowly scoped registry entry, if needed. Do not mark untested new guidance as verified policy before the tests pass.
+  - Open (2026-12-25): not needed so far: the skill and its `command-contract.md` are the canonical workflow. Decide when the plan closes.
 
 #### Draft local SKILL.md body
 
@@ -367,13 +416,13 @@ Fixture: **Combat Traversal Graybox**. Keep it small enough to inspect in one ov
 
 Dimensions must be explicit in the spec, but chosen from real controller/camera/enemy settings. Do not copy generic “human-scale” values as proven traversal requirements. Avoid combat-sensitive sizing based only on capsule width.
 
-- [ ] Build the fixture and capture the structural report.
-- [ ] Run the unchanged spec again; check object counts, identities, references, and diffs.
-- [ ] Change one corridor width; prove that unrelated geometry remains unchanged.
-- [ ] Make a controlled manual change to an owned test object; prove regeneration detects the conflict instead of overwriting it.
-- [ ] Save, reload safely, and repeat inspection. Verify generated mesh/material/collider persistence, not just object names.
-- [ ] Capture an overhead and player-height/camera-oriented view through supported tooling when available. Capturing an Edit Mode view does not require entering Play Mode; otherwise defer the screenshot instead of violating test policy.
-- [ ] Run the validation matrix below. Keep a baseline so pre-existing errors are not incorrectly attributed to this integration.
+- [x] Build the fixture and capture the structural report.
+- [x] Run the unchanged spec again; check object counts, identities, references, and diffs.
+- [x] Change one corridor width; prove that unrelated geometry remains unchanged.
+- [x] Make a controlled manual change to an owned test object; prove regeneration detects the conflict instead of overwriting it.
+- [x] Save, reload safely, and repeat inspection. Verify generated mesh/material/collider persistence, not just object names.
+- [x] Capture an overhead and player-height/camera-oriented view through supported tooling when available. Capturing an Edit Mode view does not require entering Play Mode; otherwise defer the screenshot instead of violating test policy.
+- [x] Run the validation matrix below. Keep a baseline so pre-existing errors are not incorrectly attributed to this integration.
 
 **Exit gate:** core integration acceptance criteria pass, with gameplay/design coverage explicitly deferred.
 
