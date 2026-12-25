@@ -41,8 +41,7 @@ namespace SoulsLike.Gameplay.World
             DamageRequest request = new()
             {
                 SourceEntityId = entity.Id,
-                Amount = command.Stats.CurrentHealth,
-                HitPoint = other.ClosestPoint(transform.position)
+                Amount = command.Stats.CurrentHealth
             };
             command.ExecuteDirect(in request);
         }

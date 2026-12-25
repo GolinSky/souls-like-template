@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace SoulsLike.Gameplay.Combat
 {
@@ -8,7 +7,5 @@ namespace SoulsLike.Gameplay.Combat
     {
         public long SourceEntityId;
         public float Amount;
-        public Vector3 HitPoint;
-        public int HitZone;
     }
 }

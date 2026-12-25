@@ -26,11 +26,6 @@ namespace SoulsLike.Gameplay.Entities
         public MeleeHitResult Execute(in MeleeHitRequest request)
         {
             HitDirection direction = ResolveDirection(request.AttackerPosition);
-            DamageResult noDamage = new()
-            {
-                SourceEntityId = request.AttackerEntityId,
-                NewStats = _health.Stats
-            };
 
             if (!_entityLocator.TryGetEntity(request.AttackerEntityId, out IEntity attacker)
                 || attacker.Id == _target.Id
@@ -42,11 +37,7 @@ namespace SoulsLike.Gameplay.Entities
                 || _defense.IsInHitReaction
                 || _defense.IsParryStunned)
             {
-                return CreateResult(
-                    request,
-                    MeleeHitResultType.Ignored,
-                    direction,
-                    noDamage);
+                return new MeleeHitResult(MeleeHitResultType.Ignored, direction);
             }
 
             if (request.Attack.CanBeParried && _defense.IsParryWindowActive)
@@ -57,20 +48,12 @@ namespace SoulsLike.Gameplay.Entities
                     attackerDefense.SetCriticalOpportunity(true);
                 }
 
-                return Publish(CreateResult(
-                    request,
-                    MeleeHitResultType.Parried,
-                    direction,
-                    noDamage));
+                return Publish(new MeleeHitResult(MeleeHitResultType.Parried, direction));
             }
 
             if (_health.IsInvulnerable)
             {
-                return Publish(CreateResult(
-                    request,
-                    MeleeHitResultType.Invulnerable,
-                    direction,
-                    noDamage));
+                return Publish(new MeleeHitResult(MeleeHitResultType.Invulnerable, direction));
             }
 
             if (request.Attack.CanBeBlocked
@@ -78,11 +61,6 @@ namespace SoulsLike.Gameplay.Entities
                 && _defense.IsWithinGuardAngle(request.AttackerPosition))
             {
                 _health.ConsumeStamina(request.Attack.GuardDamage);
-                DamageResult guardResult = new()
-                {
-                    SourceEntityId = request.AttackerEntityId,
-                    NewStats = _health.Stats
-                };
                 MeleeHitResultType guardType = _health.Stats.CurrentStamina <= 0f
                     ? MeleeHitResultType.GuardBroken
                     : MeleeHitResultType.Blocked;
@@ -91,47 +69,33 @@ namespace SoulsLike.Gameplay.Entities
                     _defense.BeginGuardBreak();
                 }
 
-                return Publish(CreateResult(request, guardType, direction, guardResult));
+                return Publish(new MeleeHitResult(guardType, direction));
             }
 
             DamageResult damage = _health.ApplyDamage(new DamageRequest
             {
                 SourceEntityId = request.AttackerEntityId,
-                Amount = request.Attack.HealthDamage,
-                HitPoint = request.ContactPoint,
-                HitZone = request.HitZone
+                Amount = request.Attack.HealthDamage
             });
             if (damage.Killed)
             {
-                return Publish(CreateResult(
-                    request,
-                    MeleeHitResultType.Killed,
-                    direction,
-                    damage));
+                return Publish(new MeleeHitResult(MeleeHitResultType.Killed, direction));
             }
 
             if (_defense.TryApplyStanceDamage(request.Attack.StanceDamage))
             {
-                return Publish(CreateResult(
-                    request,
-                    MeleeHitResultType.StanceBroken,
-                    direction,
-                    damage));
+                return Publish(new MeleeHitResult(MeleeHitResultType.StanceBroken, direction));
             }
 
             if (_defense.ApplyPoiseDamage(request.Attack.PoiseDamage))
             {
-                return Publish(CreateResult(
-                    request,
-                    MeleeHitResultType.PoiseStaggered,
-                    direction,
-                    damage));
+                return Publish(new MeleeHitResult(MeleeHitResultType.PoiseStaggered, direction));
             }
 
             MeleeHitResultType hitType = direction == HitDirection.Back
                 ? MeleeHitResultType.HitFromBack
                 : MeleeHitResultType.Hit;
-            return Publish(CreateResult(request, hitType, direction, damage));
+            return Publish(new MeleeHitResult(hitType, direction));
         }
 
         private MeleeHitResult Publish(in MeleeHitResult result)
@@ -139,19 +103,6 @@ namespace SoulsLike.Gameplay.Entities
             _defense.PublishHitResolved(result);
             return result;
         }
-
-        private MeleeHitResult CreateResult(
-            in MeleeHitRequest request,
-            MeleeHitResultType type,
-            HitDirection direction,
-            in DamageResult damage) => new(
-            request.AttackerEntityId,
-            _target.Id,
-            request.AttackInstanceId,
-            type,
-            direction,
-            request.Attack.ImpactLevel,
-            damage);
 
         private HitDirection ResolveDirection(Vector3 attackerPosition)
         {

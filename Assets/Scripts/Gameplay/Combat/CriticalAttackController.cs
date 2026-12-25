@@ -102,9 +102,7 @@ namespace SoulsLike.Gameplay.Combat
             _pendingDamage = new DamageRequest
             {
                 SourceEntityId = _entity.Id,
-                Amount = weapon.Stats.PhysicalAttack * weapon.Stats.Critical / 100f,
-                HitPoint = target.Position,
-                HitZone = 0
+                Amount = weapon.Stats.PhysicalAttack * weapon.Stats.Critical / 100f
             };
             _cachedPreview = target.PreviewDamage(_pendingDamage);
 
