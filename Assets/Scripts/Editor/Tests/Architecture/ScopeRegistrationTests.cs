@@ -76,7 +76,7 @@ namespace SoulsLike.Editor.Tests.Architecture
         {
             Type[] required = Read(scope)
                 .Where(registration => registration.Method == nameof(ContainerBuilderUnityExtensions.RegisterComponentInHierarchy))
-                .Select(registration => scope.Assembly.GetType(registration.TypeFullName, true))
+                .Select(registration => CompiledAssemblyReader.FindProductionType(registration.TypeFullName))
                 .Except(optional)
                 .ToArray();
 

@@ -1,0 +1,22 @@
+{
+  "name": "SoulsLike.Gameplay",
+  "rootNamespace": "SoulsLike.Gameplay",
+  "references": [
+    "SoulsLike.Character.Runtime",
+    "SoulsLike.Core",
+    "SoulsLike.Platform",
+    "UniTask",
+    "Unity.AI.Navigation",
+    "Unity.InputSystem",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
