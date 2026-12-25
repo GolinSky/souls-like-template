@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyPerception
     {

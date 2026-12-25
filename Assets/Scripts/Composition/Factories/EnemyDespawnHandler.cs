@@ -1,4 +1,4 @@
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 
 namespace SoulsLike.Composition
 {

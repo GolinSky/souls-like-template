@@ -1,8 +1,8 @@
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Targeting;
 using SoulsLike.Entities.Combat;
-using SoulsLike.Entities.Enemy;
 using SoulsLike.Entities.Ladder;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using SoulsLike.Ui.EnemyHealth;

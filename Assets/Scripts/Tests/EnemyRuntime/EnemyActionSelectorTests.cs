@@ -99,7 +99,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             object currentMove = CreateMove(currentAction, usage: "Any");
             object openerMove = CreateMove(followUpAction, usage: "Opener");
             Type controllerType = GetRequiredType(
-                "SoulsLike.Entities.Enemy.EnemyActionExecutor");
+                "SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             var gameObject = new GameObject("EnemyActionExecutor");
             try
             {
@@ -109,7 +109,7 @@ namespace SoulsLike.Tests.EnemyRuntime
                     controllerType,
                     controller,
                     "<Mode>k__BackingField",
-                    Enum.Parse(GetRequiredType("SoulsLike.Entities.Enemy.EnemyExecutionMode"), "Action"));
+                    Enum.Parse(GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode"), "Action"));
                 SetPrivateField(controllerType, controller, "<ComboWindowOpen>k__BackingField", true);
 
                 bool queued = (bool)controllerType.GetMethod("TryQueue").Invoke(
@@ -134,21 +134,21 @@ namespace SoulsLike.Tests.EnemyRuntime
         [TestCase("Attack")]
         public void CombatMovementResultsAreExplicit(string movement)
         {
-            Type movementType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyCombatMovement");
+            Type movementType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyCombatMovement");
 
             Assert.That(Enum.IsDefined(movementType, movement), Is.True);
         }
 
         private static object CreateSelector()
         {
-            Type profileType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyBehaviourProfile");
+            Type profileType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyBehaviourProfile");
             object profile = ScriptableObject.CreateInstance(profileType);
-            Type actorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActor");
+            Type actorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActor");
             object actor = FormatterServices.GetUninitializedObject(actorType);
             SetPrivateField(actorType, actor, "<BehaviourProfile>k__BackingField", profile);
             SetPrivateField(actorType, actor, "<RandomSeedOffset>k__BackingField", 0);
             return Activator.CreateInstance(
-                GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionSelector"),
+                GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionSelector"),
                 actor);
         }
 
@@ -169,7 +169,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             string usage = "Any",
             bool requiresLineOfSight = true)
         {
-            Type moveType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyMove");
+            Type moveType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMove");
             object move = Activator.CreateInstance(moveType);
             SetPrivateField(moveType, move, "action", action);
             SetPrivateField(moveType, move, "cooldown", cooldown);
@@ -178,7 +178,7 @@ namespace SoulsLike.Tests.EnemyRuntime
                 moveType,
                 move,
                 "usage",
-                Enum.Parse(GetRequiredType("SoulsLike.Entities.Enemy.EnemyMove+Usage"), usage));
+                Enum.Parse(GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMove+Usage"), usage));
             return move;
         }
 
@@ -209,7 +209,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             float now,
             bool hasLineOfSight = true)
         {
-            Type moveType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyMove");
+            Type moveType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMove");
             Array moveArray = Array.CreateInstance(moveType, moves.Length);
             for (int index = 0; index < moves.Length; index++)
             {

@@ -2,9 +2,9 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
-using SoulsLike.Entities.Enemy;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Enemy;
 
 namespace SoulsLike.Editor.Tests.Ui
 {

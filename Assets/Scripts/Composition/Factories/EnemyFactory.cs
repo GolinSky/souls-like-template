@@ -1,7 +1,7 @@
 using System;
-using SoulsLike.Entities.Enemy;
 using UnityEngine;
 using UnityEngine.AI;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Platform.Navigation;
 using VContainer.Unity;
 

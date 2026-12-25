@@ -9,10 +9,10 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void MemoryFreezesTheObservedTargetCoordinatesAndStimulus()
         {
-            Type observationType = GetRequiredType("SoulsLike.Entities.Enemy.TargetObservation");
-            Type memoryType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyMemory");
-            Type stimulusType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyStimulusType");
-            Type stimulusValueType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyStimulus");
+            Type observationType = GetRequiredType("SoulsLike.Gameplay.Enemy.TargetObservation");
+            Type memoryType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMemory");
+            Type stimulusType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyStimulusType");
+            Type stimulusValueType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyStimulus");
             var position = new Vector3(1f, 2f, 3f);
             var lockPoint = new Vector3(4f, 5f, 6f);
             var forward = new Vector3(7f, 8f, 9f);
@@ -51,7 +51,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [TestCase("AllyAlert")]
         public void StimulusTypesCoverTheAuthoredAwarenessSources(string stimulusType)
         {
-            Type type = GetRequiredType("SoulsLike.Entities.Enemy.EnemyStimulusType");
+            Type type = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyStimulusType");
 
             Assert.That(Enum.IsDefined(type, stimulusType), Is.True);
         }
@@ -59,7 +59,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void PerceptionKeepsTheGeneralStimulusContractWithoutASoundProducerWrapper()
         {
-            Type perceptionType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyPerception");
+            Type perceptionType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyPerception");
 
             Assert.That(perceptionType.GetMethod("RegisterStimulus"), Is.Not.Null);
             Assert.That(perceptionType.GetMethod("RegisterSoundStimulus"), Is.Null);
@@ -70,7 +70,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [TestCase("Triggered")]
         public void ActivationModesAreExplicit(string activationMode)
         {
-            Type modeType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActivationMode");
+            Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActivationMode");
 
             Assert.That(Enum.IsDefined(modeType, activationMode), Is.True);
         }

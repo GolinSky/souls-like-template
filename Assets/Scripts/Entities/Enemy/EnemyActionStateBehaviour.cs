@@ -1,7 +1,7 @@
 using SoulsLike.Entities.Combat;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyActionStateBehaviour : StateMachineBehaviour
     {

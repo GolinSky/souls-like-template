@@ -11,7 +11,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Navigation;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyController :
         IInitializable,

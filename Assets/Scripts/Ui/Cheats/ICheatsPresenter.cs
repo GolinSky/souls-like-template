@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 
 namespace SoulsLike.Ui.Cheats
 {

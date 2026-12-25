@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Interactions;
 using SoulsLike.Platform.Layer;
 using UnityEditor;

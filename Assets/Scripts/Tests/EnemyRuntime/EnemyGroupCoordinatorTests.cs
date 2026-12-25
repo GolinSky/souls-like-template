@@ -9,7 +9,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void GroupCoordinatorOwnsEncounterScopedAlertAndPressureApis()
         {
-            Type type = GetRequiredType("SoulsLike.Entities.Enemy.EnemyGroupCoordinator");
+            Type type = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyGroupCoordinator");
 
             Assert.That(type.GetMethod("Register"), Is.Not.Null);
             Assert.That(type.GetMethod("Unregister"), Is.Not.Null);
@@ -22,7 +22,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void ControllerCanReceiveButNotBroadcastAllyAlerts()
         {
-            Type controllerType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyController");
+            Type controllerType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyController");
 
             Assert.That(controllerType.GetMethod("ReceiveAllyAlert"), Is.Not.Null);
             Assert.That(controllerType.GetMethod("BroadcastAllyAlert"), Is.Null);
@@ -31,8 +31,8 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void PressureSlotsHonorCapacityAndTimeout()
         {
-            Type coordinatorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyGroupCoordinator");
-            Type actorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActor");
+            Type coordinatorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyGroupCoordinator");
+            Type actorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActor");
             object coordinator = Activator.CreateInstance(coordinatorType, 1, 3f);
             var firstObject = new GameObject("First Enemy");
             var secondObject = new GameObject("Second Enemy");
@@ -58,7 +58,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void ProfileExposesConcreteAllyAndPressureSettings()
         {
-            Type profileType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyBehaviourProfile");
+            Type profileType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyBehaviourProfile");
 
             Assert.That(profileType.GetProperty("SharesAllyAlerts"), Is.Not.Null);
             Assert.That(profileType.GetProperty("UsesPressureSlot"), Is.Not.Null);

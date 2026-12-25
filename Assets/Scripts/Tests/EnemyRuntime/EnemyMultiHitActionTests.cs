@@ -86,7 +86,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void Executor_ExposesIndexedReportActiveStarted()
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type actionIdType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionId");
 
             MethodInfo singleParamMethod = executorType.GetMethod(
@@ -103,7 +103,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void MultiHitActionStateBehaviour_ExposesHitWindows()
         {
-            Type multiHitType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyMultiHitActionStateBehaviour");
+            Type multiHitType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMultiHitActionStateBehaviour");
             Assert.That(multiHitType, Is.Not.Null);
 
             Type hitWindowType = multiHitType.GetNestedType("HitWindow");

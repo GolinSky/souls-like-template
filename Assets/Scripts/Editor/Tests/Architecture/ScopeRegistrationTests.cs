@@ -5,9 +5,9 @@ using System.Linq;
 using Mono.Cecil;
 using NUnit.Framework;
 using SoulsLike.Composition;
-using SoulsLike.Entities.Enemy;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Enemy;
 using VContainer.Unity;
 
 namespace SoulsLike.Editor.Tests.Architecture

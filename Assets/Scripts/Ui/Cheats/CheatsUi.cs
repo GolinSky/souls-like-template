@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Ui.Base;
 using UnityEngine;
 

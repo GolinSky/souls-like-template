@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     [CreateAssetMenu(fileName = "EnemyBehaviourProfile", menuName = "Enemy/Behaviour Profile")]
     public sealed class EnemyBehaviourProfile : ScriptableObject

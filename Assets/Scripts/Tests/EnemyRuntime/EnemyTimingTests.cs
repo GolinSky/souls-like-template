@@ -11,7 +11,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void Profile_ExposesPostActionDecisionDelaySeconds()
         {
-            Type profileType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyBehaviourProfile");
+            Type profileType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyBehaviourProfile");
 
             PropertyInfo delayProp = profileType.GetProperty("PostActionDecisionDelaySeconds");
             PropertyInfo waitProp = profileType.GetProperty("WaitSeconds");
@@ -37,7 +37,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void Controller_ExposesDedicatedTimerFields_AndNoWaitUntil()
         {
-            Type controllerType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyController");
+            Type controllerType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyController");
 
             FieldInfo waitUntilField = controllerType.GetField("_waitUntil", BindingFlags.Instance | BindingFlags.NonPublic);
             FieldInfo patrolWaitField = controllerType.GetField("_patrolWaitUntil", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -51,12 +51,12 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void Controller_ActionCompletion_SetsPostActionDelay_OnlyForLocomotionMode()
         {
-            Type controllerType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyController");
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
-            Type profileType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyBehaviourProfile");
-            Type actorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActor");
-            Type coordinatorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyGroupCoordinator");
-            Type modeType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyExecutionMode");
+            Type controllerType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyController");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
+            Type profileType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyBehaviourProfile");
+            Type actorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActor");
+            Type coordinatorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyGroupCoordinator");
+            Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode");
 
             var gameObject = new GameObject("TimingTestEnemy");
             ScriptableObject profile = ScriptableObject.CreateInstance(profileType);

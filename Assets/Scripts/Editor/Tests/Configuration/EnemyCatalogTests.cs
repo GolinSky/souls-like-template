@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using SoulsLike.Core;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using UnityEditor;
 using UnityEngine;
 

@@ -4,7 +4,7 @@ using UnityEngine.AI;
 using SoulsLike.Entities.Elevator;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     [RequireComponent(typeof(NavMeshAgent), typeof(CharacterController))]
     public sealed class EnemyNavigationMotor : MonoBehaviour, IInitializable, IPlatformRiderMotor

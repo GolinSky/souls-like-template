@@ -6,7 +6,7 @@ using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using UnityEngine;

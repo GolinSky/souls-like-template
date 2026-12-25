@@ -5,7 +5,7 @@ using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyHealthUiComponent : MonoBehaviour, IEnemyHealthUiSource,
         IVisibilityObserver, IInitializable, IDisposable

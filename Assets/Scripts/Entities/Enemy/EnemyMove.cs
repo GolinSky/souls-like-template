@@ -2,7 +2,7 @@ using System;
 using SoulsLike.Entities.Combat;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     [Serializable]
     public sealed class EnemyMove

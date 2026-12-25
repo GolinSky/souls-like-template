@@ -5,7 +5,7 @@ using UnityEngine;
 using SoulsLike.Flow;
 using VContainer;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyService : MonoBehaviour, IGameStateObserver
     {

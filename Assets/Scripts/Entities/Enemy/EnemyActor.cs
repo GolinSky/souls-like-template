@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 using SoulsLike.Gameplay.Entities;
 using VContainer;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyActor : MonoBehaviour
     {

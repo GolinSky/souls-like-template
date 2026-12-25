@@ -1,7 +1,7 @@
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Combat;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using UnityEngine;
 
 namespace SoulsLike.Gameplay.Entities

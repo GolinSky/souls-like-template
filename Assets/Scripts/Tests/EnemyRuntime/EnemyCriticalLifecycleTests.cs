@@ -44,7 +44,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void Executor_ExposesGetUpAndCriticalLifecycleCallbacks()
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
 
             Assert.That(executorType.GetMethod("ReportGetUpEntered"), Is.Not.Null);
             Assert.That(executorType.GetMethod("ReportGetUpExited"), Is.Not.Null);
@@ -55,14 +55,14 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void Executor_GetUpLifecycle_TransitionsModeAndTogglesRecoveryInvulnerability()
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type healthType = GetRequiredType("SoulsLike.Entities.Character.Components.Health.HealthComponent");
             Type defenseType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseComponent");
             Type defenseDataType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseData");
             Type defenseModelType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseModel");
-            Type motorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyNavigationMotor");
+            Type motorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyNavigationMotor");
             Type navMeshAgentType = GetRequiredType("UnityEngine.AI.NavMeshAgent");
-            Type modeType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyExecutionMode");
+            Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode");
 
             var gameObject = new GameObject("ExecutorTest");
             var healthGo = new GameObject("HealthGo");
@@ -129,7 +129,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             float requestedYaw,
             float direction)
         {
-            Type motorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyNavigationMotor");
+            Type motorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyNavigationMotor");
             Type navMeshAgentType = GetRequiredType("UnityEngine.AI.NavMeshAgent");
             var gameObject = new GameObject("NavigationMotorTest");
             try
@@ -163,7 +163,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [TestCase(-180f, "Turn180")]
         public void Executor_TurnStateMappingUsesSigned180Clips(float signedAngle, string expectedState)
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             MethodInfo resolveTurnStateMethod = executorType.GetMethod("ResolveTurnStateName");
 
             Assert.That(resolveTurnStateMethod.Invoke(null, new object[] { signedAngle }),

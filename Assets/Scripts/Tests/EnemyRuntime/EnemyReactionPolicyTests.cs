@@ -20,7 +20,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             string expectedReaction)
         {
             Type controllerType = GetRequiredType(
-                "SoulsLike.Entities.Enemy.EnemyActionExecutor");
+                "SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type resultType = GetRequiredType(
                 "SoulsLike.Entities.Combat.MeleeHitResultType");
             MethodInfo method = controllerType.GetMethod(
@@ -72,7 +72,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         public void AttackerParryRemainsAForcedResponse()
         {
             Type controllerType = GetRequiredType(
-                "SoulsLike.Entities.Enemy.EnemyActionExecutor");
+                "SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type resultType = GetRequiredType(
                 "SoulsLike.Entities.Combat.MeleeHitResultType");
             MethodInfo method = controllerType.GetMethod(

@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Services;
 using UnityEngine;

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Settings;
 using SoulsLike.Services;

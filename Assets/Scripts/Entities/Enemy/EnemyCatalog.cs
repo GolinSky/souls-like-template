@@ -4,7 +4,7 @@ using SoulsLike.Core;
 using SoulsLike.Entities.Character.Components.Health;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     [CreateAssetMenu(fileName = "EnemyCatalog", menuName = "Enemy/Catalog")]
     public sealed class EnemyCatalog : ScriptableObject, ISerializationCallbackReceiver

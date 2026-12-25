@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public enum EnemyActivationMode
     {

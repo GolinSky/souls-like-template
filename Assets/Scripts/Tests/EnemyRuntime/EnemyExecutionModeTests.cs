@@ -17,8 +17,8 @@ namespace SoulsLike.Tests.EnemyRuntime
         public void ExecutionModeControlsDecisionBlocking(string modeName, bool blocksDecisions)
         {
             Type controllerType = GetRequiredType(
-                "SoulsLike.Entities.Enemy.EnemyActionExecutor");
-            Type modeType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyExecutionMode");
+                "SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
+            Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode");
             var gameObject = new GameObject("EnemyActionExecutor");
             try
             {
@@ -42,9 +42,9 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void TurnBlocksAttackStartUntilItCompletes()
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
-            Type modeType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyExecutionMode");
-            Type moveType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyMove");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
+            Type modeType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyExecutionMode");
+            Type moveType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyMove");
             Type actionType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionDefinition");
             var gameObject = new GameObject("EnemyActionExecutor");
             ScriptableObject action = ScriptableObject.CreateInstance(actionType);
@@ -72,9 +72,9 @@ namespace SoulsLike.Tests.EnemyRuntime
         [TestCase(true, 30f)]
         public void TurnDoesNotStartWhenProfileDisablesIt(bool locksFacing, float turnThreshold)
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
-            Type actorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActor");
-            Type profileType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyBehaviourProfile");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
+            Type actorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActor");
+            Type profileType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyBehaviourProfile");
             var gameObject = new GameObject("EnemyActionExecutor");
             ScriptableObject profile = ScriptableObject.CreateInstance(profileType);
             try
@@ -103,7 +103,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void ExecutorExposesTrackingAndExecutionEndSignals()
         {
-            Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
+            Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
 
             Assert.That(executorType.GetProperty("TrackingOpen"), Is.Not.Null);
             Assert.That(executorType.GetProperty("CurrentMoveStarted"), Is.Not.Null);
@@ -111,7 +111,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             Assert.That(executorType.GetEvent("Interrupted"), Is.Not.Null);
             Assert.That(
                 Enum.IsDefined(
-                    GetRequiredType("SoulsLike.Entities.Enemy.EnemyInterruptReason"),
+                    GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyInterruptReason"),
                     "AnimatorEntryTimeout"),
                 Is.True);
         }

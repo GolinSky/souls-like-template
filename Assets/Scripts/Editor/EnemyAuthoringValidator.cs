@@ -9,7 +9,7 @@ using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Character.Components.Targeting;
 using SoulsLike.Entities.Combat;
-using SoulsLike.Entities.Enemy;
+using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
 using UnityEditor;
 using UnityEditor.Animations;

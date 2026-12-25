@@ -2,7 +2,7 @@ using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 using VContainer;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     [RequireComponent(typeof(Collider), typeof(Rigidbody))]
     public sealed class EnemyActivationTrigger : MonoBehaviour

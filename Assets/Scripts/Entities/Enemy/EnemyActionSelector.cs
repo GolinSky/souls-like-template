@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     public sealed class EnemyActionSelector
     {

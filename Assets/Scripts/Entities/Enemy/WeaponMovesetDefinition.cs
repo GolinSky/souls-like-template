@@ -2,7 +2,7 @@ using SoulsLike.Entities.Combat;
 using SoulsLike.Items;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Enemy
+namespace SoulsLike.Gameplay.Enemy
 {
     [CreateAssetMenu(fileName = "WeaponMovesetDefinition", menuName = "Enemy/Weapon Moveset")]
     public sealed class WeaponMovesetDefinition : ScriptableObject
