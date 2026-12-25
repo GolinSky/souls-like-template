@@ -138,7 +138,7 @@ Character coordinates workflows spanning components. Direct single-component ope
 
 Owns physics, ground probing, gravity, and jump/roll trajectories. Character converts pure runtime vectors to Unity vectors and applies the resulting movement presentation.
 
-### 6.2 `AnimatorComponent` (`Assets/Scripts/Components/Animator/AnimatorComponent.cs`)
+### 6.2 `AnimatorComponent` (`Assets/Scripts/Gameplay/Animation/AnimatorComponent.cs`)
 
 Owns Animator playback and observed timing. Its existing callback into Character is an outer Unity collaboration. Short state names/hashes, sub-state machines, root-motion ownership, and callback correlation remain unchanged.
 

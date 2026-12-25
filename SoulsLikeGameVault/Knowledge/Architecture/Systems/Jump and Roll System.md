@@ -31,7 +31,7 @@ aliases:
 - **Character Aggregate Facade**: [`Assets/Scripts/Gameplay/Character/Character.cs`](../../../../Assets/Scripts/Gameplay/Character/Character.cs)
 - **Input Adapter**: [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs)
 - **Action State Machine & Buffer**: [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) and [`CharacterAction.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs)
-- **Animation Presentation Bridge**: [`Assets/Scripts/Components/Animator/AnimatorComponent.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorComponent.cs) and [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs)
+- **Animation Presentation Bridge**: [`Assets/Scripts/Gameplay/Animation/AnimatorComponent.cs`](../../../../Assets/Scripts/Gameplay/Animation/AnimatorComponent.cs) and [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Gameplay/Animation/AnimatorRootMotionRelay.cs)
 - **Locomotion State Definitions**: [`Assets/Scripts/Gameplay/Movement/LocomotionState.cs`](../../../../Assets/Scripts/Gameplay/Movement/LocomotionState.cs)
 - **Contextual Attack Follow-ups**: [`Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs)
 

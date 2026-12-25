@@ -74,7 +74,7 @@ flowchart LR
 ```
 
 ### 2.1 Motion Extraction & Tag Contracts
-- **Root Motion Relay**: [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs) intercepts `OnAnimatorMove()`.
+- **Root Motion Relay**: [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Gameplay/Animation/AnimatorRootMotionRelay.cs) intercepts `OnAnimatorMove()`.
 - **Tags**:
   - `RootMotion`: Engages root motion evaluation and passes $\Delta \vec{P}_{\text{root}}$ and $\mathbf{Q}_{\text{root}}$ to `MovementComponent`.
   - `MovementBlocked`: Blocks standard kinematic stick movement during non-root-motion recovery animations.

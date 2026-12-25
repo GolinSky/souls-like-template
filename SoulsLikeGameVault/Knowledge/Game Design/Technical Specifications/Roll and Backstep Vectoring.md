@@ -127,6 +127,6 @@ In [`AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/Atta
 | Roll & Backstep Motor | `MovementComponent` | [`Assets/Scripts/Gameplay/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) |
 | Roll/Sprint Gesture Detection | `PlayerInputReader` | [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs) |
 | Action Buffering & Interrupts | `CharacterActionStateMachine` | [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) |
-| Root Motion Tag Interception | `AnimatorRootMotionRelay` | [`Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs) |
+| Root Motion Tag Interception | `AnimatorRootMotionRelay` | [`Assets/Scripts/Gameplay/Animation/AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Gameplay/Animation/AnimatorRootMotionRelay.cs) |
 | Contextual Follow-up Attacks | `AttackComponent` | [`Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs) |
 | Movement Data & Tuning | `MovementData` (SO Asset) | [`Assets/Settings/Player/MovementData.asset`](../../../../Assets/Settings/Player/MovementData.asset) |

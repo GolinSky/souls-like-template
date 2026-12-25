@@ -4,8 +4,7 @@ Composition = Composition
 Core = Core
 
 Gameplay/Entities = Gameplay/Entities
-Components/Animations = Gameplay/Animation
-Components/Animator = Gameplay/Animation
+Gameplay/Animation = Gameplay/Animation
 Gameplay/Combat = Gameplay/Combat
 Gameplay/Character = Gameplay/Character
 Components/Equipment = Gameplay/Equipment
