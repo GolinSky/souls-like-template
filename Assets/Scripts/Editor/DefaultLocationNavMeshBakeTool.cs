@@ -43,7 +43,7 @@ namespace SoulsLike.Editor
         [MenuItem("Tools/SoulsLike/Bake DefaultLocation NavMeshes")]
         public static void BakeNavigation()
         {
-            EnsureFolder(NAVIGATION_FOLDER);
+            AssetFolders.Ensure(NAVIGATION_FOLDER);
             LayerMask navigationLayerMask = LayerDataEditorProvider.GetMask(LayerMaskName.NavigationBake);
 
             string[] allScenePaths = LocationBakeTool.AllScenes;
@@ -470,22 +470,6 @@ namespace SoulsLike.Editor
                 AssetDatabase.ForceReserializeAssets(
                     paths,
                     ForceReserializeAssetsOptions.ReserializeAssets);
-            }
-        }
-
-        private static void EnsureFolder(string path)
-        {
-            string[] parts = path.Split('/');
-            string current = parts[0];
-            for (int index = 1; index < parts.Length; index++)
-            {
-                string next = $"{current}/{parts[index]}";
-                if (!AssetDatabase.IsValidFolder(next))
-                {
-                    AssetDatabase.CreateFolder(current, parts[index]);
-                }
-
-                current = next;
             }
         }
 

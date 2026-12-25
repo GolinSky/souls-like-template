@@ -44,7 +44,7 @@ namespace SoulsLike.Editor
         [MenuItem("Tools/SoulsLike/Bootstrap Inventory and Equipment")]
         public static void Execute()
         {
-            EnsureFolder(ITEM_FOLDER);
+            AssetFolders.Ensure(ITEM_FOLDER);
 
             AnimationProfile animationProfile = CreateAnimationProfile();
             CombatProfile combatProfile = CreateCombatProfile();
@@ -80,7 +80,7 @@ namespace SoulsLike.Editor
         [MenuItem("Tools/SoulsLike/Migrate Item Databases")]
         public static void MigrateItemDatabases()
         {
-            EnsureFolder(ITEM_FOLDER);
+            AssetFolders.Ensure(ITEM_FOLDER);
 
             AnimationProfile animationProfile = LoadRequiredAsset<AnimationProfile>(
                 ITEM_FOLDER + "/StraightSwordAnimationProfile.asset");
@@ -862,22 +862,6 @@ namespace SoulsLike.Editor
 
             throw new InvalidOperationException(
                 $"Prefab '{root.name}' requires child '{childName}'.");
-        }
-
-        private static void EnsureFolder(string path)
-        {
-            string[] segments = path.Split('/');
-            string current = segments[0];
-            for (int index = 1; index < segments.Length; index++)
-            {
-                string next = current + "/" + segments[index];
-                if (!AssetDatabase.IsValidFolder(next))
-                {
-                    AssetDatabase.CreateFolder(current, segments[index]);
-                }
-
-                current = next;
-            }
         }
     }
 }
