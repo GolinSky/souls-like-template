@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace SoulsLike.Extensions
+namespace SoulsLike.Core
 {
     public static class CanvasGroupExt
     {

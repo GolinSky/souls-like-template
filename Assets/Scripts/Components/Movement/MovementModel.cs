@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace SoulsLike.Entities.Character.Components.Movement
 {
-    public class MovementModel: Model.Model,IMovementData
+    public class MovementModel: SoulsLike.Core.Model,IMovementData
     {
         public float MoveSpeed { get; }
         public float SprintSpeed { get; }

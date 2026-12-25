@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+using SoulsLike.Core;
 using SoulsLike.Services;
 using SoulsLike.Services.Audio;
 using SoulsLike.Services.Audio.Data;
@@ -223,11 +224,11 @@ namespace SoulsLike.Editor.Tests.Settings
             public float BaseVolume => 1f;
             public IAudioSettingsData CurrentSettings => Applied;
 
-            public void AddObserver(SoulsLike.Services.IObserver<IAudioSettingsData> observer)
+            public void AddObserver(SoulsLike.Core.IObserver<IAudioSettingsData> observer)
             {
             }
 
-            public void RemoveObserver(SoulsLike.Services.IObserver<IAudioSettingsData> observer)
+            public void RemoveObserver(SoulsLike.Core.IObserver<IAudioSettingsData> observer)
             {
             }
 

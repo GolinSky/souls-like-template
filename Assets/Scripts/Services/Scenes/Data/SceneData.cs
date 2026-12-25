@@ -1,11 +1,12 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using SoulsLike.Core;
 
 namespace SoulsLike.Services.Scenes.Data
 {
     [CreateAssetMenu(fileName = "SceneData", menuName = "Data/SceneData")]
-    public class SceneData : Model.Data
+    public class SceneData : SoulsLike.Core.Data
     {
         [SerializeField] private SceneType defaultScene = SceneType.Workshop;
         [SerializeField] private SerializedDictionary<SceneType, SceneReference> scenes;

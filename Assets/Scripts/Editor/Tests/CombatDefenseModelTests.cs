@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using Prospector.Utility.Timer;
+using SoulsLike.Core;
 using SoulsLike.Entities.Combat;
 using UnityEngine;
 

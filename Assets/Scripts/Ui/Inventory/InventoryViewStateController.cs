@@ -1,3 +1,4 @@
+using SoulsLike.Core;
 using SoulsLike.Extensions;
 using UnityEngine;
 

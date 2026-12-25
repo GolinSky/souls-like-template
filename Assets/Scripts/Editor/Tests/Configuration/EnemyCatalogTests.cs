@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using SoulsLike.Core;
 using SoulsLike.Entities.Enemy;
 using UnityEditor;
 using UnityEngine;

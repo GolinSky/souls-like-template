@@ -1,6 +1,6 @@
 using System;
 
-namespace SoulsLike.Services.IdGeneration
+namespace SoulsLike.Core
 {
     public class UniqueIdGenerator : IUniqueIdGenerator
     {

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace SoulsLike.Services.Travel.Data
 {
     [CreateAssetMenu(fileName = "LocationData", menuName = "Data/LocationData")]
-    public sealed class LocationData : SoulsLike.Model.Data
+    public sealed class LocationData : SoulsLike.Core.Data
     {
         [SerializeField] private LocationEntry[] locations;
 

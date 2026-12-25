@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.IdGeneration
+namespace SoulsLike.Core
 {
     public interface IUniqueIdGenerator
     {

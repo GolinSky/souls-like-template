@@ -9,7 +9,7 @@ using VContainer.Unity;
 
 namespace SoulsLike.Services.Audio
 {
-    public class AmbienceSystem : IAmbienceSystem, IInitializable, ITickable, IDisposable, IObserver<IAudioSettingsData>, ICombatStateObserver
+    public class AmbienceSystem : IAmbienceSystem, IInitializable, ITickable, IDisposable, Core.IObserver<IAudioSettingsData>, ICombatStateObserver
     {
         private const float DEFAULT_CLIP_FADE_DURATION = 0.5f;
 

@@ -1,6 +1,6 @@
-using SoulsLike.Model;
 using UnityEngine;
 using UnityEngine.Audio;
+using SoulsLike.Core;
 
 namespace SoulsLike.Entities.Character.Components
 {

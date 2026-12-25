@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using Prospector.Utility.Timer;
 using UnityEngine;
+using SoulsLike.Core;
 
 namespace SoulsLike.Entities.Character.Components.Movement
 {

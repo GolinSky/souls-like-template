@@ -2,7 +2,7 @@
 
 namespace SoulsLike.Entities.Character.Components
 {
-    public class AnimatorModel: Model.Model
+    public class AnimatorModel: SoulsLike.Core.Model
     {
         
     }

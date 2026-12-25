@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using SoulsLike.Model;
 using UnityEngine;
+using SoulsLike.Core;
 
 namespace SoulsLike.Items
 {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Prospector.Utility.Timer
+namespace SoulsLike.Core
 {
     internal class Timer : ITimer
     {

@@ -1,4 +1,5 @@
-﻿using SoulsLike.Extensions;
+﻿using SoulsLike.Core;
+using SoulsLike.Extensions;
 using UnityEngine;
 
 namespace SoulsLike.Ui.Base

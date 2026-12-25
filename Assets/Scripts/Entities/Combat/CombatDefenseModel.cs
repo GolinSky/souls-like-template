@@ -1,10 +1,10 @@
-using Prospector.Utility.Timer;
 using UnityEngine;
+using SoulsLike.Core;
 
 namespace SoulsLike.Entities.Combat
 {
     /// <summary>Owns mutable combat-defense meters, gates, and recovery timers.</summary>
-    public sealed class CombatDefenseModel : Model.Model
+    public sealed class CombatDefenseModel : SoulsLike.Core.Model
     {
         private readonly CombatDefenseData _data;
         private readonly ITimer _poiseRecoveryDelayTimer;

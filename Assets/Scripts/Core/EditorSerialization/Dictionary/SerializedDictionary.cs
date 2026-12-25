@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SoulsLike
+namespace SoulsLike.Core
 {
     [Serializable]
     public class SerializedDictionary<TKey, TValue>

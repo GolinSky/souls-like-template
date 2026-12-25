@@ -1,5 +1,5 @@
-using SoulsLike.Model;
 using UnityEngine;
+using SoulsLike.Core;
 
 namespace SoulsLike.Entities.Character
 {

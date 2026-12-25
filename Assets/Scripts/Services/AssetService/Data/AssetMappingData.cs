@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.AddressableAssets;
+using SoulsLike.Core;
 
 namespace SoulsLike
 {

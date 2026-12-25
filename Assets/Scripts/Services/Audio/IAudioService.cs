@@ -1,4 +1,4 @@
-using SoulsLike.Services;
+using SoulsLike.Core;
 using SoulsLike.Services.Audio.Data;
 
 namespace SoulsLike.Services.Audio

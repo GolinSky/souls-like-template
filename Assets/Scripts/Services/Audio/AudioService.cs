@@ -9,7 +9,7 @@ namespace SoulsLike.Services.Audio
     public class AudioService : IAudioService, IInitializable, IDisposable
     {
         private readonly AudioData _audioData;
-        private readonly List<IObserver<IAudioSettingsData>> _observers = new();
+        private readonly List<Core.IObserver<IAudioSettingsData>> _observers = new();
         private AudioSettingsData _settingsData = new();
 
         public AudioService(AudioData audioData)
@@ -30,7 +30,7 @@ namespace SoulsLike.Services.Audio
             _observers.Clear();
         }
 
-        public void AddObserver(IObserver<IAudioSettingsData> observer)
+        public void AddObserver(Core.IObserver<IAudioSettingsData> observer)
         {
             if (_observers.Contains(observer))
             {
@@ -41,7 +41,7 @@ namespace SoulsLike.Services.Audio
             observer.UpdateState(_settingsData);
         }
 
-        public void RemoveObserver(IObserver<IAudioSettingsData> observer)
+        public void RemoveObserver(Core.IObserver<IAudioSettingsData> observer)
         {
             _observers.Remove(observer);
         }

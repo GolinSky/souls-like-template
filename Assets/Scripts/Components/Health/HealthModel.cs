@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace SoulsLike.Entities.Character.Components.Health
 {
-    public class HealthModel : Model.Model, IHealthData
+    public class HealthModel : SoulsLike.Core.Model, IHealthData
     {
         public event Action<HealthStats> OnStatsChanged;
         public event Action<DamageResult> OnDamageApplied;

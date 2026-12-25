@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+using SoulsLike.Core;
 
 namespace SoulsLike.Services.Layer.Data
 {
     [CreateAssetMenu(fileName = "LayerData", menuName = "Data/LayerData")]
-    public class LayerData : Model.Data
+    public class LayerData : SoulsLike.Core.Data
     {
         [SerializeField]
         private SerializedDictionary<LayerName, LayerMask> singleLayers = new();

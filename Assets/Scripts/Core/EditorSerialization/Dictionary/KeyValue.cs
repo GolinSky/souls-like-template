@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace SoulsLike
+namespace SoulsLike.Core
 {
     [Serializable]
     public class KeyValue<TKey, TValue>:IKeyValue<TKey, TValue>

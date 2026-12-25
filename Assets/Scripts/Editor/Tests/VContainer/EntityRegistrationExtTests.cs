@@ -1,7 +1,7 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
+using SoulsLike.Core;
 using SoulsLike.Entities.BaseEntity;
-using SoulsLike.Services.IdGeneration;
 using VContainer;
 
 namespace SoulsLike.Editor.Tests.DependencyInjection

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using ProjectModel = SoulsLike.Model.Model;
+using ProjectModel = SoulsLike.Core.Model;
 
 namespace SoulsLike.Editor.Tests.Architecture
 {

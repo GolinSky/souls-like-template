@@ -1,4 +1,4 @@
-﻿namespace SoulsLike
+﻿namespace SoulsLike.Core
 {
     public interface IKeyValue<TKey, TValue>
     {

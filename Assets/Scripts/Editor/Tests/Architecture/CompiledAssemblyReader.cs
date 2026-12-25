@@ -13,7 +13,7 @@ namespace SoulsLike.Editor.Tests.Architecture
     {
         public static readonly Assembly[] PRODUCTION_ASSEMBLIES =
         {
-            typeof(SoulsLike.Model.Model).Assembly,
+            typeof(SoulsLike.Core.Model).Assembly,
             typeof(SoulsLike.Entities.Character.Runtime.CharacterActionStateMachine).Assembly
         };
 

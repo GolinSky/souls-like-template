@@ -1,4 +1,4 @@
-﻿namespace SoulsLike.Model
+﻿namespace SoulsLike.Core
 {
     public class Model
     {

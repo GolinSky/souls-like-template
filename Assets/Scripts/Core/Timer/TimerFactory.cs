@@ -1,4 +1,4 @@
-﻿namespace Prospector.Utility.Timer
+﻿namespace SoulsLike.Core
 {
     public static class TimerFactory
     {

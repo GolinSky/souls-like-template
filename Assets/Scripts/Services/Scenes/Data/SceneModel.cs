@@ -2,7 +2,7 @@ using UnityEngine.SceneManagement;
 
 namespace SoulsLike.Services.Scenes.Data
 {
-    public class SceneModel: Model.Model
+    public class SceneModel: SoulsLike.Core.Model
     {
         private readonly SceneData _sceneData;
         public bool IsLoadingScene { get; set; }

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SoulsLike
+namespace SoulsLike.Core
 {
     public static class UnityDictionaryFactory
     {

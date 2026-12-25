@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace SoulsLike.Model
+namespace SoulsLike.Core
 {
     public class Data: ScriptableObject
     {

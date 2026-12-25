@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Ui.Base;
+using SoulsLike.Core;
 using SoulsLike.Extensions;
 using SoulsLike.Services.Settings;
 using SoulsLike.Ui.Base;

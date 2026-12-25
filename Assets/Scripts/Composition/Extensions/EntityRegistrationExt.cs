@@ -1,6 +1,6 @@
+using SoulsLike.Core;
 using VContainer;
 using VContainer.Unity;
-using SoulsLike.Services.IdGeneration;
 
 namespace SoulsLike.Entities.BaseEntity
 {

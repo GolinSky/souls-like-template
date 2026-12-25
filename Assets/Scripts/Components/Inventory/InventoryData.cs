@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
+using SoulsLike.Core;
 using SoulsLike.Items;
-using SoulsLike.Model;
 using UnityEngine;
 
 namespace SoulsLike.Entities.Character.Components.Inventory

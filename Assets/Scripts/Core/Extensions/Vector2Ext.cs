@@ -1,7 +1,7 @@
 using NumericsVector2 = System.Numerics.Vector2;
 using UnityEngine;
 
-namespace SoulsLike.Extensions
+namespace SoulsLike.Core
 {
     /// <summary>Converts runtime vectors for Unity-facing component APIs.</summary>
     public static class Vector2Ext

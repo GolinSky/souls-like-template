@@ -1,5 +1,5 @@
 using System;
-using Prospector.Utility.Timer;
+using SoulsLike.Core;
 using SoulsLike.Entities.Character.Components.Animations;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Runtime;

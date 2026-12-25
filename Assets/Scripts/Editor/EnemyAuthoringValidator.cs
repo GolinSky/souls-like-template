@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using SoulsLike.Components.Visibility;
+using SoulsLike.Core;
 using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components.Health;
