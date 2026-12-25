@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace SoulsLike.Gameplay.Combat
 {
@@ -25,17 +24,17 @@ namespace SoulsLike.Gameplay.Combat
 
         public HealthModel(IHealthData healthData)
         {
-            MaxHealth = Mathf.Max(1f, healthData.MaxHealth);
-            StartingHealth = Mathf.Clamp(healthData.StartingHealth, 0f, MaxHealth);
-            MaxFocus = Mathf.Max(1f, healthData.MaxFocus);
-            StartingFocus = Mathf.Clamp(healthData.StartingFocus, 0f, MaxFocus);
-            MaxStamina = Mathf.Max(1f, healthData.MaxStamina);
-            StartingStamina = Mathf.Clamp(healthData.StartingStamina, 0f, MaxStamina);
-            StaminaRecoveryPerSecond = Mathf.Max(0f, healthData.StaminaRecoveryPerSecond);
-            StaminaRecoveryDelaySeconds = Mathf.Max(0f, healthData.StaminaRecoveryDelaySeconds);
-            GuardStaminaRecoveryMultiplier = Mathf.Clamp01(healthData.GuardStaminaRecoveryMultiplier);
+            MaxHealth = Math.Max(1f, healthData.MaxHealth);
+            StartingHealth = Math.Clamp(healthData.StartingHealth, 0f, MaxHealth);
+            MaxFocus = Math.Max(1f, healthData.MaxFocus);
+            StartingFocus = Math.Clamp(healthData.StartingFocus, 0f, MaxFocus);
+            MaxStamina = Math.Max(1f, healthData.MaxStamina);
+            StartingStamina = Math.Clamp(healthData.StartingStamina, 0f, MaxStamina);
+            StaminaRecoveryPerSecond = Math.Max(0f, healthData.StaminaRecoveryPerSecond);
+            StaminaRecoveryDelaySeconds = Math.Max(0f, healthData.StaminaRecoveryDelaySeconds);
+            GuardStaminaRecoveryMultiplier = Math.Clamp(healthData.GuardStaminaRecoveryMultiplier, 0f, 1f);
             CanDie = healthData.CanDie;
-            InvulnerableOnSpawnSeconds = Mathf.Max(0f, healthData.InvulnerableOnSpawnSeconds);
+            InvulnerableOnSpawnSeconds = Math.Max(0f, healthData.InvulnerableOnSpawnSeconds);
 
             Stats = new HealthStats
             {

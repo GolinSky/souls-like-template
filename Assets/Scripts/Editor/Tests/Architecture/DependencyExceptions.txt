@@ -1,6 +1,5 @@
 # Known module-direction violations. One edge per line, sorted: From.Type -> To.Type  # rules; from module -> to module
 # The test fails on a violation not listed here and on a stale line. This list only shrinks.
-SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.Mathf  # R7; Gameplay/Movement -> UnityEngine
