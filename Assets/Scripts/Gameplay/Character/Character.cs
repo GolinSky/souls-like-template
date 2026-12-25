@@ -160,7 +160,6 @@ namespace SoulsLike.Gameplay.Characters
         
         public void Tick(in CharacterInput input)
         {
-            float currentTime = Time.time;
             _attackComponent.SetStrongAttackHeld(input.StrongAttackHeld);
             if (!input.StrongAttackHeld)
             {
@@ -175,7 +174,16 @@ namespace SoulsLike.Gameplay.Characters
                 return;
             }
 
-            
+            TickActions(input);
+            // Order matters: movement updates the grounded state that the block check reads.
+            ResolveBlock(input, out bool shieldBlock, out bool weaponBlock);
+            TickMovement(input);
+            TickDefenseAndRecovery(shieldBlock, weaponBlock);
+            ApplyMovementPresentation();
+        }
+
+        private void TickActions(in CharacterInput input)
+        {
             //todo: too much args. hard to read.
             _actionStateMachine.Tick(input.SprintHeld, equipmentComponent.IsSwapInProgress);
             _criticalAttackController.UpdateNeutralEligibility(
@@ -183,20 +191,29 @@ namespace SoulsLike.Gameplay.Characters
                 && !_combatDefense.IsInHitReaction
                 && !_combatDefense.IsParryStunned
                 && !_combatDefense.IsInCriticalState);
-            _actionCoordinator.Process(input, currentTime, this);
+            _actionCoordinator.Process(input, Time.time, this);
             ApplyActionStateMachineRequests();
+        }
+
+        private void ResolveBlock(in CharacterInput input, out bool shieldBlock, out bool weaponBlock)
+        {
             EquipmentLoadout loadout = equipmentComponent.BuildLoadout();
             bool blockRequested = input.GuardHeld
                 && CanGuard()
                 && movementComponent.Model.Grounded;
-            bool shieldBlock = blockRequested
+            shieldBlock = blockRequested
                 && loadout.HandMode == HandMode.OneHanded
                 && loadout.EffectiveLeft != null
                 && _itemCatalog.GetItem(loadout.EffectiveLeft.ItemId).ItemType == ItemType.Shield;
-            bool weaponBlock = blockRequested
+            weaponBlock = blockRequested
                 && loadout.EffectiveLeft == null
                 && loadout.EffectiveRight != null
                 && _itemCatalog.GetItem(loadout.EffectiveRight.ItemId).ItemType == ItemType.Weapon;
+        }
+
+        /// <summary>Moves the character and drains stamina for a combat sprint.</summary>
+        private void TickMovement(in CharacterInput input)
+        {
             MovementModel movementModel = movementComponent.Model;
             bool combatSprintDrainsStamina =
                 _combatStateNotifier.CurrentCombatState == CombatState.Combat
@@ -230,13 +247,29 @@ namespace SoulsLike.Gameplay.Characters
                     sprintStaminaCost,
                     movementModel.CombatSprintStaminaStartThreshold);
             }
+        }
 
+        private void TickDefenseAndRecovery(bool shieldBlock, bool weaponBlock)
+        {
             animatorComponent.SetShieldBlock(shieldBlock);
             animatorComponent.SetWeaponBlock(weaponBlock);
             _combatDefense.SetBlockRequested(shieldBlock || weaponBlock);
             _combatDefense.TickRecovery(Time.deltaTime);
             healthComponent.TickStaminaRecovery(Time.deltaTime, shieldBlock || weaponBlock);
-            ApplyMovementPresentation();
+        }
+
+        private void ApplyMovementPresentation()
+        {
+            MovementComponent.MovementPresentation presentation = movementComponent.Presentation;
+            animatorComponent.SetLocomotion(presentation.Speed, presentation.BlendDirection);
+            animatorComponent.SetTurn(presentation.TurnAmount);
+            animatorComponent.SetGrounded(presentation.Grounded);
+            animatorComponent.SetAirborneMotion(presentation.VerticalVelocity, presentation.LandingType);
+            animatorComponent.SetCrouch(presentation.Crouching);
+            if (movementComponent.TryConsumeLanded())
+            {
+                characterAudioComponent.NotifyLand();
+            }
         }
 
         public void PlayDeath()
@@ -331,6 +364,42 @@ namespace SoulsLike.Gameplay.Characters
                     CompleteGraceTransition();
                 }
             }
+        }
+
+        public CharacterActionExecution Execute(in CharacterAction action)
+        {
+            if (action.ActionKind == CharacterAction.Kind.Attack
+                && action.Intent == CharacterAction.AttackIntent.Light
+                && !action.IsLeftHand
+                && _actionStateMachine.CurrentState == CharacterAction.State.Neutral
+                && !_actionStateMachine.HasBufferedAction
+                && _criticalAttackController.TryStart())
+            {
+                _actionStateMachine.SetInputBlocked(true);
+                SetMovementLock(MovementLockReason.Critical, true);
+                movementComponent.SetMovementBlocked(true);
+                return new CharacterActionExecution(
+                    CharacterAction.Result.Executed,
+                    CharacterAction.State.Critical);
+            }
+
+            CharacterAction.Result result = action.ActionKind switch
+            {
+                CharacterAction.Kind.Attack => StartAttack(action),
+                CharacterAction.Kind.Roll => StartRoll(action),
+                CharacterAction.Kind.Jump => StartJump(action),
+                CharacterAction.Kind.Equipment => StartEquipmentAction(action),
+                _ => throw new ArgumentOutOfRangeException()
+            };
+            CharacterAction.State state = action.ActionKind switch
+            {
+                CharacterAction.Kind.Attack => CharacterAction.State.Attack,
+                CharacterAction.Kind.Roll => CharacterAction.State.Roll,
+                CharacterAction.Kind.Equipment when equipmentComponent.IsSwapInProgress => CharacterAction.State.EquipmentSwap,
+                CharacterAction.Kind.Equipment when _isItemUseInProgress => CharacterAction.State.ItemUse,
+                _ => CharacterAction.State.Neutral
+            };
+            return new CharacterActionExecution(result, state);
         }
 
         private CharacterAction.Result StartAttack(in CharacterAction action)
@@ -510,17 +579,45 @@ namespace SoulsLike.Gameplay.Characters
         public void OnAnimationStateChanged(AnimatorStateMachineDto state)
         {
             _attackComponent.HandleAnimatorState(state);
-            if (equipmentComponent.IsSwapInProgress) equipmentComponent.HandleAnimationState(state);
-
-            if (state.StateMachineName == StateMachineName.Spawn)
+            if (equipmentComponent.IsSwapInProgress)
             {
-                if (state.State == StateMachineState.Enter) SetInputBlocked(true);
-                else if (state.State == StateMachineState.Exit && _gracePhase == GracePhase.None)
-                    SetInputBlocked(false);
+                equipmentComponent.HandleAnimationState(state);
             }
 
+            HandleSpawnAnimationState(state);
             HandleGraceAnimationState(state);
+            HandleDeathAnimationState(state);
+            HandleParryAnimationState(state);
+            HandleReactionAnimationState(state);
 
+            if (state.State == StateMachineState.Progress
+                && state.StateMachineName is StateMachineName.HeavyAttack
+                    or StateMachineName.HeavyAttackAlt)
+            {
+                animatorComponent.SetChargedAttackSpeed(NORMAL_ATTACK_SPEED);
+            }
+
+            HandleItemUseAnimationState(state);
+            HandleActionAnimationState(state);
+        }
+
+        private void HandleSpawnAnimationState(AnimatorStateMachineDto state)
+        {
+            if (state.StateMachineName == StateMachineName.Spawn)
+            {
+                if (state.State == StateMachineState.Enter)
+                {
+                    SetInputBlocked(true);
+                }
+                else if (state.State == StateMachineState.Exit && _gracePhase == GracePhase.None)
+                {
+                    SetInputBlocked(false);
+                }
+            }
+        }
+
+        private void HandleDeathAnimationState(AnimatorStateMachineDto state)
+        {
             if (state.StateMachineName == StateMachineName.Death
                 && state.State == StateMachineState.Exit
                 && _isDeathAnimationPlaying)
@@ -528,14 +625,27 @@ namespace SoulsLike.Gameplay.Characters
                 _isDeathAnimationPlaying = false;
                 OnDeathAnimationCompleted?.Invoke();
             }
+        }
 
+        private void HandleParryAnimationState(AnimatorStateMachineDto state)
+        {
             if (state.StateMachineName == StateMachineName.Parry)
             {
-                if (state.State == StateMachineState.Enter) { _actionStateMachine.SetInputBlocked(true); SetMovementLock(MovementLockReason.Parry, true); }
-                else if (state.State == StateMachineState.QueueCheck) { _actionStateMachine.SetInputBlocked(false); SetMovementLock(MovementLockReason.Parry, false); }
-                else if (state.State == StateMachineState.Exit) { _actionStateMachine.SetInputBlocked(false); SetMovementLock(MovementLockReason.Parry, false); }
+                if (state.State == StateMachineState.Enter)
+                {
+                    _actionStateMachine.SetInputBlocked(true);
+                    SetMovementLock(MovementLockReason.Parry, true);
+                }
+                else if (state.State is StateMachineState.QueueCheck or StateMachineState.Exit)
+                {
+                    _actionStateMachine.SetInputBlocked(false);
+                    SetMovementLock(MovementLockReason.Parry, false);
+                }
             }
+        }
 
+        private void HandleReactionAnimationState(AnimatorStateMachineDto state)
+        {
             if (state.StateMachineName == StateMachineName.HitReaction
                 && state.State is StateMachineState.Enter or StateMachineState.Exit)
             {
@@ -547,14 +657,10 @@ namespace SoulsLike.Gameplay.Characters
             {
                 _combatDefense.SetParryStunned(state.State == StateMachineState.Enter);
             }
+        }
 
-            if (state.State == StateMachineState.Progress
-                && state.StateMachineName is StateMachineName.HeavyAttack
-                    or StateMachineName.HeavyAttackAlt)
-            {
-                animatorComponent.SetChargedAttackSpeed(NORMAL_ATTACK_SPEED);
-            }
-
+        private void HandleItemUseAnimationState(AnimatorStateMachineDto state)
+        {
             if (state.StateMachineName is StateMachineName.ItemDrink or StateMachineName.ItemDrinkEmpty)
             {
                 if (state.State == StateMachineState.Progress
@@ -583,7 +689,11 @@ namespace SoulsLike.Gameplay.Characters
                 movementComponent.RemoveSpeedMultiplier(SpeedMultiplierKey.ItemUse);
                 equipmentPresentation.SetArmamentVisible(EquipmentSlotGroup.RightHandArmament, true);
             }
+        }
 
+        /// <summary>Forwards attack, roll, swap, item and block signals to the action state machine.</summary>
+        private void HandleActionAnimationState(AnimatorStateMachineDto state)
+        {
             if (TryResolveActionState(state.StateMachineName, out CharacterAction.State actionState))
             {
                 bool handled = state.State switch
@@ -609,6 +719,42 @@ namespace SoulsLike.Gameplay.Characters
                     _actionCoordinator.TryExecuteBufferedAction(this);
                     ApplyActionStateMachineRequests();
                 }
+            }
+        }
+
+        private static bool TryResolveActionState(StateMachineName stateMachineName, out CharacterAction.State state)
+        {
+            switch (stateMachineName)
+            {
+                case StateMachineName.LightAttack:
+                case StateMachineName.LightAttackAlt:
+                case StateMachineName.HeavyAttack:
+                case StateMachineName.HeavyAttackAlt:
+                case StateMachineName.RollAttack:
+                case StateMachineName.BackStepAttack:
+                case StateMachineName.RunAttack:
+                case StateMachineName.SpecialAttack:
+                case StateMachineName.Parry:
+                    state = CharacterAction.State.Attack;
+                    return true;
+                case StateMachineName.Roll:
+                case StateMachineName.BackStep:
+                    state = CharacterAction.State.Roll;
+                    return true;
+                case StateMachineName.EquipmentSwapOut:
+                case StateMachineName.EquipmentSwapIn:
+                    state = CharacterAction.State.EquipmentSwap;
+                    return true;
+                case StateMachineName.ItemDrink:
+                case StateMachineName.ItemDrinkEmpty:
+                    state = CharacterAction.State.ItemUse;
+                    return true;
+                case StateMachineName.BlockHit:
+                    state = CharacterAction.State.BlockHit;
+                    return true;
+                default:
+                    state = default;
+                    return false;
             }
         }
 
@@ -945,42 +1091,6 @@ namespace SoulsLike.Gameplay.Characters
                     : null;
         }
 
-        public CharacterActionExecution Execute(in CharacterAction action)
-        {
-            if (action.ActionKind == CharacterAction.Kind.Attack
-                && action.Intent == CharacterAction.AttackIntent.Light
-                && !action.IsLeftHand
-                && _actionStateMachine.CurrentState == CharacterAction.State.Neutral
-                && !_actionStateMachine.HasBufferedAction
-                && _criticalAttackController.TryStart())
-            {
-                _actionStateMachine.SetInputBlocked(true);
-                SetMovementLock(MovementLockReason.Critical, true);
-                movementComponent.SetMovementBlocked(true);
-                return new CharacterActionExecution(
-                    CharacterAction.Result.Executed,
-                    CharacterAction.State.Critical);
-            }
-
-            CharacterAction.Result result = action.ActionKind switch
-            {
-                CharacterAction.Kind.Attack => StartAttack(action),
-                CharacterAction.Kind.Roll => StartRoll(action),
-                CharacterAction.Kind.Jump => StartJump(action),
-                CharacterAction.Kind.Equipment => StartEquipmentAction(action),
-                _ => throw new ArgumentOutOfRangeException()
-            };
-            CharacterAction.State state = action.ActionKind switch
-            {
-                CharacterAction.Kind.Attack => CharacterAction.State.Attack,
-                CharacterAction.Kind.Roll => CharacterAction.State.Roll,
-                CharacterAction.Kind.Equipment when equipmentComponent.IsSwapInProgress => CharacterAction.State.EquipmentSwap,
-                CharacterAction.Kind.Equipment when _isItemUseInProgress => CharacterAction.State.ItemUse,
-                _ => CharacterAction.State.Neutral
-            };
-            return new CharacterActionExecution(result, state);
-        }
-
         private void OnCriticalCompleted()
         {
             animatorComponent.ClearGroundedOverride();
@@ -1002,54 +1112,5 @@ namespace SoulsLike.Gameplay.Characters
             if (value) _movementLockReasons |= reason;
             else _movementLockReasons &= ~reason;
         }
-
-        private void ApplyMovementPresentation()
-        {
-            MovementComponent.MovementPresentation presentation = movementComponent.Presentation;
-            animatorComponent.SetLocomotion(presentation.Speed, presentation.BlendDirection);
-            animatorComponent.SetTurn(presentation.TurnAmount);
-            animatorComponent.SetGrounded(presentation.Grounded);
-            animatorComponent.SetAirborneMotion(presentation.VerticalVelocity, presentation.LandingType);
-            animatorComponent.SetCrouch(presentation.Crouching);
-            if (movementComponent.TryConsumeLanded()) characterAudioComponent.NotifyLand();
-        }
-
-        private static bool TryResolveActionState(StateMachineName stateMachineName, out CharacterAction.State state)
-        {
-            switch (stateMachineName)
-            {
-                case StateMachineName.LightAttack:
-                case StateMachineName.LightAttackAlt:
-                case StateMachineName.HeavyAttack:
-                case StateMachineName.HeavyAttackAlt:
-                case StateMachineName.RollAttack:
-                case StateMachineName.BackStepAttack:
-                case StateMachineName.RunAttack:
-                case StateMachineName.SpecialAttack:
-                case StateMachineName.Parry:
-                    state = CharacterAction.State.Attack;
-                    return true;
-                case StateMachineName.Roll:
-                case StateMachineName.BackStep:
-                    state = CharacterAction.State.Roll;
-                    return true;
-                case StateMachineName.EquipmentSwapOut:
-                case StateMachineName.EquipmentSwapIn:
-                    state = CharacterAction.State.EquipmentSwap;
-                    return true;
-                case StateMachineName.ItemDrink:
-                case StateMachineName.ItemDrinkEmpty:
-                    state = CharacterAction.State.ItemUse;
-                    return true;
-                case StateMachineName.BlockHit:
-                    state = CharacterAction.State.BlockHit;
-                    return true;
-                default:
-                    state = default;
-                    return false;
-            }
-        }
-
-       
     }
 }
