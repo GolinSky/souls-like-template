@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using SoulsLike.Composition;
 using UnityEngine;
 using VContainer;
 
@@ -20,10 +19,10 @@ namespace SoulsLike.Ui.Base
         
         private readonly List<BaseUi> _overlayUis = new();
 
-        private UiFactory UIFactory { get; set; }
+        private IUiFactory UIFactory { get; set; }
 
         [Inject]
-        private void Construct(UiFactory uiFactory)
+        private void Construct(IUiFactory uiFactory)
         {
             UIFactory = uiFactory;
         }

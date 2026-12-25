@@ -7,7 +7,7 @@ using Exception = System.Exception;
 
 namespace SoulsLike.Composition
 {
-    public class UiFactory: BaseFactory
+    public class UiFactory: BaseFactory, IUiFactory
     {
         public UiFactory(IObjectResolver resolver, IAssetService assetService): base(resolver, assetService)
         {

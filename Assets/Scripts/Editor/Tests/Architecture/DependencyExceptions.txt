@@ -19,4 +19,3 @@ SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.Targetin
 SoulsLike.Platform.PreviewRender.IPreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.PreviewRender.PreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.Scenes.SceneModel -> UnityEngine.SceneManagement.Scene  # R7; Platform/Scenes -> UnityEngine
-SoulsLike.Ui.Base.UiService -> SoulsLike.Composition.UiFactory  # R2; Ui/Base -> Composition
