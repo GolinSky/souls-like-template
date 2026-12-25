@@ -7,7 +7,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - code-rules
 aliases:
@@ -27,9 +27,11 @@ Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked 
 
 - A name states the role in the game, not the pattern. Avoid `Manager`, `Helper`, `Handler`, `Command` unless the class really is one.
 - `*Orchestrator` = a scene's entry point only: `CoreGameOrchestrator`, `GameOrchestrator`, `MainMenuOrchestrator`.
-- `*System` = scene MonoBehaviour that owns many scene objects of one kind: `ElevatorSystem`, `LadderSystem`, `GraceSystem`, `GroundItemSystem`, `AmbienceSystem`.
-- `*Service` = plain C# class behind an interface, stateless or stateful, may tick: `CameraService`, `LayerService`, `EnemyService`, `FadeService`.
+- `*System` = scene MonoBehaviour that owns many scene objects of one kind: `ElevatorSystem`, `LadderSystem`, `GraceSystem`, `GroundItemSystem`.
+- `*Service` = plain C# class behind an interface, stateless or stateful, may tick: `LayerService`, `SaveService`, `SceneService`, `FadeService`.
+  - Existing names that break these two roles: `CameraService`, `UiService`, `EnemyService` and `PreviewRenderService` are MonoBehaviours; `AmbienceSystem` is a plain class. Do not copy them; renaming needs the user.
 - Screens are `XUi` + `XUiController` (`InventoryUi` / `InventoryUiController`); widgets inside a screen are `XView` (`AttributeRowView`). UI rules: [[Knowledge/Guides/UI/UI Code Build Guide]].
+- A namespace segment must not equal a type name that code inside it uses: `Character`, `Camera` and `System` hid the type, so those namespaces are `Characters`, `Cameras` and `SystemMenu` ([[Knowledge/Architecture/Project Organization]] → Namespaces).
 - Enemy classes keep the `Enemy` prefix; character classes keep `Character`.
 - Fields and constants follow root `AGENTS.md` → Naming and the global rule: `_camelCase` private fields, unprefixed `camelCase` for `[SerializeField]`, `UPPER_SNAKE_CASE` for `const`.
 
@@ -54,7 +56,7 @@ Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked 
 ## Time
 
 - Gameplay timers (cooldowns, recovery windows, reaction delays, memory forget times, leash checks) must read one time source, so pausing and loading cannot desync them.
-- Today that source is `Time.time`: `Timer` defaults to it and 24 call sites read it directly (`EnemyController`, `EnemyCombatGoal`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
+- Today that source is `Time.time`: `Timer` defaults to it and 22 call sites read it directly (`EnemyController`, `EnemyCombatGoal`, `EnemyService`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
 - New gameplay timing code takes its time from an injected clock or a passed-in `now`, not from `Time.time` inside the rule. `Time.deltaTime` stays for per-frame motion, and `Time.time` stays for visuals, audio cue spacing and frame budgets.
 
 Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet. Introducing one is a behaviour change for its own plan; until then, do not mix `Time.time` with saved timestamps.
@@ -68,15 +70,17 @@ Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet.
 ## Order
 
 - Prefer contracts that need no order: an owner calls its parts explicitly, or data and events carry the dependency.
-- When order is unavoidable, declare it in one place with a named constant. Never rely on registration order silently. Scope and lifecycle order rules arrive with the `VContainer Lifecycle` note in Phase 3 of [[Work/Plans/Vault Restructure and Engineering Guidance Migration]].
+- When order is unavoidable, declare it in one place with a named constant. Never rely on registration order silently. Scope and lifecycle order: [[Knowledge/Architecture/VContainer Lifecycle]].
 
 ## Design
 
 - **No speculative patterns.** A pattern, base hook, interface or null object needs a current caller.
 - **Interfaces** sit at a feature boundary, or exist because 2+ implementations do. Inside a feature a concrete class is fine.
   - A test fake counts as an implementation only when the real class cannot run in an Edit Mode test (scene objects, files, wall-clock time): `FakeInputService`, `FakeSaveService`, `FakeSceneService`, `FakeAudioService`.
-- **The consumer owns the interface**: it sits in the module that calls it and has only the members it needs; the provider implements it.
+- **The consumer owns the interface**: it sits in the module that calls it and has only the members it needs; the provider implements it. Module direction: [[Knowledge/Architecture/Project Organization]] → Module Rules.
 - **Same actor → same feature folder; classes stay separate.** A screen's view, controller and model, or an entity's components, answer to one actor but are not merged. Never merge look-alikes that serve different actors; name the actor before proposing a merge.
+  - Compare failure paths before merging copies. If one copy throws and the other returns quietly, the merge is a behaviour change, not a cleanup.
+- **Split a class only where a part owns its own state and changes for its own reason.** `EnemyController` gave its combat, search and patrol goals away; `MovementComponent` and `CameraService` stayed whole, because their parts write the same state.
 - **A state owns its rules.** Entry and exit rules, gates and the facts other code reads live with the state. Other code never compares the state enum. Enemy specifics: [[Knowledge/Rules/Enemy AI Change Rules]].
 - **Plain data crosses save and scene boundaries.** Save data and scene-to-scene setup carry primitives, enums, ids and Unity value types, never components or models.
 - **Growing content lives in data.** Closed sets stay enums. Lists that grow with content (enemies, weapons, items, moves) are ScriptableObject definitions: `EnemyBehaviourProfile`, `WeaponMovesetDefinition`, `EnemyCatalog`.
