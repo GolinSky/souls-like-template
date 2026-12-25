@@ -9,7 +9,7 @@ verified: 2026-09-07
 source_commit: fcaf410d
 tags:
   - agent/context
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 # Agent Context Registry
@@ -52,7 +52,7 @@ This is the allow-list for task-specific vault context. Agents may discover an e
 | `hot-paths` | `Knowledge/Guides/Performance/Hot Path Protection.md` | per-frame code, Update, LateUpdate, Tick, PostTick, hot path, allocation, GC, physics query, NonAlloc, SyncTransforms, CPU performance, enemy tick, character tick | `Summary`, `Inventory`, `Guard Rails`, `Coverage Gaps` | required | current; 2026-12-15; no baseline capture | `SoulsLikeGameVault/Knowledge/Guides/Performance/Hot Path Protection.md` |
 | `test-guidelines` | `Knowledge/Guides/Testing/Test Guidelines.md` | write test, author test, test assertion, tuned value, balance value, test data, fake, reflection in test, test fixture design | `Rules`, `Patterns`, `Edge Cases` | required | current; 2026-12-15 | `SoulsLikeGameVault/Knowledge/Guides/Testing/Test Guidelines.md` |
 | `unity-cli` | `Knowledge/Guides/Tooling/Unity Pipeline CLI.md` | unity command, Unity CLI, Pipeline bridge, unity mcp, scene list_open, test run, script eval, assert_test_ready, deprecated command name, exit code 6, Editor automation | `Setup`, `Command Shape`, `Old to New Names`, `Project Commands`, `Edge Cases` | required | current; 2026-12-15; Pipeline 1.1.0 | `SoulsLikeGameVault/Knowledge/Guides/Tooling/Unity Pipeline CLI.md` |
-| `optimization` | `Knowledge/Guides/Performance/Optimization Cookbook.md` | optimization, low FPS, hitch, frame time, memory, download size, bundle size, texture compression, VFX cost, HDRP cost, profiling | `Rules`, `Implementation` | advisory | current; 2026-12-15 | `SoulsLikeGameVault/Knowledge/Guides/Performance/Optimization Cookbook.md` |
+| `optimization` | `Knowledge/Guides/Performance/Optimization Cookbook.md` | optimization, low FPS, hitch, frame time, memory, download size, bundle size, texture compression, VFX cost, URP cost, profiling | `Rules`, `Implementation` | advisory | current; 2026-12-15 | `SoulsLikeGameVault/Knowledge/Guides/Performance/Optimization Cookbook.md` |
 | `jobs-threading` | `Knowledge/Guides/Performance/Jobs and Threading Rules.md` | job system, Burst, IJob, NativeArray, multithreading, worker thread, lock, async off main thread, RaycastCommand | `Current Baseline`, `Choose the Execution Model First`, `Ownership and Data Flow`, `Job Rules`, `Managed Threading` | advisory | current; 2026-12-15; no jobs in use | `SoulsLikeGameVault/Knowledge/Guides/Performance/Jobs and Threading Rules.md` |
 | `mcp-setup` | `Knowledge/Guides/Tooling/MCP Setup.md` | MCP server, .mcp.json, mcp_config.json, Codex MCP, Claude MCP, Serena port, soulslike-vault, Blender MCP, MCP mirror | `Servers`, `Client Files`, `Edge Cases` | advisory | current; 2026-12-15 | `SoulsLikeGameVault/Knowledge/Guides/Tooling/MCP Setup.md` |
 | `graphify` | `Knowledge/Guides/Tooling/Graphify Guide.md` | Graphify, graph.json, knowledge graph, graphify-mcp, architecture orientation, impact analysis | `Rules`, `Important Values`, `Edge Cases` | advisory | current; 2026-12-15 | `SoulsLikeGameVault/Knowledge/Guides/Tooling/Graphify Guide.md` |

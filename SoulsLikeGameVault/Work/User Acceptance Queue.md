@@ -35,3 +35,21 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 
 - [ ] [[Work/Plans/ProBuilder Integration and Agent Skills]] — decide the return ramp: it meets the platform edge 0.45 m below the platform top (step limit 0.30), so walking up should be blocked. Fix the spec, or keep it one-way.
 - [ ] [[Work/Plans/ProBuilder Integration and Agent Skills]] — walk `Assets/Prototypes/ProBuilder/Scenes/Combat Traversal Graybox.unity` with the real player (the scene has no player, camera or light): doorway passage, stairs up and down, ramp, repeated rolls, camera in the 2.4 m corridor, lock-on.
+
+### HDRP to URP Migration
+
+The migration is complete and uncommitted. Known differences: [[History/Records/2026-12-25 HDRP to URP Migration]].
+
+- [ ] [[Work/Review/HDRP to URP Migration]] — first Editor open: let materials reimport; nothing is pink and the Console shows no errors. Unity creates `ProjectSettings/URPProjectSettings.asset`.
+- [ ] [[Work/Review/HDRP to URP Migration]] — `DefaultLocation` interior: accept or tune shadow darkness, the brighter and bluer floor, carpet detail, the rose window (white, was warm gold), item glow (thinner, greenish) and bloom (hotter).
+- [ ] [[Work/Review/HDRP to URP Migration]] — `DefaultLocation` outdoors: accept or tune sky brightness and distance fog; volumetric and local fog are gone.
+- [ ] [[Work/Review/HDRP to URP Migration]] — `MainMenu`: background, lighting and text look right.
+- [ ] [[Work/Review/HDRP to URP Migration]] — character and enemy materials in play: armor, skin, weapons and bow; no pink, no wrong transparency or missing faces.
+- [ ] [[Work/Review/HDRP to URP Migration]] — VFX in play: slashes, level-up, fire, barrier, trails and ground-item glow; check colour, brightness and depth fade.
+- [ ] [[Work/Review/HDRP to URP Migration]] — UI: open every menu and the HUD; MPUIKit shapes and TMP text draw correctly.
+- [ ] [[Work/Review/HDRP to URP Migration]] — Cinemachine cameras: follow, lock-on and any transitions; post-processing is on and no camera layer is missing.
+- [ ] [[Work/Review/HDRP to URP Migration]] — switch through all quality levels; on `Editor Low Memory` the volume profile swaps to the low-memory one, and swaps back on leaving.
+- [ ] [[Work/Review/HDRP to URP Migration]] — player build: build it, load `DefaultLocation`, and compare it with the Editor; no pink materials or missing effects.
+- [ ] [[Work/Review/HDRP to URP Migration]] — `DefaultLocation` shadow resolution: 17 spot and 10 point lights need up to 77 shadow maps at the 1024 tier in a 4096 atlas, so URP downscales them. Accept the result, or choose an 8192 atlas or lower tiers.
+- [ ] [[Work/Review/HDRP to URP Migration]] — item and character previews: check brightness. `PreviewRenderService.cs:58` creates its light at intensity 1.0, which the conversion did not scale.
+- [ ] [[Work/Review/HDRP to URP Migration]] — third-party `FC_HDRP_Scene`: decide whether to keep or clean about 209 inert overrides aimed at removed HDRP light components.

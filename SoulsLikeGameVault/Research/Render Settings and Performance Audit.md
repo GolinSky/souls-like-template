@@ -9,7 +9,7 @@ domains:
   - settings
 status: current
 authority: evidence
-updated: 2026-09-21
+updated: 2026-12-25
 tags:
   - research/package
   - rendering/audit
@@ -17,6 +17,9 @@ tags:
 ---
 
 # Render Settings, Camera, Lighting & Performance Audit
+
+> [!warning] Needs review: project moved from HDRP to URP on 2026-12-25 ([[HDRP to URP Migration]]). HDRP-specific findings and measurements below are no longer current.
+
 **Project:** SoulsLikeTemplate  
 **Engine & Pipeline:** Unity 6 (`6000.3.11f1`) — High Definition Render Pipeline (HDRP `17.3.0`)  
 **Active Scene Loaded:** `Assets/Scenes/DefaultLocation/DefaultLocation.unity` + 9 additive sub-scenes (`Rocks`, `Zone_01` to `Zone_08`)  

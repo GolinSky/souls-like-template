@@ -27,7 +27,7 @@ Rewritten on 2026-12-15 from live folders; the script tables follow the W4 folde
 | `Art/` | `Models/` (meshes by category, e.g. `Characters/`), `Materials/` (by feature: `Grace/`, `GroundItems/`, shared templates), `Textures/` (UI sets: `InventoryUI/`, `EquipmentUI/`, `ItemIcons/`, …), `Animation/` (controllers, clips, masks), `Shaders/`, `Fonts/`, `DefaultLocation/` (location art), `Reference/`. |
 | `Audio/` | `AmbienceMusic/`. Add `Sfx/` when the first sound effect lands. |
 | `Prefabs/` | `Models/` (physical: `Character`, `Enemy`, `Equipment`, `Item`, `Grace`, `Ladder`, `Elevator`), `Ui/` (one folder per screen, plus `UiElements/`), `View/` (non-physical: `Camera`, `Services`, `VContainer` scope prefabs). |
-| `Settings/` | `Data/` (game data ScriptableObjects incl. `AssetMappingData`, with `Enemy/` and `Items/`), `Player/`, `Input/`, `RenderPipelines/`, `HDRPDefaultResources/`, `Build Profiles/`, `VContainer/` (`VContainerSettings`). |
+| `Settings/` | `Data/` (game data ScriptableObjects incl. `AssetMappingData`, with `Enemy/` and `Items/`), `Player/`, `Input/`, `RenderPipelines/` (URP assets, renderers, global settings and volume profiles), `Build Profiles/`, `VContainer/` (`VContainerSettings`). |
 | `Scenes/` | Game scenes and their generated lighting (`DefaultLocation/` with zone scenes). |
 | `Sandbox/` | `Scenes/`, `Prefabs/` for technical tests and demos. |
 | `Prototypes/` | `ProBuilder/` graybox geometry ([[Work/Plans/ProBuilder Integration and Agent Skills]]). |

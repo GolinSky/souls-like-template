@@ -9,7 +9,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - hot-paths
 aliases:
@@ -78,7 +78,7 @@ A change that touches a unit or its contract surface applies the guard rails bel
 
 ## Coverage Gaps
 
-- **No performance baseline.** No benchmark, profiler marker or saved capture exists; [[Work/Plans/HDRP Optimization Verification and Execution]] records that no valid Development Player baseline was accepted yet.
+- **No performance baseline.** No benchmark, profiler marker or saved capture exists; [[History/Superseded/Plans/HDRP Optimization Verification and Execution]] closed without an accepted Development Player baseline, and none exists under URP.
 - No test pins the order between `PostTick` (`CharacterActorTick`) and the UI `PostLateTick` controllers; it rests on VContainer phase order only.
 - No fixture covers `EnemyService.Update`, `ElevatorSystem` rider overlap, `PlayerHudUi` or `WeaponRuntime` per-frame paths.
 

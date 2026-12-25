@@ -1185,7 +1185,7 @@
     "m_SubDatas": [],
     "m_ActiveTargets": [
         {
-            "m_Id": "349109c4e0b84b64988a1d591c3b9468"
+            "m_Id": "bd56ff2a94754f858d18633918217821"
         }
     ]
 }
@@ -2153,14 +2153,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDUnlitData",
-    "m_ObjectId": "1cfddd60eafb4f5392b3c93f16ceaff1",
-    "m_EnableShadowMatte": false,
-    "m_DistortionOnly": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.MultiplyNode",
     "m_ObjectId": "1f423bcd85f118819751f5a16f3a8425",
     "m_Group": {
@@ -2895,29 +2887,6 @@
         "x": -204.99978637695313,
         "y": 1448.0
     }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDTarget",
-    "m_ObjectId": "349109c4e0b84b64988a1d591c3b9468",
-    "m_ActiveSubTarget": {
-        "m_Id": "aa2067ca23384151982ad8677c5bf703"
-    },
-    "m_Datas": [
-        {
-            "m_Id": "8d6c6bf69a5f406aa4f378146e438fe4"
-        },
-        {
-            "m_Id": "98300a59731149739c8c73db9a545a83"
-        },
-        {
-            "m_Id": "1cfddd60eafb4f5392b3c93f16ceaff1"
-        }
-    ],
-    "m_CustomEditorGUI": "",
-    "m_SupportVFX": true,
-    "m_SupportLineRendering": false
 }
 
 {
@@ -5647,40 +5616,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.SystemData",
-    "m_ObjectId": "8d6c6bf69a5f406aa4f378146e438fe4",
-    "m_MaterialNeedsUpdateHash": 1,
-    "m_SurfaceType": 1,
-    "m_RenderingPass": 4,
-    "m_BlendMode": 0,
-    "m_ZTest": 4,
-    "m_ZWrite": false,
-    "m_TransparentCullMode": 2,
-    "m_OpaqueCullMode": 2,
-    "m_SortPriority": 0,
-    "m_AlphaTest": true,
-    "m_ExcludeFromTUAndAA": false,
-    "m_TransparentDepthPrepass": false,
-    "m_TransparentDepthPostpass": false,
-    "m_SupportLodCrossFade": false,
-    "m_DoubleSidedMode": 0,
-    "m_DOTSInstancing": false,
-    "m_CustomVelocity": false,
-    "m_Tessellation": false,
-    "m_TessellationMode": 0,
-    "m_TessellationFactorMinDistance": 20.0,
-    "m_TessellationFactorMaxDistance": 50.0,
-    "m_TessellationFactorTriangleSize": 100.0,
-    "m_TessellationShapeFactor": 0.75,
-    "m_TessellationBackFaceCullEpsilon": -0.25,
-    "m_TessellationMaxDisplacement": 0.009999999776482582,
-    "m_DebugSymbols": false,
-    "m_Version": 2,
-    "inspectorFoldoutMask": 1
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "8d75add57984d18ea7a1284915f674a7",
     "m_Id": 1,
@@ -6105,26 +6040,6 @@
         "e32": 0.0,
         "e33": 1.0
     }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.BuiltinData",
-    "m_ObjectId": "98300a59731149739c8c73db9a545a83",
-    "m_Distortion": false,
-    "m_DistortionMode": 0,
-    "m_DistortionDepthTest": true,
-    "m_AddPrecomputedVelocity": false,
-    "m_TransparentWritesMotionVec": false,
-    "m_DepthOffset": false,
-    "m_ConservativeDepthOffset": false,
-    "m_TransparencyFog": true,
-    "m_AlphaTestShadow": false,
-    "m_BackThenFrontRendering": false,
-    "m_TransparentDepthPrepass": false,
-    "m_TransparentDepthPostpass": false,
-    "m_TransparentPerPixelSorting": false,
-    "m_SupportLodCrossFade": false
 }
 
 {
@@ -6662,12 +6577,6 @@
     "m_Labels": [
         "X"
     ]
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDUnlitSubTarget",
-    "m_ObjectId": "aa2067ca23384151982ad8677c5bf703"
 }
 
 {
@@ -8900,5 +8809,35 @@
         "z": 0.0,
         "w": 0.0
     }
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalTarget",
+  "m_ObjectId": "bd56ff2a94754f858d18633918217821",
+  "m_Datas": [],
+  "m_ActiveSubTarget": {
+    "m_Id": "4050a21ed9f640c4bffd0cffb3fa77e1"
+  },
+  "m_AllowMaterialOverride": true,
+  "m_SurfaceType": 1,
+  "m_ZTestMode": 4,
+  "m_ZWriteControl": 0,
+  "m_AlphaMode": 0,
+  "m_RenderFace": 2,
+  "m_AlphaClip": true,
+  "m_CastShadows": false,
+  "m_ReceiveShadows": true,
+  "m_CustomEditorGUI": "",
+  "m_SupportVFX": true
+}
+
+{
+  "m_SGVersion": 2,
+  "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalUnlitSubTarget",
+  "m_ObjectId": "4050a21ed9f640c4bffd0cffb3fa77e1",
+  "m_KeepLightingVariants": false,
+  "m_DefaultDecalBlending": true,
+  "m_DefaultSSAO": true
 }
 

@@ -6,7 +6,7 @@ domains:
   - editor
 status: draft
 authority: advisory
-updated: 2026-09-07
+updated: 2026-12-25
 aliases:
   - LIGHTING_BAKE_PLAN
 tags:
@@ -14,6 +14,8 @@ tags:
   - status/draft
 ---
 # Bake DefaultLocation Lighting Across 23 Scenes
+
+> [!warning] Needs review: project moved from HDRP to URP on 2026-12-25 ([[HDRP to URP Migration]]). HDRP-specific steps and measurements below are no longer current.
 
 ## Summary
 

@@ -717,7 +717,7 @@
     },
     "m_ActiveTargets": [
         {
-            "m_Id": "6278b5f5ff274bceb0997b73882908f1"
+            "m_Id": "a3c48d6770ce49ef98773174ec752ea0"
         }
     ]
 }
@@ -858,20 +858,6 @@
         "z": 0.0,
         "w": 0.0
     }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDUnlitData",
-    "m_ObjectId": "0cd446b3307949219e83edd1a11caae5",
-    "m_EnableShadowMatte": false,
-    "m_DistortionOnly": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDUnlitSubTarget",
-    "m_ObjectId": "0e58450464d6486fb3f58ea4900fd8d9"
 }
 
 {
@@ -2232,28 +2218,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.HDTarget",
-    "m_ObjectId": "6278b5f5ff274bceb0997b73882908f1",
-    "m_ActiveSubTarget": {
-        "m_Id": "0e58450464d6486fb3f58ea4900fd8d9"
-    },
-    "m_Datas": [
-        {
-            "m_Id": "7d2151ab1cb34321acc4717e9fdd011e"
-        },
-        {
-            "m_Id": "6e8b0768721549c892295d6aa167670d"
-        },
-        {
-            "m_Id": "0cd446b3307949219e83edd1a11caae5"
-        }
-    ],
-    "m_CustomEditorGUI": "",
-    "m_SupportVFX": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "64ab7f77b0cc4a2d8be161db208ae07b",
     "m_Id": 3,
@@ -2480,38 +2444,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.SystemData",
-    "m_ObjectId": "6e8b0768721549c892295d6aa167670d",
-    "m_MaterialNeedsUpdateHash": 0,
-    "m_SurfaceType": 1,
-    "m_RenderingPass": 4,
-    "m_BlendMode": 0,
-    "m_ZTest": 4,
-    "m_ZWrite": false,
-    "m_TransparentCullMode": 2,
-    "m_OpaqueCullMode": 2,
-    "m_SortPriority": 0,
-    "m_AlphaTest": false,
-    "m_TransparentDepthPrepass": false,
-    "m_TransparentDepthPostpass": false,
-    "m_SupportLodCrossFade": false,
-    "m_DoubleSidedMode": 1,
-    "m_DOTSInstancing": false,
-    "m_CustomVelocity": false,
-    "m_Tessellation": false,
-    "m_TessellationMode": 0,
-    "m_TessellationFactorMinDistance": 20.0,
-    "m_TessellationFactorMaxDistance": 50.0,
-    "m_TessellationFactorTriangleSize": 100.0,
-    "m_TessellationShapeFactor": 0.75,
-    "m_TessellationBackFaceCullEpsilon": -0.25,
-    "m_TessellationMaxDisplacement": 0.009999999776482582,
-    "m_Version": 1,
-    "inspectorFoldoutMask": 1
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.TilingAndOffsetNode",
     "m_ObjectId": "70f5041981954053b77af65e4f973853",
     "m_Group": {
@@ -2658,26 +2590,6 @@
     "m_Value": 0.0,
     "m_DefaultValue": 0.0,
     "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.BuiltinData",
-    "m_ObjectId": "7d2151ab1cb34321acc4717e9fdd011e",
-    "m_Distortion": false,
-    "m_DistortionMode": 0,
-    "m_DistortionDepthTest": true,
-    "m_AddPrecomputedVelocity": false,
-    "m_TransparentWritesMotionVec": false,
-    "m_AlphaToMask": false,
-    "m_DepthOffset": false,
-    "m_ConservativeDepthOffset": false,
-    "m_TransparencyFog": true,
-    "m_AlphaTestShadow": false,
-    "m_BackThenFrontRendering": false,
-    "m_TransparentDepthPrepass": false,
-    "m_TransparentDepthPostpass": false,
-    "m_SupportLodCrossFade": false
 }
 
 {
@@ -5321,5 +5233,35 @@
         "z": 0.0,
         "w": 0.0
     }
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalTarget",
+  "m_ObjectId": "a3c48d6770ce49ef98773174ec752ea0",
+  "m_Datas": [],
+  "m_ActiveSubTarget": {
+    "m_Id": "d9df976779ca4cf0afc05c43f0b57b87"
+  },
+  "m_AllowMaterialOverride": true,
+  "m_SurfaceType": 1,
+  "m_ZTestMode": 4,
+  "m_ZWriteControl": 0,
+  "m_AlphaMode": 0,
+  "m_RenderFace": 0,
+  "m_AlphaClip": false,
+  "m_CastShadows": false,
+  "m_ReceiveShadows": true,
+  "m_CustomEditorGUI": "",
+  "m_SupportVFX": false
+}
+
+{
+  "m_SGVersion": 2,
+  "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalUnlitSubTarget",
+  "m_ObjectId": "d9df976779ca4cf0afc05c43f0b57b87",
+  "m_KeepLightingVariants": false,
+  "m_DefaultDecalBlending": true,
+  "m_DefaultSSAO": true
 }
 

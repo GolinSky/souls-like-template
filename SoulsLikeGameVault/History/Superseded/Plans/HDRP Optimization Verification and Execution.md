@@ -6,15 +6,18 @@ domains:
   - performance
   - lighting
   - camera
-status: in-progress
+status: superseded
 authority: advisory
-updated: 2026-09-21
+updated: 2026-12-25
 aliases: []
 tags:
   - work/plan
   - rendering/optimization
 ---
 # HDRP Optimization Verification and Execution
+
+> [!note] Superseded 2026-12-25
+> Superseded by [[HDRP to URP Migration]]: the project moved from HDRP to URP. The remaining unchecked HDRP items are void. The evidence below is unchanged and describes HDRP only. No reusable guidance was extracted: the capture method is already in [[Knowledge/Guides/Performance/Optimization Cookbook]], and the settings are HDRP-specific.
 
 ## Plan Contract
 

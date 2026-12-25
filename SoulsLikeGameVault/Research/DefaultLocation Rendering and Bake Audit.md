@@ -8,13 +8,15 @@ domains:
   - assets
 status: draft
 authority: evidence
-updated: 2026-09-12
+updated: 2026-12-25
 source_commit: aca3fd60ff59f2bb28515ec10115b4b9f2a62b8f
 tags:
   - research/package
   - rendering/audit
 ---
 # DefaultLocation Rendering and Bake Audit
+
+> [!warning] Needs review: project moved from HDRP to URP on 2026-12-25 ([[HDRP to URP Migration]]). HDRP-specific findings and measurements below are no longer current.
 
 ## Required Package
 

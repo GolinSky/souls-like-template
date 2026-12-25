@@ -8,7 +8,7 @@ worktree, Git LFS pointers must be hydrated before binary assets can import.
 The installed version is ProBuilder `6.1.2` on Unity `6000.4.7f1`. The registry
 package declares Unity `6000.0` minimum and dependencies on Shader Graph
 `17.0.3`, Settings Manager `1.0.3`, IMGUI and physics. The project already uses
-Shader Graph/HDRP `17.4.0`; preserve those versions. Do not upgrade Pipeline or
+Shader Graph/URP `17.4.0`; preserve those versions. Do not upgrade Pipeline or
 other packages as a side effect of setup.
 
 Discover `package search`, `package add`, `package status`, and `script recompile_status` (grouped names since Pipeline 1.0)
@@ -21,7 +21,8 @@ Unity's [installation page](https://docs.unity3d.com/Packages/com.unity.probuild
 describes render-pipeline support samples. The actual `6.1.2` package declares
 only Editor Examples and Runtime Examples; it does not expose an HDRP support
 sample. Do not invent that sample or install a different version to obtain it.
-Assign a verified existing HDRP material explicitly. The package also ships a
+Assign a verified existing URP material explicitly, such as `Mat_Gray_HDRP.mat`,
+which kept its name but is now a URP/Lit material. The package also ships a
 Standard Vertex Color shader graph; inspect its targets before using it.
 
 Use the live Editor's supported package commands or public UPM API, never a

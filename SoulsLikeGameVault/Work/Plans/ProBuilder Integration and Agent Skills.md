@@ -17,6 +17,8 @@ tags:
 
 # ProBuilder Integration and Agent Skills
 
+> [!warning] Needs review: project moved from HDRP to URP on 2026-12-25 ([[HDRP to URP Migration]]). HDRP-specific lines below (package version, "Do not assume URP") are no longer current.
+
 ## Local Execution — 2026-12-25
 
 Phases 3, 4 and 6 are done and the Phase 2 smoke scene exists. The plan stays in `Work/Plans/`: skill discovery in a real client and Phase 7 are `NOT_RUN`, and one layout decision is open.

@@ -7,13 +7,15 @@ domains:
   - scenes
 status: in-progress
 authority: advisory
-updated: 2026-09-14
+updated: 2026-12-25
 source_commit: 3925ea83
 tags:
   - work/plan
   - status/in-progress
 ---
 # DefaultLocation Memory Optimization
+
+> [!warning] Needs review: project moved from HDRP to URP on 2026-12-25 ([[HDRP to URP Migration]]). HDRP-specific steps and measurements below are no longer current.
 
 ## Issue Closure and Remaining Plan Scope — 2026-09-14
 

@@ -12,22 +12,21 @@ Shader "SoulsLike/GroundItemAdditive"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="HDRenderPipeline" }
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
         Blend SrcAlpha One
         ZWrite Off
         Cull Off
 
         Pass
         {
-            Name "ForwardOnly"
-            Tags { "LightMode"="ForwardOnly" }
+            Name "Forward"
+            Tags { "LightMode"="UniversalForward" }
 
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma target 4.5
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
-            #include "Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct Attributes
             {

@@ -7,7 +7,7 @@ domains:
   - assets
 status: current
 authority: advisory
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - optimization
 aliases:
@@ -19,13 +19,13 @@ tags:
 
 Generic method for any optimization task: download size, memory, frame time or VFX cost. CPU code that runs every frame also follows [[Knowledge/Guides/Performance/Hot Path Protection]]. Threading: [[Knowledge/Guides/Performance/Jobs and Threading Rules]].
 
-Ported from the Empire at War vault on 2026-12-15; URP wording changed to HDRP, RTS-only recipes removed. Project-specific evidence lives in the work notes: [[Work/Plans/HDRP Optimization Verification and Execution]], [[Work/Plans/DefaultLocation Memory Optimization]].
+Ported from the Empire at War vault on 2026-12-15; RTS-only recipes removed. The project moved from HDRP to URP on 2026-12-25 ([[Work/Review/HDRP to URP Migration]]). Project-specific evidence predates the move and was measured under HDRP: [[History/Superseded/Plans/HDRP Optimization Verification and Execution]], [[Work/Plans/DefaultLocation Memory Optimization]].
 
 ## Rules
 
 - Write down the symptom, the unit, the scenario and what would count as success. Frame time, download bytes, installed bytes, resident memory and first-use latency each get their own acceptance criteria.
 - Keep the player-visible contract before changing cost. Record reference views, combat timing, input latency and effect lifetimes. Keep an importer rollback record and restore candidates that fail a gate.
-- Record the capture context: revision, content catalog, platform and graphics API, build type, hardware, HDRP quality level, resolution and dynamic resolution / upscaler, anti-aliasing, frame cap and VSync. Record the scene route, camera pose, active enemies and effects, and cold or warm state.
+- Record the capture context: revision, content catalog, platform and graphics API, build type, hardware, quality level and its URP asset, resolution and dynamic resolution / upscaler, anti-aliasing, frame cap and VSync. Record the scene route, camera pose, active enemies and effects, and cold or warm state.
 - Agents do not profile in Play Mode. Captures come from the user, preferably a Development Player; queue the capture as an acceptance gate ([[Work/User Acceptance Queue]]).
 
 ## Implementation
@@ -45,7 +45,11 @@ Ported from the Empire at War vault on 2026-12-15; URP wording changed to HDRP, 
 2. Compare the same workload with one variable changed, then restore it. Repeat each variant. Use an unprofiled run for the result and the Profiler timeline, Frame Debugger or a GPU trace for attribution.
 3. On CPU, follow gather → decide → apply. Count work items, physics queries, allocations and instantiations, and check which thread ran the work.
 4. For spawn or zone-load spikes, separate asset I/O from instantiation, VContainer scope build and registration. Warm only the measured working set. Cap work per frame.
-5. On GPU (HDRP), isolate at a fixed camera: geometry, transparent and VFX passes, shadows (cascades, shadow atlas), volumetrics and fog, SSR / SSAO / SSGI, and post-processing. Use the HDRP Rendering Debugger and Frame Debugger. For UI, measure canvas rebuilds by canvas and update rate.
+5. On GPU (URP, Forward+), isolate at a fixed camera: geometry, transparent and VFX passes, shadows (cascades, additional-light shadow atlas), SSAO, and post-processing. Use the Rendering Debugger and Frame Debugger. For UI, measure canvas rebuilds by canvas and update rate.
+
+   > [!warning] Needs review after URP migration (2026-12-25)
+   > This pass list was adapted from the HDRP version. No URP capture has confirmed which passes matter here.
+
 6. Confirm improvements in a Development Player on each target, keeping raw wall-clock intervals. Worker-thread and GPU timings can overlap; do not add them together.
 
 ### Reduce VFX Cost Without Losing Combat Information

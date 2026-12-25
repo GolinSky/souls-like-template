@@ -6,7 +6,7 @@ domains:
 status: current
 authority: advisory
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 aliases:
   - Project_Overview
 tags: []
@@ -20,12 +20,12 @@ tags: []
 
 ## Important Values
 
-Read from `ProjectSettings/ProjectVersion.txt` and `Packages/manifest.json` on 2026-12-15.
+Read from `ProjectSettings/ProjectVersion.txt` and `Packages/manifest.json` on 2026-12-15; render pipeline row updated on 2026-12-25 ([[Work/Review/HDRP to URP Migration]]).
 
 | Dependency | Version |
 |---|---|
 | Unity Editor | `6000.4.7f1` |
-| High Definition Render Pipeline | `17.4.0` |
+| Universal Render Pipeline | `17.4.0` |
 | Visual Effect Graph | `17.4.0` |
 | VContainer | `1.19.0` (git tag) |
 | UniTask | git, no tag; locked to commit `ceac8d69` in `packages-lock.json` |
