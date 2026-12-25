@@ -11,6 +11,18 @@ public static class AgentTestSafetyCommands
         "Fails when any loaded scene has unsaved changes.")]
     public static string AssertTestReady()
     {
+        List<string> dirtyScenes = FindDirtyScenes();
+        if (dirtyScenes.Count > 0)
+        {
+            throw new InvalidOperationException(
+                "BLOCKED_DIRTY_SCENE: " + string.Join("; ", dirtyScenes));
+        }
+
+        return "TEST_READY";
+    }
+
+    internal static List<string> FindDirtyScenes()
+    {
         var dirtyScenes = new List<string>();
         for (var index = 0; index < SceneManager.sceneCount; index++)
         {
@@ -26,13 +38,7 @@ public static class AgentTestSafetyCommands
             dirtyScenes.Add(identifier);
         }
 
-        if (dirtyScenes.Count > 0)
-        {
-            throw new InvalidOperationException(
-                "BLOCKED_DIRTY_SCENE: " + string.Join("; ", dirtyScenes));
-        }
-
-        return "TEST_READY";
+        return dirtyScenes;
     }
 }
 #endif
