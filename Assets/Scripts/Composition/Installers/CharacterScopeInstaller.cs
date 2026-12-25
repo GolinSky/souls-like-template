@@ -88,7 +88,6 @@ namespace SoulsLike.Composition
 
             builder.Register<CharacterActionStateMachine>(Lifetime.Scoped).AsSelf();
             builder.Register<CharacterActionCoordinator>(Lifetime.Scoped).AsSelf();
-            builder.Register<CharacterActorTick>(Lifetime.Scoped).AsSelf().AsImplementedInterfaces();
         }
 
         private void RegisterLocalPlayerServices(IContainerBuilder builder)

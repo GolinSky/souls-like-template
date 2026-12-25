@@ -10,13 +10,12 @@ using VContainer.Unity;
 
 namespace SoulsLike.Gameplay.Characters
 {
-    /// <summary>Owns local input, targeting, interaction, death, and rest binding for one actor.</summary>
-    public sealed class PlayerSessionCoordinator : IInitializable, IGameStateObserver, IDisposable
+    /// <summary>Owns local input, targeting, interaction, death, and rest binding for one actor, and ticks that actor.</summary>
+    public sealed class PlayerSessionCoordinator : IInitializable, IPostTickable, IGameStateObserver, IDisposable
     {
         private readonly Character _character;
         private readonly HealthComponent _healthComponent;
         private readonly CharacterActionCoordinator _actionCoordinator;
-        private readonly CharacterActorTick _actorTick;
         private readonly IInputService _inputService;
         private readonly ITargetingService _targetingService;
         private readonly ICameraService _cameraService;
@@ -25,12 +24,13 @@ namespace SoulsLike.Gameplay.Characters
         private readonly ICoreGameOrchestrator _coreGameOrchestrator;
 
         private GameState _currentGameState;
+        private CharacterInput _pendingInput;
+        private bool _hasPendingInput;
 
         public PlayerSessionCoordinator(
             Character character,
             HealthComponent healthComponent,
             CharacterActionCoordinator actionCoordinator,
-            CharacterActorTick actorTick,
             IInputService inputService,
             ITargetingService targetingService,
             ICameraService cameraService,
@@ -41,7 +41,6 @@ namespace SoulsLike.Gameplay.Characters
             _character = character;
             _healthComponent = healthComponent;
             _actionCoordinator = actionCoordinator;
-            _actorTick = actorTick;
             _inputService = inputService;
             _targetingService = targetingService;
             _cameraService = cameraService;
@@ -98,7 +97,7 @@ namespace SoulsLike.Gameplay.Characters
             if (_currentGameState == GameState.Paused)
             {
                 _interactionController.ClearTarget();
-                _actorTick.Submit(_actionCoordinator.BuildMovementOnly(frame));
+                SetPendingInput(_actionCoordinator.BuildMovementOnly(frame));
                 return;
             }
 
@@ -112,14 +111,44 @@ namespace SoulsLike.Gameplay.Characters
                 _interactionController.ClearTarget();
             }
 
-            _actorTick.Submit(_actionCoordinator.BuildInput(frame));
+            SetPendingInput(_actionCoordinator.BuildInput(frame));
+        }
+
+        /// <summary>Consumes one submitted frame and ticks the actor after local input has updated.</summary>
+        public void PostTick()
+        {
+            if (!_hasPendingInput) return;
+
+            CharacterInput input = _pendingInput;
+            _hasPendingInput = false;
+            GameState gameState = _gameStateNotifier.CurrentGameState;
+            if (!_healthComponent.Stats.IsAlive
+                || (_character.IsInputBlocked && !_character.IsInLadderOperation)
+                || (gameState != GameState.Idle && gameState != GameState.Paused))
+            {
+                return;
+            }
+
+            if (gameState == GameState.Paused)
+            {
+                if (_character.IsInLadderOperation) return;
+                input = new CharacterInput(input.MoveInput, input.CameraYaw, false, false, false, false);
+            }
+
+            _character.Tick(input);
         }
 
         public void ClearInput()
         {
             _interactionController.ClearTarget();
             _actionCoordinator.Clear();
-            _actorTick.Clear();
+            _hasPendingInput = false;
+        }
+
+        private void SetPendingInput(in CharacterInput input)
+        {
+            _pendingInput = input;
+            _hasPendingInput = true;
         }
 
         private bool CanReadGameplayInput()

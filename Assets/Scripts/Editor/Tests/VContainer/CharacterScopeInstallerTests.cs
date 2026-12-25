@@ -48,7 +48,8 @@ namespace SoulsLike.Editor.Tests.DependencyInjection
                 typeof(PlayerSessionCoordinator),
                 typeof(IGameStateObserver),
                 typeof(IDisposable),
-                typeof(IInitializable)
+                typeof(IInitializable),
+                typeof(IPostTickable)
             }));
         }
     }

@@ -44,7 +44,6 @@ RegisterComponentInHierarchy<CombatDefenseComponent> UnderTransform AsSelf AsImp
 RegisterComponentInHierarchy<LadderClimber> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
 Register<CharacterActionStateMachine>(Scoped) AsSelf
 Register<CharacterActionCoordinator>(Scoped) AsSelf
-Register<CharacterActorTick>(Scoped) AsSelf AsImplementedInterfaces | IPostTickable
 Register<PlayerHudUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
 Register<LockOnUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable IPostLateTickable
 Register<InventoryUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
@@ -57,7 +56,7 @@ Register<GraceUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitial
 Register<PlayerInputReader>(Singleton) AsSelf
 Register<InteractionController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
 Register<InteractionUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
-Register<PlayerSessionCoordinator>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<PlayerSessionCoordinator>(Singleton) AsSelf AsImplementedInterfaces | IInitializable IPostTickable
 Register<PlayerController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ILateTickable ITickable
 [CoreScope]
 RegisterComponent<CameraService> AsSelf As<ICameraService>
