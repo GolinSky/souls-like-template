@@ -147,9 +147,7 @@ namespace SoulsLike.Flow
             _isRespawning = true;
             try
             {
-                var fadeInCompleted = new UniTaskCompletionSource<bool>();
-                _fadeService.FadeIn(RESPAWN_FADE_DURATION, () => fadeInCompleted.TrySetResult(true));
-                await fadeInCompleted.Task;
+                await _fadeService.FadeIn(RESPAWN_FADE_DURATION);
 
                 _character.CompleteDeathAnimation();
                 SetGameState(GameState.Ended);
@@ -159,9 +157,7 @@ namespace SoulsLike.Flow
 
                 await UniTask.NextFrame(PlayerLoopTiming.LastUpdate);
 
-                var fadeOutCompleted = new UniTaskCompletionSource<bool>();
-                _fadeService.FadeOut(RESPAWN_FADE_DURATION, () => fadeOutCompleted.TrySetResult(true));
-                await fadeOutCompleted.Task;
+                await _fadeService.FadeOut(RESPAWN_FADE_DURATION);
 
                 SetGameState(GameState.Idle);
             }

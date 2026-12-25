@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using SoulsLike.Core;
 using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Input;
@@ -118,7 +119,7 @@ namespace SoulsLike.Ui.Grace
                 _isLeaving = false;
                 _isGraceUiReady = false;
                 _view.Hide();
-                _fadeService.FadeInOut(FADE_DURATION, FADE_PAUSE_DURATION, ShowGraceUiAfterFade);
+                ShowGraceUiAfterFade().Forget();
 
                 return;
             }
@@ -155,8 +156,9 @@ namespace SoulsLike.Ui.Grace
             _routeStack.CloseTop();
         }
 
-        private void ShowGraceUiAfterFade()
+        private async UniTask ShowGraceUiAfterFade()
         {
+            await _fadeService.FadeInOut(FADE_DURATION, FADE_PAUSE_DURATION);
             if (_isOnGraceSit && !_isLeaving && !_routeStack.HasOpenRoutes)
             {
                 _isGraceUiReady = true;

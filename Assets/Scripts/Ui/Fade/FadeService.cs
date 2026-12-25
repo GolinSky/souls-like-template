@@ -1,13 +1,14 @@
-using System;
+using Cysharp.Threading.Tasks;
 using SoulsLike.Ui.Base;
 
 namespace SoulsLike.Ui.Fade
 {
+    /// <summary>Each fade completes once. A fade that is replaced or destroyed cancels its task.</summary>
     public interface IFadeService
     {
-        void FadeIn(float duration, Action onComplete = null);
-        void FadeOut(float duration, Action onComplete = null);
-        void FadeInOut(float duration, float pauseDuration, Action onComplete = null);
+        UniTask FadeIn(float duration);
+        UniTask FadeOut(float duration);
+        UniTask FadeInOut(float duration, float pauseDuration);
     }
 
     public class FadeService : IFadeService
@@ -20,20 +21,12 @@ namespace SoulsLike.Ui.Fade
             _uiService = uiService;
         }
 
-        public void FadeIn(float duration, Action onComplete = null)
-        {
-            GetFadeUi().FadeIn(duration, onComplete);
-        }
+        public UniTask FadeIn(float duration) => GetFadeUi().FadeIn(duration);
 
-        public void FadeOut(float duration, Action onComplete = null)
-        {
-            GetFadeUi().FadeOut(duration, onComplete);
-        }
+        public UniTask FadeOut(float duration) => GetFadeUi().FadeOut(duration);
 
-        public void FadeInOut(float duration, float pauseDuration, Action onComplete = null)
-        {
-            GetFadeUi().FadeInOut(duration, pauseDuration, onComplete);
-        }
+        public UniTask FadeInOut(float duration, float pauseDuration) =>
+            GetFadeUi().FadeInOut(duration, pauseDuration);
 
         private FadeUi GetFadeUi()
         {

@@ -1,4 +1,4 @@
-using System;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MPUIKIT;
 using SoulsLike.Ui.Base;
@@ -11,55 +11,74 @@ namespace SoulsLike.Ui.Fade
         [SerializeField] private MPImage fadeImage;
 
         private Tween _fadeTween;
+        private UniTaskCompletionSource _fadeCompletion;
 
-        public void FadeIn(float duration, Action onComplete = null)
+        public UniTask FadeIn(float duration)
         {
-            _fadeTween?.Kill();
-            Show();
-            SetFadeAlpha(0f);
-
-            _fadeTween = fadeImage.DOFade(1f, duration).OnComplete(() =>
-            {
-                _fadeTween = null;
-                onComplete?.Invoke();
-            });
+            BeginFade(0f);
+            return PlayFade(fadeImage.DOFade(1f, duration), false);
         }
 
-        public void FadeOut(float duration, Action onComplete = null)
+        public UniTask FadeOut(float duration)
         {
-            _fadeTween?.Kill();
-            Show();
-            SetFadeAlpha(1f);
-
-            _fadeTween = fadeImage.DOFade(0f, duration).OnComplete(() =>
-            {
-                _fadeTween = null;
-                Hide();
-                onComplete?.Invoke();
-            });
+            BeginFade(1f);
+            return PlayFade(fadeImage.DOFade(0f, duration), true);
         }
 
-        public void FadeInOut(float duration, float pauseDuration, Action onComplete = null)
+        public UniTask FadeInOut(float duration, float pauseDuration)
         {
-            _fadeTween?.Kill();
-            Show();
-            SetFadeAlpha(0f);
-
-            _fadeTween = DOTween.Sequence()
-                .Append(fadeImage.DOFade(1f, duration))
-                .AppendInterval(pauseDuration)
-                .Append(fadeImage.DOFade(0f, duration))
-                .OnComplete(() =>
-                {
-                    _fadeTween = null;
-                    Hide();
-                    onComplete?.Invoke();
-                });
+            BeginFade(0f);
+            return PlayFade(
+                DOTween.Sequence()
+                    .Append(fadeImage.DOFade(1f, duration))
+                    .AppendInterval(pauseDuration)
+                    .Append(fadeImage.DOFade(0f, duration)),
+                true);
         }
 
         private void OnDestroy()
         {
-            _fadeTween?.Kill();
+            CancelFade();
+        }
+
+        private void BeginFade(float startAlpha)
+        {
+            CancelFade();
+            Show();
+            SetFadeAlpha(startAlpha);
+        }
+
+        private UniTask PlayFade(Tween tween, bool hideOnComplete)
+        {
+            var completion = new UniTaskCompletionSource();
+            SetFade(
+                tween.OnComplete(() =>
+                {
+                    SetFade(null, null);
+                    if (hideOnComplete)
+                    {
+                        Hide();
+                    }
+
+                    completion.TrySetResult();
+                }),
+                completion);
+            return completion.Task;
+        }
+
+        private void CancelFade()
+        {
+            Tween tween = _fadeTween;
+            UniTaskCompletionSource completion = _fadeCompletion;
+            SetFade(null, null);
+            tween?.Kill();
+            completion?.TrySetCanceled();
+        }
+
+        private void SetFade(Tween tween, UniTaskCompletionSource completion)
+        {
+            _fadeTween = tween;
+            _fadeCompletion = completion;
         }
 
         private void SetFadeAlpha(float alpha)
