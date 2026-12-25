@@ -1,4 +1,4 @@
-using UnityEngine;
+using System;
 using SoulsLike.Core;
 
 namespace SoulsLike.Gameplay.Combat
@@ -68,7 +68,7 @@ namespace SoulsLike.Gameplay.Combat
             bool canBeInterrupted = true)
         {
             _isHyperArmorActive = isActive;
-            _hyperArmorPoiseBonus = isActive ? Mathf.Max(0f, poiseBonus) : 0f;
+            _hyperArmorPoiseBonus = isActive ? Math.Max(0f, poiseBonus) : 0f;
             _canBeInterrupted = !isActive || canBeInterrupted;
         }
 
@@ -126,7 +126,7 @@ namespace SoulsLike.Gameplay.Combat
                 return false;
             }
 
-            CurrentStance = Mathf.Max(0f, CurrentStance - damage);
+            CurrentStance = Math.Max(0f, CurrentStance - damage);
             if (CurrentStance > 0f)
             {
                 return false;
@@ -151,7 +151,7 @@ namespace SoulsLike.Gameplay.Combat
 
             if (damage < effectivePoise)
             {
-                CurrentPoise = Mathf.Max(0f, CurrentPoise - damage);
+                CurrentPoise = Math.Max(0f, CurrentPoise - damage);
                 _poiseRecoveryDelayTimer.Start();
                 return false;
             }
@@ -182,7 +182,7 @@ namespace SoulsLike.Gameplay.Combat
 
             if (_data.StanceRecoveryPerSecond > 0f && !HasCriticalOpportunity)
             {
-                CurrentStance = Mathf.Min(
+                CurrentStance = Math.Min(
                     _data.MaxStance,
                     CurrentStance + _data.StanceRecoveryPerSecond * deltaTime);
             }
@@ -194,7 +194,7 @@ namespace SoulsLike.Gameplay.Combat
 
             if (_data.PoiseRecoveryPerSecond > 0f)
             {
-                CurrentPoise = Mathf.Min(
+                CurrentPoise = Math.Min(
                     _data.MaxPoise,
                     CurrentPoise + _data.PoiseRecoveryPerSecond * deltaTime);
             }
