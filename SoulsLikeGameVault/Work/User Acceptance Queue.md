@@ -9,7 +9,7 @@ context_keys:
   - acceptance-queue
 tags:
   - vault/index
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 # User Acceptance Queue
@@ -24,4 +24,6 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 
 ## Open Gates
 
-None.
+### Clean Architecture Refactor Waves
+
+- [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W1: play the main route once (main menu, load, fight, grace, inventory and equipment, death and respawn); nothing should differ from before.
