@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using SoulsLike.Entities.Character.Components.Animations;
+using SoulsLike.Entities.Combat;
 using UnityEditor;
 using UnityEngine;
 
@@ -300,6 +301,9 @@ namespace SoulsLike.Editor.Tests.Animation
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CHARACTER_PREFAB_PATH);
             Assert.That(prefab, Is.Not.Null, $"Missing character prefab at {CHARACTER_PREFAB_PATH}.");
             _instance = UnityEngine.Object.Instantiate(prefab);
+            // Parry and attack state behaviours drive the defense model that the character scope injects at runtime.
+            CombatDefenseComponent defense = _instance.GetComponentInChildren<CombatDefenseComponent>(true);
+            defense.Model = new CombatDefenseModel(defense.Data);
             Animator animator = _instance.GetComponentInChildren<Animator>(true);
             receiver = _instance.GetComponentInChildren<AnimatorStateMachineReceiver>(true);
             Assert.That(animator, Is.Not.Null);
