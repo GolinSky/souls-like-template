@@ -10,7 +10,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void CharacterActionDefinition_GetHitDefinition_ReturnsFallbackWhenEmpty()
         {
-            Type actionDefType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionDefinition");
+            Type actionDefType = GetRequiredType("SoulsLike.Gameplay.Enemy.CharacterActionDefinition");
             ScriptableObject action = ScriptableObject.CreateInstance(actionDefType);
             try
             {
@@ -35,7 +35,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         [Test]
         public void CharacterActionDefinition_GetHitDefinition_ReturnsIndexedDefinitionWhenPopulated()
         {
-            Type actionDefType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionDefinition");
+            Type actionDefType = GetRequiredType("SoulsLike.Gameplay.Enemy.CharacterActionDefinition");
             Type hitDefType = GetRequiredType("SoulsLike.Gameplay.Combat.CharacterActionHitDefinition");
             ScriptableObject action = ScriptableObject.CreateInstance(actionDefType);
             try

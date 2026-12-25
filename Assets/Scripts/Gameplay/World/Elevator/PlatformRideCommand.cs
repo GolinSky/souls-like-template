@@ -1,7 +1,7 @@
 using UnityEngine;
-using SoulsLike.Gameplay.World;
+using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Gameplay.Entities
+namespace SoulsLike.Gameplay.World
 {
     public sealed class PlatformRideCommand : EntityCommand
     {

@@ -1,9 +1,9 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using SoulsLike.Gameplay.World;
+using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Gameplay.Entities
+namespace SoulsLike.Gameplay.World
 {
     public sealed class LadderInteractCommand : EntityCommand, IInteractableCommand
     {

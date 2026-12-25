@@ -1,4 +1,4 @@
-namespace SoulsLike.Gameplay.Characters
+namespace SoulsLike.Gameplay.Movement
 {
     public enum SpeedMultiplierKey
     {
