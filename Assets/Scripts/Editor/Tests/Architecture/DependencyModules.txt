@@ -27,9 +27,6 @@ Services/Scenes = Platform/Scenes
 Services/Settings = Platform/Settings
 Services/Storage = Platform/Storage
 
-Services/Fade = Ui/Fade
-Services/GenericPopupService = Ui/Popups
-Services/Ui/UiService.cs = Ui/Base
 Ui/Base = Ui/Base
 Ui/Cheats = Ui/Cheats
 Ui/EnemyHealth = Ui/EnemyHealth

@@ -41,7 +41,7 @@ Primary implementation points:
 
 - `Assets/Scripts/Ui/Base/BaseUi.cs` owns `CanvasGroup` visibility and active state.
 - `Assets/Scripts/Ui/Base/UiController.cs` delegates creation to `IUiService`.
-- `Assets/Scripts/Services/Ui/UiService.cs` owns the normal UI parent and overlay canvas.
+- `Assets/Scripts/Ui/Base/UiService.cs` owns the normal UI parent and overlay canvas.
 - `Assets/Scripts/Composition/Factories/UiFactory.cs` resolves, loads, instantiates, validates, and scopes UI prefabs.
 - `Assets/Scripts/Services/AssetService/Data/AssetMappingData.cs` maps UI class names to Addressable prefab references.
 - `Assets/Scripts/Composition/Scopes/SharedSceneScope.cs` registers `UiFactory` and `UiService`.
