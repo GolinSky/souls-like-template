@@ -50,7 +50,7 @@ namespace SoulsLike.Composition
             builder.Register<TravelService>(Lifetime.Singleton);
             builder.Register<TravelUiController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<SettingsUiController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<CharacterFactory>(Lifetime.Singleton)
+            builder.Register<CharacterFactory>(Lifetime.Singleton).As<ICharacterFactory>()
                 .WithParameter(characterScopePrefab);
             builder.Register<NavMeshService>(Lifetime.Singleton).As<INavMeshService>();
             builder.Register<EnemyFactory>(Lifetime.Singleton)

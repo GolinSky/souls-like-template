@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
+using SoulsLike.Flow;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Platform.Assets;
 using VContainer.Unity;
 
 namespace SoulsLike.Composition
 {
-    public class CharacterFactory : IDisposable
+    public class CharacterFactory : ICharacterFactory, IDisposable
     {
         private const string CHARACTER_PREFAB_KEY = "Character";
 

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
-using SoulsLike.Composition;
 using SoulsLike.Core;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.World;
@@ -16,7 +15,7 @@ namespace SoulsLike.Flow
         private const float RESPAWN_FADE_DURATION = 0.5f;
 
         private readonly IGameOrchestrator _gameOrchestrator;
-        private readonly CharacterFactory _characterFactory;
+        private readonly ICharacterFactory _characterFactory;
         private readonly CharacterSpawnService _characterSpawnService;
         private readonly IFadeService _fadeService;
         private readonly PlayerSpawnPositionProvider _playerSpawnPositionProvider;
@@ -29,7 +28,7 @@ namespace SoulsLike.Flow
 
         public CoreGameOrchestrator(
             IGameOrchestrator gameOrchestrator,
-            CharacterFactory characterFactory,
+            ICharacterFactory characterFactory,
             CharacterSpawnService characterSpawnService,
             IFadeService fadeService,
             PlayerSpawnPositionProvider playerSpawnPositionProvider)
