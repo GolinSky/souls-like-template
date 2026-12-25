@@ -33,21 +33,7 @@ namespace SoulsLike.Gameplay.Characters
 
         public void Tick()
         {
-            PlayerSessionSnapshot snapshot = _session.Snapshot;
-            if (snapshot.IsPaused)
-            {
-                _session.Submit(_inputReader.ReadMovementOnly());
-                return;
-            }
-
-            if (snapshot.CanReadGameplayInput)
-            {
-                _session.Submit(_inputReader.Read());
-                return;
-            }
-
-            _inputReader.Reset();
-            _session.ClearInput();
+            _session.ReadInput(_inputReader);
         }
 
         public void LateTick()

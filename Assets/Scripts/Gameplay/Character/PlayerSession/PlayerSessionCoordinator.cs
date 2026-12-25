@@ -53,8 +53,6 @@ namespace SoulsLike.Gameplay.Characters
             _character.CameraTarget,
             _character.IsGrounded,
             _character.VerticalVelocity,
-            CanReadGameplayInput(),
-            _currentGameState == GameState.Paused,
             _currentGameState == GameState.Idle,
             _currentGameState == GameState.Idle
             && _healthComponent.Stats.IsAlive
@@ -86,21 +84,29 @@ namespace SoulsLike.Gameplay.Characters
             }
         }
 
-        public void Submit(in CharacterInputFrame frame)
+        /// <summary>Decides once per frame which input the actor gets; <see cref="PostTick"/> does not check again.</summary>
+        public void ReadInput(PlayerInputReader inputReader)
         {
-            if (!CanReadGameplayInput())
+            PlayerInputMode mode = PlayerInputGate.Decide(
+                _currentGameState,
+                _healthComponent.Stats.IsAlive,
+                _character.IsInputBlocked,
+                _character.IsInLadderOperation);
+            if (mode == PlayerInputMode.None)
             {
+                inputReader.Reset();
                 ClearInput();
                 return;
             }
 
-            if (_currentGameState == GameState.Paused)
+            if (mode == PlayerInputMode.MovementOnly)
             {
                 _interactionController.ClearTarget();
-                SetPendingInput(_actionCoordinator.BuildMovementOnly(frame));
+                SetPendingInput(_actionCoordinator.BuildMovementOnly(inputReader.ReadMovementOnly()));
                 return;
             }
 
+            CharacterInputFrame frame = inputReader.Read();
             if (!_character.IsInLadderOperation)
             {
                 HandleLockOnInput();
@@ -114,31 +120,16 @@ namespace SoulsLike.Gameplay.Characters
             SetPendingInput(_actionCoordinator.BuildInput(frame));
         }
 
-        /// <summary>Consumes one submitted frame and ticks the actor after local input has updated.</summary>
+        /// <summary>Consumes the pending input and ticks the actor after local input has updated.</summary>
         public void PostTick()
         {
             if (!_hasPendingInput) return;
 
-            CharacterInput input = _pendingInput;
             _hasPendingInput = false;
-            GameState gameState = _gameStateNotifier.CurrentGameState;
-            if (!_healthComponent.Stats.IsAlive
-                || (_character.IsInputBlocked && !_character.IsInLadderOperation)
-                || (gameState != GameState.Idle && gameState != GameState.Paused))
-            {
-                return;
-            }
-
-            if (gameState == GameState.Paused)
-            {
-                if (_character.IsInLadderOperation) return;
-                input = new CharacterInput(input.MoveInput, input.CameraYaw, false, false, false, false);
-            }
-
-            _character.Tick(input);
+            _character.Tick(_pendingInput);
         }
 
-        public void ClearInput()
+        private void ClearInput()
         {
             _interactionController.ClearTarget();
             _actionCoordinator.Clear();
@@ -149,13 +140,6 @@ namespace SoulsLike.Gameplay.Characters
         {
             _pendingInput = input;
             _hasPendingInput = true;
-        }
-
-        private bool CanReadGameplayInput()
-        {
-            return _healthComponent.Stats.IsAlive
-                && (!_character.IsInputBlocked || _character.IsInLadderOperation)
-                && (_currentGameState == GameState.Idle || _currentGameState == GameState.Paused);
         }
 
         private void HandleLockOnInput()
