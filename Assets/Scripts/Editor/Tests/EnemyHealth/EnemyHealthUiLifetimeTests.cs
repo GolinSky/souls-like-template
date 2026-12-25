@@ -105,9 +105,10 @@ namespace SoulsLike.Editor.Tests.EnemyHealth
 
         private static float GetTargetFill(EnemyHealthBarUi bar)
         {
-            return (float)typeof(EnemyHealthBarUi)
-                .GetField("_targetFill", BindingFlags.Instance | BindingFlags.NonPublic)
+            var fill = (TrailingFill)typeof(EnemyHealthBarUi)
+                .GetField("_fill", BindingFlags.Instance | BindingFlags.NonPublic)
                 .GetValue(bar);
+            return fill.Target;
         }
 
         private sealed class TestEnemyHealthSource : IEnemyHealthUiSource

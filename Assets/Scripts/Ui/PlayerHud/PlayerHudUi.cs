@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using MPUIKIT;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Ui.Base;
@@ -24,28 +23,7 @@ namespace SoulsLike.Ui.PlayerHud
             public Color primaryColor = Color.red;
             public Color bufferColor = Color.yellow;
 
-            // Runtime state
-            [HideInInspector] public float currentFill = 1f;
-            [HideInInspector] public float trailingFill = 1f;
-
-            private const float TRAILING_DELAY = 1f;
-            private const float FILL_LERP_SPEED = 10f;
-
-            private readonly Queue<PendingFill> _pendingFills = new();
-            private float _elapsedTime;
-            private float _targetFill = 1f;
-
-            private readonly struct PendingFill
-            {
-                public PendingFill(float value, float applyAt)
-                {
-                    Value = value;
-                    ApplyAt = applyAt;
-                }
-
-                public float Value { get; }
-                public float ApplyAt { get; }
-            }
+            private readonly TrailingFill _fill = new();
 
             public void Initialize(Color defaultPrimary, Color defaultBuffer)
             {
@@ -70,40 +48,14 @@ namespace SoulsLike.Ui.PlayerHud
 
             public void UpdateValue(float current, float max)
             {
-                _targetFill = Mathf.Clamp01(max > 0f ? current / max : 0f);
+                _fill.SetTarget(current, max);
             }
 
             public void TickAnimation(float deltaTime)
             {
-                _elapsedTime += deltaTime;
-
-                float previousFill = currentFill;
-                currentFill = Mathf.Lerp(currentFill, _targetFill, deltaTime * FILL_LERP_SPEED);
-                if (Mathf.Approximately(currentFill, _targetFill))
-                {
-                    currentFill = _targetFill;
-                }
-
-                if (currentFill != previousFill)
-                {
-                    // Replay the primary bar's smoothed fill one second later.
-                    _pendingFills.Enqueue(new PendingFill(currentFill, _elapsedTime + TRAILING_DELAY));
-                }
-
-                while (_pendingFills.Count > 0 && _pendingFills.Peek().ApplyAt <= _elapsedTime)
-                {
-                    trailingFill = _pendingFills.Dequeue().Value;
-                }
-
-                if (primaryBar != null)
-                {
-                    primaryBar.fillAmount = currentFill;
-                }
-
-                if (trailingBufferBar != null)
-                {
-                    trailingBufferBar.fillAmount = trailingFill;
-                }
+                _fill.Tick(deltaTime);
+                primaryBar.fillAmount = _fill.Current;
+                trailingBufferBar.fillAmount = _fill.Trailing;
             }
         }
 
