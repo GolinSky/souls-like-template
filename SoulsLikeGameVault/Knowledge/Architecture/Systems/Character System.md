@@ -65,15 +65,15 @@ When `CharacterFactory.CreateCharacter` is called:
 
 The `Character` prefab has no `LifetimeScope`. Normal respawn reuses the existing actor, while later coop-specific creation and removal remain at the composition boundary.
 
-`PlayerSessionCoordinator` uses `.AsSelf().AsImplementedInterfaces()` to expose the same registration through its concrete type, `IPlayerSession`, and lifecycle interfaces. Do not also add `.As<IPlayerSession>()`: the installed VContainer version appends implemented interfaces without deduplication, causing scope construction to fail.
+`PlayerSessionCoordinator` uses `.AsSelf().AsImplementedInterfaces()` to expose the same registration through its concrete type and lifecycle interfaces. Do not also add `.As<T>()` for an interface it implements: the installed VContainer version appends implemented interfaces without deduplication, causing scope construction to fail.
 
 ---
 
 ## 3. Input Pipeline & Semantic Control Translation
 
-The path is `PlayerInputReader -> PlayerController -> IPlayerSession -> PlayerSessionCoordinator -> CharacterActionCoordinator -> CharacterActorTick -> Character`. Neither the controller nor the reader references Character components, character commands, or action states.
+The path is `PlayerInputReader -> PlayerController -> PlayerSessionCoordinator -> CharacterActionCoordinator -> CharacterActorTick -> Character`. Neither the controller nor the reader references Character components, character commands, or action states.
 
-`PlayerSessionInput` carries axes, button edges, and held values. The session translates it into `CharacterInputFrame`; the coordinator produces `CharacterInput` with at most two semantic actions. `PlayerSessionSnapshot` exposes only camera and control information to the local controller.
+`CharacterInputFrame` carries axes, button edges, and held values from the reader to the session. `CharacterActionCoordinator` turns it into `CharacterInput` with at most two semantic actions. `PlayerSessionSnapshot` exposes only camera and control information to the local controller.
 
 ### 3.1 PlayerInputReader (`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`)
 

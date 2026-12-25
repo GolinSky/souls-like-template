@@ -75,6 +75,6 @@ The Entity Locator rule does not apply to private collaboration among components
 - [`EntityLocator`](../../../../Assets/Scripts/Gameplay/Entities/EntityLocator.cs) owns the runtime entity registry.
 - [`MeleeHitboxController`](../../../../Assets/Scripts/Gameplay/Combat/MeleeHitboxController.cs) demonstrates player/enemy combat routing.
 - [`InteractionController`](../../../../Assets/Scripts/Gameplay/World/Interactions/InteractionController.cs) demonstrates interactable discovery.
-- [`LadderInteractCommand`](../../../../Assets/Scripts/Gameplay/Entities/EntityCommands/LadderInteractCommand.cs) demonstrates target-owned ladder behavior.
+- [`LadderInteractCommand`](../../../../Assets/Scripts/Gameplay/World/Ladder/LadderInteractCommand.cs) demonstrates target-owned ladder behavior.
 
 The earlier [[Research/Interaction System Audit|Interaction System Audit]] remains evidence of the migration rationale; this note is the current required rule.
