@@ -44,7 +44,7 @@ flowchart TD
 - **Animation Parameter**: Sets `rollDirection = Vector2.up`, playing the standard forward roll animation clip while root motion drives the displacement along $\vec{D}_{\text{world}}$.
 
 ### 1.2 Target Lock-On Mode
-- **Axis Quantization**: While locked on, continuous joystick input is quantized into discrete cardinal axes in [`MovementComponent.QuantizeLockedRollDirection`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs):
+- **Axis Quantization**: While locked on, continuous joystick input is quantized into discrete cardinal axes in [`MovementComponent.QuantizeLockedRollDirection`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs):
   $$\vec{D}_{\text{quantized}} = \begin{cases} 
   (\text{sign}(I_x), 0) & \text{if } |I_x| > |I_y| \\
   (0, \text{sign}(I_y)) & \text{otherwise}
@@ -52,7 +52,7 @@ flowchart TD
 - **Facing Vector Locking**: Character forward vector ($\vec{F}$) is strictly clamped toward the lock-on target transform ($\vec{T}$) throughout the entire roll arc:
   $$\vec{F} = \text{Normalize}(\vec{P}_{\text{target}} - \vec{P}_{\text{player}})$$
 - **Spatial Orbit Mechanics (Lateral Rolls)**:
-  For lateral rolls ($\vec{D}_{\text{quantized}} = (\pm 1, 0)$), [`CalculateLockedRollDelta`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) transforms linear root displacement into an angular circular orbit around the target:
+  For lateral rolls ($\vec{D}_{\text{quantized}} = (\pm 1, 0)$), [`CalculateLockedRollDelta`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) transforms linear root displacement into an angular circular orbit around the target:
   $$\vec{R} = \vec{P}_{\text{player}} - \vec{P}_{\text{target}}, \quad r = \|\vec{R}\|$$
   $$\Delta \theta = -\text{dir}_x \cdot \frac{\Delta d_{\text{root}}}{r} \cdot \frac{180^\circ}{\pi}$$
   $$\vec{R}_{\text{next}} = \text{Quaternion.AngleAxis}(\Delta \theta, \text{Vector3.up}) \cdot \vec{R}$$
@@ -92,12 +92,12 @@ flowchart LR
     Move --> Snap["MaintainGroundContact (0.35m)"]
 ```
 
-1. **Vertical Delta Suppression**: In [`MovementComponent.ApplyAnimationMovement`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs), vertical root displacement is zeroed during rolls:
+1. **Vertical Delta Suppression**: In [`MovementComponent.ApplyAnimationMovement`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs), vertical root displacement is zeroed during rolls:
    $$\text{verticalDelta} = (\text{Grounded} \lor \text{isRollAction}) ? 0.0 : \Delta P_y$$
    This prevents roll animations from lifting the `CharacterController` and triggering false airborne falls.
 2. **Ground Projection**: Planar displacement is projected onto the active ground normal $\vec{N}$:
    $$\vec{P}_{\text{projected}} = \text{Normalize}\left(\vec{P} - (\vec{P} \cdot \vec{N})\vec{N}\right) \cdot \|\vec{P}\|$$
-3. **Downward Snapping**: [`MaintainGroundContact()`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) maintains ground adhesion up to `GroundSnapDistance = 0.35m`.
+3. **Downward Snapping**: [`MaintainGroundContact()`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) maintains ground adhesion up to `GroundSnapDistance = 0.35m`.
 
 ---
 
@@ -124,7 +124,7 @@ In [`AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/Atta
 
 | System Subsystem | Primary Class Authority | File Path |
 |---|---|---|
-| Roll & Backstep Motor | `MovementComponent` | [`Assets/Scripts/Components/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) |
+| Roll & Backstep Motor | `MovementComponent` | [`Assets/Scripts/Gameplay/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) |
 | Roll/Sprint Gesture Detection | `PlayerInputReader` | [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs) |
 | Action Buffering & Interrupts | `CharacterActionStateMachine` | [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) |
 | Root Motion Tag Interception | `AnimatorRootMotionRelay` | [`Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs) |

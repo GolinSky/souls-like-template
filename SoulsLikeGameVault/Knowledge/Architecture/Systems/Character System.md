@@ -134,7 +134,7 @@ private enum MovementLockReason
 
 Character coordinates workflows spanning components. Direct single-component operations remain appropriate where they already express ownership clearly; do not introduce a facade wrapper for every method. Cross-entity communication still uses `IEntityLocator -> IEntity -> target-owned command`.
 
-### 6.1 `MovementComponent` (`Assets/Scripts/Components/Movement/MovementComponent.cs`)
+### 6.1 `MovementComponent` (`Assets/Scripts/Gameplay/Movement/MovementComponent.cs`)
 
 Owns physics, ground probing, gravity, and jump/roll trajectories. Character converts pure runtime vectors to Unity vectors and applies the resulting movement presentation.
 

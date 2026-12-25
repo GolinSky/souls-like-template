@@ -129,7 +129,7 @@ flowchart TD
 ```
 
 ### 4.1 Ground Probing & Slope Physics
-- **SphereCast Probing**: [`MovementComponent.TryProbeGround`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) uses `Physics.SphereCastNonAlloc` with a preallocated array (`GROUND_PROBE_HIT_CAPACITY = 8`) to detect ground geometry without allocations.
+- **SphereCast Probing**: [`MovementComponent.TryProbeGround`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) uses `Physics.SphereCastNonAlloc` with a preallocated array (`GROUND_PROBE_HIT_CAPACITY = 8`) to detect ground geometry without allocations.
 - **Cast Geometry**:
   - Origin: Transform center minus lower hemisphere offset ($y_{\text{center}} - \frac{h}{2} + r$).
   - Radius: $\min(\text{GroundedRadius}, \text{controller.radius}) \times 0.9$.
@@ -232,7 +232,7 @@ Values authored in [`Assets/Settings/Player/MovementData.asset`](../../../../Ass
 |---|---|---|
 | **Input Buffer** | 15–30 frame sliding queue ($250\text{--}500\text{ms}$) | 1-slot buffer with 1.0s retention in [`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) |
 | **Movement Locking** | Bitwise hex flags (`0x01, 0x02, 0x04, 0x08`) | [`MovementLockReason`](../../../../Assets/Scripts/Gameplay/Character/Character.cs) bitmask + Animator Tags (`"RootMotion"`, `"MovementBlocked"`) |
-| **Stairs & Ground Alignment** | 2-Bone Inverse Kinematics (IK) & Pelvis adaptation | Pure kinematic downward snap ([`GroundSnapDistance = 0.35m`](../../../../Assets/Scripts/Components/Movement/MovementData.cs)) and `SphereCastNonAlloc` |
+| **Stairs & Ground Alignment** | 2-Bone Inverse Kinematics (IK) & Pelvis adaptation | Pure kinematic downward snap ([`GroundSnapDistance = 0.35m`](../../../../Assets/Scripts/Gameplay/Movement/MovementData.cs)) and `SphereCastNonAlloc` |
 | **Roll Direction (Locked)** | 8-directional roll with variant clips | 4-cardinal quantized roll with dynamic orbital math (`CalculateLockedRollDelta`) |
 | **Weight Tiers & i-Frames** | Light/Med/Heavy/Overloaded i-frame tables | Not yet segmented by weight load; invulnerability managed by [`CombatDefenseComponent`](../../../../Assets/Scripts/Gameplay/Combat/CombatDefenseComponent.cs) |
 | **Jump Lower-Body Hurtbox** | Spatial lower-body hurtbox deactivation | Standard physics arc without spatial hurtbox layer disabling |

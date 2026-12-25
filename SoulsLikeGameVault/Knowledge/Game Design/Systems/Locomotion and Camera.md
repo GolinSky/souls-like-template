@@ -29,7 +29,7 @@ tags:
 The system coordinates between three primary components:
 - **`CameraService`** ([`Assets/Scripts/Services/CameraService/CameraService.cs`](../../../../Assets/Scripts/Services/CameraService/CameraService.cs)): Manages Cinemachine 3 virtual cameras, rig blending, look pitch/yaw, vertical follow smoothing with airborne lag, and target look-at tracking.
 - **`TargetingService`** ([`Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs`](../../../../Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs)): Manages spatial target acquisition and validity checking across `EntityType.Enemy` actors within $20.0\text{m}$.
-- **`MovementComponent`** ([`Assets/Scripts/Components/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs)): Governs motor physics, ground probing, directional facing, and speed scaling in both `Free` and `LockedOn` modes.
+- **`MovementComponent`** ([`Assets/Scripts/Gameplay/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs)): Governs motor physics, ground probing, directional facing, and speed scaling in both `Free` and `LockedOn` modes.
 
 ```mermaid
 flowchart TD

@@ -83,7 +83,7 @@ Because **Roll** and **Sprint** share a single physical input binding (Space on 
 | **Roll Behavior** | Directional roll aligned with input angle; triggers forward roll animation. | 4-cardinal quantized roll (`Left`, `Right`, `Forward`, `Backward`) with lateral circular orbit. |
 
 ### Speed Scaling in Locked-On Mode
-In [`MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs):
+In [`MovementComponent.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs):
 $$\text{TargetSpeed} = \text{BaseSpeed} \cdot \left(I_x^2 \cdot 0.85 + I_y^2 \cdot (I_y \ge 0 ? 1.0 : 0.72)\right)$$
 
 ---
@@ -182,9 +182,9 @@ Airborne (Air Steering: AirAcceleration * AirControl = 2.0 m/s^2)
 ## 8. Ground Alignment & Stairs Logic
 
 Handling uneven terrain, slopes, and stairs without capsule snagging relies on non-allocating SphereCast probing:
-- **Probing Method**: [`MovementComponent.TryProbeGround`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) uses `Physics.SphereCastNonAlloc` with a preallocated 8-element hit buffer.
+- **Probing Method**: [`MovementComponent.TryProbeGround`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) uses `Physics.SphereCastNonAlloc` with a preallocated 8-element hit buffer.
 - **Walkable Threshold**: Surfaces with slope angle $\le \text{controller.slopeLimit}$ are flagged as walkable.
-- **Downward Snapping**: [`MaintainGroundContact()`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) snaps the controller downward up to `GroundSnapDistance = 0.35m` while already grounded, preventing false airborne detachment on stairs.
+- **Downward Snapping**: [`MaintainGroundContact()`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs) snaps the controller downward up to `GroundSnapDistance = 0.35m` while already grounded, preventing false airborne detachment on stairs.
 - **Surface Normal Projection**: Velocity is projected onto the surface normal plane:
   $$\vec{V}_{\text{surface}} = \text{Normalize}\left(\vec{V} - (\vec{V} \cdot \vec{N})\vec{N}\right) \cdot \|\vec{V}\|$$
 - **Fall Grace Timer**: `FallTimeout = 0.10s` provides a brief window before ungrounded state is committed when walking off edges or down steep stairs.

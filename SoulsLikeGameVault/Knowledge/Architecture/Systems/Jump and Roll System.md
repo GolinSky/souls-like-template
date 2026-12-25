@@ -26,13 +26,13 @@ aliases:
 
 ## Sources of truth
 
-- **Movement Authority**: [`Assets/Scripts/Components/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs)
-- **Movement Tuning**: [`Assets/Scripts/Components/Movement/MovementData.cs`](../../../../Assets/Scripts/Components/Movement/MovementData.cs) and [`Assets/Settings/Player/MovementData.asset`](../../../../Assets/Settings/Player/MovementData.asset)
+- **Movement Authority**: [`Assets/Scripts/Gameplay/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs)
+- **Movement Tuning**: [`Assets/Scripts/Gameplay/Movement/MovementData.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementData.cs) and [`Assets/Settings/Player/MovementData.asset`](../../../../Assets/Settings/Player/MovementData.asset)
 - **Character Aggregate Facade**: [`Assets/Scripts/Gameplay/Character/Character.cs`](../../../../Assets/Scripts/Gameplay/Character/Character.cs)
 - **Input Adapter**: [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs)
 - **Action State Machine & Buffer**: [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) and [`CharacterAction.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs)
 - **Animation Presentation Bridge**: [`Assets/Scripts/Components/Animator/AnimatorComponent.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorComponent.cs) and [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs)
-- **Locomotion State Definitions**: [`Assets/Scripts/Components/Movement/LocomotionState.cs`](../../../../Assets/Scripts/Components/Movement/LocomotionState.cs)
+- **Locomotion State Definitions**: [`Assets/Scripts/Gameplay/Movement/LocomotionState.cs`](../../../../Assets/Scripts/Gameplay/Movement/LocomotionState.cs)
 - **Contextual Attack Follow-ups**: [`Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Gameplay/Combat/Attack/AttackComponent.cs)
 
 ### Active Runtime Controllers
