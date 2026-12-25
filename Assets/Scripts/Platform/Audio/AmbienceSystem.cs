@@ -1,7 +1,7 @@
 using System;
 using DG.Tweening;
-using SoulsLike.Flow;
 using UnityEngine;
+using SoulsLike.Core;
 using SoulsLike.Platform.Scenes;
 using VContainer.Unity;
 

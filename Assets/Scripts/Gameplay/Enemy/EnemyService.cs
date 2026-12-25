@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using SoulsLike.Composition;
 using UnityEngine;
-using SoulsLike.Flow;
+using SoulsLike.Core;
 using VContainer;
 
 namespace SoulsLike.Gameplay.Enemy

@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Flow;
 using UnityEngine;
 using UnityEngine.AI;
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.World;

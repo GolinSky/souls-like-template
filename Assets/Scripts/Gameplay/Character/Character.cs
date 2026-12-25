@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Core;
-using SoulsLike.Flow;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;

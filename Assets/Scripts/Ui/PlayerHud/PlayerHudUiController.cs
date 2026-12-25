@@ -1,5 +1,5 @@
 using System;
-using SoulsLike.Flow;
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.World;

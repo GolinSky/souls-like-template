@@ -1,4 +1,4 @@
-﻿namespace SoulsLike.Flow
+﻿namespace SoulsLike.Core
 {
     public enum GameState
     {

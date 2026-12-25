@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SoulsLike.Core;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
