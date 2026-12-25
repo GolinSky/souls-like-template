@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Core;
-using SoulsLike.Flow;
 using SoulsLike.Gameplay.Equipment;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Input;
 using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Equipment;

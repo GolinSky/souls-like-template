@@ -1,5 +1,4 @@
-﻿using SoulsLike.Flow;
-using SoulsLike.Ui.Base;
+﻿using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.MainMenu

@@ -11,18 +11,6 @@ using VContainer.Unity;
 
 namespace SoulsLike.Flow
 {
-    public interface ICoreGameOrchestrator
-    {
-        GameState CurrentGameState { get; }
-        void ResumeGame();
-        void PauseGame();
-        UniTask PlayGraceUnblock(CancellationToken token);
-        UniTask OnGraceSit(GraceId graceId, CancellationToken token);
-        UniTask ExitGraceState(CancellationToken token);
-        UniTask RespawnAtLastGrace();
-        void QuitGame();
-    }
-
     public class CoreGameOrchestrator: IInitializable, IStartable, IGameStateNotifier, ICoreGameOrchestrator
     {
         private const float RESPAWN_FADE_DURATION = 0.5f;

@@ -1,5 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.World;
+using SoulsLike.Ui.MainMenu;
 using SoulsLike.Ui.Settings;
 using UnityEngine;
 using VContainer.Unity;

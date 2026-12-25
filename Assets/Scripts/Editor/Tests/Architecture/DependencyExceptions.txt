@@ -1,7 +1,6 @@
 # Known module-direction violations. One edge per line, sorted: From.Type -> To.Type  # rules; from module -> to module
 # The test fails on a violation not listed here and on a stale line. This list only shrinks.
 SoulsLike.Flow.CoreGameOrchestrator -> SoulsLike.Composition.CharacterFactory  # R2; Flow -> Composition
-SoulsLike.Gameplay.Characters.PlayerSessionCoordinator -> SoulsLike.Flow.ICoreGameOrchestrator  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Gameplay.Combat.CombatDefenseModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Gameplay.Enemy.EnemyService -> SoulsLike.Composition.EnemyFactory  # R2; Gameplay/Enemy -> Composition
@@ -12,10 +11,8 @@ SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.Mathf  # R7; Gameplay/M
 SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.ISaveService  # R3; Gameplay/World -> Platform/Save
 SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.SaveStore`1  # R3; Gameplay/World -> Platform/Save
 SoulsLike.Gameplay.World.ElevatorSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
-SoulsLike.Gameplay.World.GraceSystem -> SoulsLike.Flow.ICoreGameOrchestrator  # R3,R5; Gameplay/World -> Flow
 SoulsLike.Gameplay.World.GraceSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
 SoulsLike.Gameplay.World.LadderSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
-SoulsLike.Gameplay.World.TravelService -> SoulsLike.Flow.IGameOrchestrator  # R3,R5; Gameplay/World -> Flow
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.EntityType  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntity  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntityLocator  # R4; Platform/Camera -> Gameplay/Entities
@@ -25,6 +22,3 @@ SoulsLike.Platform.PreviewRender.IPreviewRenderService -> SoulsLike.Gameplay.Ani
 SoulsLike.Platform.PreviewRender.PreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.Scenes.SceneModel -> UnityEngine.SceneManagement.Scene  # R7; Platform/Scenes -> UnityEngine
 SoulsLike.Ui.Base.UiService -> SoulsLike.Composition.UiFactory  # R2; Ui/Base -> Composition
-SoulsLike.Ui.MainMenu.MainMenuUiController -> SoulsLike.Flow.IMainMenuOrchestrator  # R5; Ui/MainMenu -> Flow
-SoulsLike.Ui.PauseNavigation.PauseNavigationUiController -> SoulsLike.Flow.ICoreGameOrchestrator  # R5; Ui/PauseNavigation -> Flow
-SoulsLike.Ui.SystemMenu.SystemUiController -> SoulsLike.Flow.ICoreGameOrchestrator  # R5; Ui/System -> Flow

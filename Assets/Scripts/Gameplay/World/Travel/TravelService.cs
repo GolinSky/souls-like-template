@@ -1,5 +1,4 @@
 using Cysharp.Threading.Tasks;
-using SoulsLike.Flow;
 
 namespace SoulsLike.Gameplay.World
 {
