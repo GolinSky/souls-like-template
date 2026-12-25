@@ -1,11 +1,10 @@
 using System;
 using SoulsLike.Core;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using VContainer;
 using VContainer.Unity;
 

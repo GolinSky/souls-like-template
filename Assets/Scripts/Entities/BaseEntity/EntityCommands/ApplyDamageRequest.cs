@@ -1,6 +1,6 @@
 using SoulsLike.Entities.Combat;
 using SoulsLike.Gameplay.Combat;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Gameplay.Entities
 {

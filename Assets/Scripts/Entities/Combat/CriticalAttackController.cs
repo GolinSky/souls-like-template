@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Entities;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.Movement;
-using SoulsLike.Items;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;

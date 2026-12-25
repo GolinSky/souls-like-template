@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     public sealed class ItemCatalog
     {

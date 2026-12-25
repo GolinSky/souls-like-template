@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
+using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Items;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character.Components.Inventory
+namespace SoulsLike.Gameplay.Equipment
 {
     public sealed class InventoryComponent : BaseComponent<InventoryModel>, IInitializable
     {

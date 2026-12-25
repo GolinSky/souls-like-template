@@ -1,7 +1,7 @@
 using UnityEngine;
 using SoulsLike.Gameplay.Combat;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     [CreateAssetMenu(fileName = "CombatProfile", menuName = "Data/Items/Combat Profile")]
     public sealed class CombatProfile : ScriptableObject

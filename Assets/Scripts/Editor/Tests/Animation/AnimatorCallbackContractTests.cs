@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
-using SoulsLike.Items;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using SoulsLike.Gameplay.Equipment;
 using AnimatorStateMachineBehaviour = SoulsLike.Gameplay.Animation.AnimatorStateMachine;
 using StateMachineName = SoulsLike.Gameplay.Animation.StateMachineName;
 

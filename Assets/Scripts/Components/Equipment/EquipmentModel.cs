@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Equipment
+namespace SoulsLike.Gameplay.Equipment
 {
     public sealed class EquipmentModel
     {

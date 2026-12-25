@@ -1,5 +1,5 @@
 using SoulsLike.Entities.Character;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Inventory.Data;
 using TMPro;
 using UnityEngine;
@@ -69,9 +69,9 @@ namespace SoulsLike.Ui.Inventory
             detailEffectDescription.text = item.Description;
         }
 
-        private static string FormatScaling(SoulsLike.Items.ScalingGrade grade)
+        private static string FormatScaling(SoulsLike.Gameplay.Equipment.ScalingGrade grade)
         {
-            return grade == SoulsLike.Items.ScalingGrade.None ? "-" : grade.ToString();
+            return grade == SoulsLike.Gameplay.Equipment.ScalingGrade.None ? "-" : grade.ToString();
         }
 
         private static void SetRequirementField(TMP_Text field, int requiredValue, int playerValue)

@@ -1,6 +1,6 @@
 using System;
 using MPUIKIT;
-using SoulsLike.Entities.Character.Components.Equipment;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Inventory.Data;
 using TMPro;
 using UnityEngine;

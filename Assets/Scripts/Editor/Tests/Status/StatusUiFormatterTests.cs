@@ -1,7 +1,7 @@
 #if UNITY_EDITOR
 using System.Globalization;
 using NUnit.Framework;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Status;
 
 namespace SoulsLike.Editor.Tests.Status

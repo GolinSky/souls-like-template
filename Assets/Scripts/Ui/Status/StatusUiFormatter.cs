@@ -1,5 +1,5 @@
 using System.Globalization;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Ui.Status
 {

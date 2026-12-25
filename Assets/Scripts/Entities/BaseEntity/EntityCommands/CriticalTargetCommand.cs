@@ -1,6 +1,6 @@
-using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
+using SoulsLike.Gameplay.Equipment;
 using UnityEngine;
 
 namespace SoulsLike.Gameplay.Entities

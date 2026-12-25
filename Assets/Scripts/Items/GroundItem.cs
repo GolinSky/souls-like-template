@@ -5,7 +5,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Interactions;
 using UnityEngine;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     public enum GroundItemRewardType
     {

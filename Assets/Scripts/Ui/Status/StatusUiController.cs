@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Gameplay.Combat;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using SoulsLike.Ui.PauseNavigation;

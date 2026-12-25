@@ -1,8 +1,7 @@
 using System;
-using SoulsLike.Entities.Character.Components.Inventory;
-using SoulsLike.Items;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Equipment
+namespace SoulsLike.Gameplay.Equipment
 {
     public sealed class EquippedItemContext
     {

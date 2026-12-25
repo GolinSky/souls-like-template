@@ -1,9 +1,9 @@
 using System;
-using SoulsLike.Items;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 using VContainer;
 
-namespace SoulsLike.Entities.Character.Components.Equipment
+namespace SoulsLike.Gameplay.Equipment
 {
     public class EquipmentPresentation : MonoBehaviour
     {

@@ -1,9 +1,9 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using NUnit.Framework;
-using SoulsLike.Items;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Editor.Tests.Items
 {

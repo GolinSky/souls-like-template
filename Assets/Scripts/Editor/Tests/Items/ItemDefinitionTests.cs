@@ -1,7 +1,7 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
-using SoulsLike.Items;
 using UnityEditor;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Editor.Tests.Items
 {

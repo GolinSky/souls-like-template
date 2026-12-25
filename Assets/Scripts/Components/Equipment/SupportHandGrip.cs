@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Equipment
+namespace SoulsLike.Gameplay.Equipment
 {
     [Serializable]
     public sealed class SupportHandGrip

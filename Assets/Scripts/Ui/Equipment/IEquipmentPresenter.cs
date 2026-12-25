@@ -1,5 +1,4 @@
-using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Ui.Equipment
 {

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Core;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     [CreateAssetMenu(fileName = "WeaponDatabase", menuName = "Data/Items/Weapon Database")]
     public sealed class WeaponDatabase : Data

@@ -1,5 +1,4 @@
-using SoulsLike.Entities.Character.Components.Inventory;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.PlayerHud;
 using PlayerCharacter = SoulsLike.Entities.Character.Character;
 

@@ -1,6 +1,5 @@
 using System;
-using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.PauseNavigation;
 
 namespace SoulsLike.Ui.Equipment

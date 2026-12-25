@@ -1,4 +1,6 @@
-namespace SoulsLike.Entities.Character.Components.Equipment
+using SoulsLike.Entities.Character;
+
+namespace SoulsLike.Gameplay.Equipment
 {
     public enum HandMode
     {

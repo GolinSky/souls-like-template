@@ -1,9 +1,8 @@
 using System;
-using SoulsLike.Entities.Character.Components.Equipment;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     [Serializable]
     public sealed class WeaponDefinition

@@ -1,12 +1,11 @@
 using System;
 using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Items;
 using UnityEngine;
 using UnityEngine.Audio;
+using SoulsLike.Gameplay.Equipment;
 using VContainer;
 
 namespace SoulsLike.Gameplay.Combat

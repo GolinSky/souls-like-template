@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Inventory;
 using SoulsLike.Ui.Inventory.Data;
@@ -323,9 +322,9 @@ namespace SoulsLike.Ui.Equipment
             _pickerSlots.Clear();
         }
 
-        private static string FormatScaling(SoulsLike.Items.ScalingGrade grade)
+        private static string FormatScaling(SoulsLike.Gameplay.Equipment.ScalingGrade grade)
         {
-            return grade == SoulsLike.Items.ScalingGrade.None ? "-" : grade.ToString();
+            return grade == SoulsLike.Gameplay.Equipment.ScalingGrade.None ? "-" : grade.ToString();
         }
 
         private static void SetRequirement(TMP_Text field, int requiredValue, int currentValue)

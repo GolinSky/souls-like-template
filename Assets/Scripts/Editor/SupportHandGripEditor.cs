@@ -1,6 +1,6 @@
-using SoulsLike.Entities.Character.Components.Equipment;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Editor
 {

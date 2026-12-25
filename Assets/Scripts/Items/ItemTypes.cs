@@ -1,6 +1,6 @@
 using System;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     public enum ItemId
     {

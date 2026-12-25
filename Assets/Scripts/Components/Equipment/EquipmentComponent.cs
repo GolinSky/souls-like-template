@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Items;
 using VContainer;
 using VContainer.Unity;
 using SoulsLike.Entities.Character.Runtime;
 
-namespace SoulsLike.Entities.Character.Components.Equipment
+namespace SoulsLike.Gameplay.Equipment
 {
     /// <summary>Owns equipment selection and publishes loadout changes to aggregate consumers.</summary>
     public sealed class EquipmentComponent : BaseComponent<EquipmentModel>, IInitializable, IDisposable

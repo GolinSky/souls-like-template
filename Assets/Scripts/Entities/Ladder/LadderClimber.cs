@@ -8,8 +8,8 @@ using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Items;
 using UnityEngine;
+using SoulsLike.Gameplay.Equipment;
 using VContainer;
 using VContainer.Unity;
 

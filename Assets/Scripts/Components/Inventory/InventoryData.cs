@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Core;
-using SoulsLike.Items;
+using SoulsLike.Entities.Character;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Character.Components.Inventory
+namespace SoulsLike.Gameplay.Equipment
 {
     [Serializable]
     public struct InitialInventoryEntry

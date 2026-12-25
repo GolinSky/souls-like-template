@@ -1,11 +1,9 @@
 using System;
 using System.Linq;
 using NUnit.Framework;
-using SoulsLike.Entities.Character.Components.Equipment;
-using SoulsLike.Entities.Character.Components.Inventory;
-using SoulsLike.Items;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Equipment;
 
 namespace SoulsLike.Editor.Tests.Animation
 {

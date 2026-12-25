@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Items;
+using SoulsLike.Gameplay.Equipment;
 using UnityEngine;
 
 namespace SoulsLike.Gameplay.Combat

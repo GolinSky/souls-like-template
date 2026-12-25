@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Items;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Inventory
+namespace SoulsLike.Gameplay.Equipment
 {
     public enum InventoryChangeType
     {

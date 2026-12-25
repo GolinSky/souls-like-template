@@ -1,7 +1,7 @@
 using System;
-using SoulsLike.Items;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Inventory
+namespace SoulsLike.Gameplay.Equipment
 {
     [Serializable]
     public readonly struct InventoryEntryId : IEquatable<InventoryEntryId>

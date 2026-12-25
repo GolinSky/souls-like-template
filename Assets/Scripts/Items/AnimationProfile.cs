@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Items
+namespace SoulsLike.Gameplay.Equipment
 {
     [CreateAssetMenu(fileName = "AnimationProfile", menuName = "Data/Items/Animation Profile")]
     public sealed class AnimationProfile : ScriptableObject
