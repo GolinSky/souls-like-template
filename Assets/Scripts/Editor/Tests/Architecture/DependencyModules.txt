@@ -1,9 +1,7 @@
 # Path under Assets/Scripts (folder or file) = target module. The longest covering path wins.
 # Target tree and rules: vault plan "Clean Architecture Refactor Waves". After W4, folder = module.
-Model = Core
-Utilities = Core
+Core = Core
 Utilities/Extensions/VContainerExt.cs = Composition
-Services/IdGeneration = Core
 Services/IObserver.cs = Core
 
 Components/BaseComponent.cs = Gameplay/Entities
