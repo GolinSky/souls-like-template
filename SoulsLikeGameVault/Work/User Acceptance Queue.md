@@ -44,6 +44,7 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W8, bars (`cfa91a93`): take damage, use stamina and hit an enemy. The bar drops at once and the trailing bar follows about one second later, on the HUD and above the enemy.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W8, ground items (`ccc7e7d4`, Editor only): run `Tools > SoulsLike > Build Ground Item` and check the item still glows. The menu rebuilds the prefab and materials, so discard the changes in git if you do not want them.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W8, gameplay clock (`824a809a`..`826828c9`): travel between two graces in different scenes, and go to the main menu and back. Right after each load, roll, jump and backstab an enemy, let an enemy attack several times, punch and drink on a ladder, and pull an elevator lever. Attack pauses, cooldowns and the lever return feel as before, and nothing hangs. Then open the menu in the middle of a fight: enemies keep attacking at the same pace.
+- [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W10, Core assembly (`3b3e6fed`): open the Editor once; the Console shows no compile errors. Open the `Character`, enemy and scope prefabs (`Assets/Prefabs/Models`, `Assets/Prefabs/View/VContainer`): none shows a missing script. Then enter the main menu and load `DefaultLocation`.
 
 ### Architecture Lifecycle Remediation and Local Validation
 

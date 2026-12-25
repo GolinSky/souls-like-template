@@ -250,6 +250,19 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
   - Left as is: `Research/` and `History/`, which are dated evidence. [[Work/Plans/Vault Restructure and Engineering Guidance Migration]] is `done` but still in `Work/Plans/`; it is not a superseded plan, so moving it is a separate step.
   - Guidance extracted: [[Knowledge/Rules/Code Rules]] (namespace names that hide types, comparing failure paths before a merge, when to split a class) and [[Knowledge/Architecture/Project Organization]] (interface ownership, moves and renames, exception list).
 - [ ] **W10 — Assemblies** (approved per module): add an `.asmdef` for a module only when its exception count is zero (likely first: `Core`, then `Gameplay/Enemy`). Option B's `Gameplay/Domain` assembly is decided here if the user re-selects it.
+  - **Approval (2026-12-25, user):** "Approve Core — Add an asmdef for Core only, compile and test, then ask about the next module".
+  - **Evidence for `Core` (2026-12-25, commits `3b3e6fed`..`f3a95a48`):** the Editor compiles with 0 errors. 356/356 Edit Mode tests pass in batch mode: the selections of 57 and 299. The standalone scene loading harness passes 10/10. 434 types mapped and 8 exceptions, both unchanged. `ScopeRegistrations.txt` did not change. No existing asset changed.
+    - `3b3e6fed`: `SoulsLike.Core.asmdef`, `autoReferenced`, empty reference list. `Core` uses only .NET and `UnityEngine`; it has no `UnityEditor` code and no `#if`. No other asmdef needed a reference: `SoulsLike.Character.Runtime` does not use `Core`, and `Core` does not use it.
+    - `f3a95a48`: the architecture tests found `Assembly-CSharp` through `Core.Model`, so they mapped only 10 types after the split. They now read all three production assemblies and scan the `Core` folder.
+    - Exceptions: none is in `Core`. The 6 R7 lines are models in `Gameplay/Combat`, `Gameplay/Movement` and `Platform/Scenes`.
+    - Serialization: no asset holds a managed reference or a type name of a `Core` type, no asset uses a `Core` script directly, and no code finds a `Core` type by assembly name.
+    - Gaps: no player-scripts compile (the repo has no batch tool for it), no player build, no Play Mode run. The user check is in [[Work/User Acceptance Queue]].
+  - **Next candidates** (from the compiled references of 2026-12-25; the user picks):
+    - Ready, no exception and no project reference except `Core`: `Platform/Assets`, `Platform/Input`, `Platform/Layer`, `Platform/Navigation`, `Platform/Rendering`, `Platform/Save`, `Platform/Storage`. Each needs its package references listed.
+    - `Ui/Base`, `Ui/Navigation` and `Ui/FpsCounter` have no exception and no project reference except `Core`; `Ui/Fade` and `Ui/Popups` need only `Ui/Base`.
+    - All of `Platform` as one assembly: blocked by 3 exceptions, `Platform/PreviewRender` → `AnimatorComponent` (2, R4) and `SceneModel` → `Scene` (1, R7). Only the R4 pair stops the compile. One assembly also avoids the cycle `Platform/Camera` ↔ `Platform/Settings`, which blocks those two as separate assemblies.
+    - `Gameplay/Enemy`: 0 exceptions, but not possible alone. It uses `Character`, `Combat`, `Entities`, `Equipment`, `World` and `Platform/Navigation`, and two types use it back: `LadderClimber` (`World`) and `CriticalTargetCommand` (`Entities`).
+    - The 8 `Gameplay` modules form one reference cycle, so they fit only one shared assembly. That needs `Platform` first and has 5 R7 exceptions.
 
 ## Risks and Rollback
 

@@ -150,5 +150,7 @@ Run it with `-TestName DependencyDirectionTests` ([[Knowledge/Guides/Tooling/Too
 ## Edge Cases
 
 - Edit Mode tests live under `Scripts/Editor/Tests/`, while the two test assemblies live under `Scripts/Tests/`.
-- Only `Gameplay/Character/Runtime` has its own runtime assembly (`SoulsLike.Character.Runtime`, no engine and no project references). Enemy code compiles into `Assembly-CSharp`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.
+- Two folders have their own runtime assembly: `Core` (`SoulsLike.Core`, engine but no project references, so the compiler enforces R1) and `Gameplay/Character/Runtime` (`SoulsLike.Character.Runtime`, no engine and no project references). All other production code compiles into `Assembly-CSharp`, which sees both without a setting. A new asmdef that uses `Core` must list `SoulsLike.Core`.
+- A new production assembly also needs its entry in `CompiledAssemblyReader.PRODUCTION_ASSEMBLIES` and `SourceTypeIndex.PROJECT_ASMDEFS`; without them the dependency test does not read it.
+- Enemy code compiles into `Assembly-CSharp`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.
 - The interfaces of the scene orchestrators do not sit in `Flow`, because R5 keeps `Flow` types out of other modules: `ICoreGameOrchestrator` is in `Gameplay/World`, `IGameOrchestrator` in `Gameplay/World/Travel`, `IMainMenuOrchestrator` in `Ui/MainMenu`.
