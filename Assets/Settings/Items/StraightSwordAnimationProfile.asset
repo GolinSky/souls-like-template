@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c84ea7303995ab64bbb1d42a80a7790f, type: 3}
   m_Name: StraightSwordAnimationProfile
   m_EditorClassIdentifier: Assembly-CSharp::SoulsLike.Items.AnimationProfile
-  <Controller>k__BackingField: {fileID: 9100000, guid: 583776710670a444bafe6982b11b45c9, type: 2}
+  <Controller>k__BackingField: {fileID: 22100000, guid: dd9bf6fa50364884191c158530e75731, type: 2}

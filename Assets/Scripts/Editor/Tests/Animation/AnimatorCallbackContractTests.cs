@@ -14,7 +14,7 @@ namespace SoulsLike.Editor.Tests.Animation
     public sealed class AnimatorCallbackContractTests
     {
         private const string CHARACTER_PREFAB_PATH = "Assets/Prefabs/Models/Character/Character.prefab";
-        private const string CONTROLLER_PATH = "Assets/Art/Animation/CharacterGreatSwordAnimator.controller";
+        private const string CONTROLLER_PATH = "Assets/Art/Animation/CharacterBaseAnimator.controller";
 
         [Test]
         public void SupportedPlayerControllerRoutes_UseCharacterGreatSwordAnimatorAndRightHandProfilesOnly()
@@ -30,7 +30,7 @@ namespace SoulsLike.Editor.Tests.Animation
             Assert.That(defaultOverride, Is.Not.Null,
                 "Character default controller must remain an AnimatorOverrideController.");
             Assert.That(defaultOverride.runtimeAnimatorController, Is.EqualTo(controller),
-                "Character default override must use CharacterGreatSwordAnimator as its base.");
+                "Character default override must use CharacterBaseAnimator as its base.");
 
             string[] profileGuids = AssetDatabase.FindAssets("t:AnimationProfile", new[] { "Assets" });
             Assert.That(profileGuids, Is.Not.Empty, "At least one weapon animation profile is required.");
@@ -40,8 +40,11 @@ namespace SoulsLike.Editor.Tests.Animation
                 AnimationProfile profile = AssetDatabase.LoadAssetAtPath<AnimationProfile>(profilePath);
                 Assert.That(profile.Controller, Is.Not.Null,
                     $"Animation profile at {profilePath} requires a right-hand controller.");
-                Assert.That(profile.Controller, Is.EqualTo(controller),
-                    $"Animation profile at {profilePath} must use the supported right-hand controller.");
+                var profileOverride = profile.Controller as AnimatorOverrideController;
+                Assert.That(profileOverride, Is.Not.Null,
+                    $"Animation profile at {profilePath} must use an AnimatorOverrideController.");
+                Assert.That(profileOverride.runtimeAnimatorController, Is.EqualTo(controller),
+                    $"Animation profile at {profilePath} must override CharacterBaseAnimator.");
                 Assert.That(new SerializedObject(profile).FindProperty("<LeftHandController>k__BackingField"),
                     Is.Null, $"Animation profile at {profilePath} must not serialize a left-hand controller route.");
             }

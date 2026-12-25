@@ -38,7 +38,7 @@ namespace SoulsLike.Editor
         private const string GREASE_ICON_PATH = "Assets/Art/Textures/ItemIcons/LightningGreaseIcon.png";
         private const string RUNE_ICON_PATH = "Assets/Art/Textures/ItemIcons/GoldenRuneSmallIcon.png";
         private const string NO_WEAPON_CONTROLLER_PATH = "Assets/Art/Animation/CharacterNoWeaponAnimator.overrideController";
-        private const string WEAPON_CONTROLLER_PATH = "Assets/Art/Animation/CharacterGreatSwordAnimator.controller";
+        private const string WEAPON_CONTROLLER_PATH = "Assets/Art/Animation/CharacterGreatSwordAnimator.overrideController";
         private const string ADDRESSABLE_PACKED_BUILD_PATH =
             "Assets/AddressableAssetsData/DataBuilders/BuildScriptPackedMode.asset";
 

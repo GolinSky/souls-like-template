@@ -31,7 +31,7 @@ namespace SoulsLike.Editor.Tests.Animation
             Assert.That(animCompProp.objectReferenceValue, Is.TypeOf<AnimatorComponent>());
         }
 
-        [TestCase("Assets/Art/Animation/CharacterGreatSwordAnimator.controller")]
+        [TestCase("Assets/Art/Animation/CharacterBaseAnimator.controller")]
         [TestCase("Assets/Art/Animation/Enemy/ErikaGreatSwordEnemy.controller")]
         public void Controller_ContainsRequiredLadderParameters(string controllerPath)
         {
@@ -61,7 +61,7 @@ namespace SoulsLike.Editor.Tests.Animation
             }
         }
 
-        [TestCase("Assets/Art/Animation/CharacterGreatSwordAnimator.controller")]
+        [TestCase("Assets/Art/Animation/CharacterBaseAnimator.controller")]
         [TestCase("Assets/Art/Animation/Enemy/ErikaGreatSwordEnemy.controller")]
         public void Controller_LadderLayer_ContainsTransitions(string controllerPath)
         {

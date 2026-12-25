@@ -91,6 +91,9 @@ namespace SoulsLike.Services.VContainer
             builder.Register<CharacterHealthData>(Lifetime.Singleton).As<IHealthData>();
             builder.Register<HealthModel>(Lifetime.Singleton).AsSelf();
             builder.RegisterComponentInHierarchy<HealthComponent>().UnderTransform(actorRoot).AsSelf().AsImplementedInterfaces();
+            CombatDefenseComponent defense = actorRoot.GetComponentInChildren<CombatDefenseComponent>();
+            builder.RegisterInstance(defense.Data).AsSelf();
+            builder.Register<CombatDefenseModel>(Lifetime.Singleton).AsSelf();
             builder.RegisterComponentInHierarchy<CombatDefenseComponent>().UnderTransform(actorRoot).AsSelf().AsImplementedInterfaces();
             builder.RegisterComponentInHierarchy<LadderClimber>().UnderTransform(actorRoot).AsSelf().AsImplementedInterfaces();
 

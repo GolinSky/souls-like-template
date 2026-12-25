@@ -7,8 +7,9 @@ namespace Prospector.Utility.Timer
         private float _delay;
         private float _endTime;
         private bool _isRunning;
+        private readonly System.Func<float> _currentTime;
         
-        private float CurrentTime => Time.time;
+        private float CurrentTime => _currentTime();
         
         public bool IsRunning => _isRunning;
         
@@ -16,9 +17,14 @@ namespace Prospector.Utility.Timer
         
         public float TimeLeft => _isRunning ? Mathf.Max(0f, _endTime - CurrentTime) : 0f;
 
-        public Timer(float delay)
+        public Timer(float delay) : this(delay, () => Time.time)
+        {
+        }
+
+        public Timer(float delay, System.Func<float> currentTime)
         {
             _delay = delay;
+            _currentTime = currentTime;
             _isRunning = false;
         }
 

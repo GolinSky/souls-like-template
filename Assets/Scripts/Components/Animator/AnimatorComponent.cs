@@ -7,6 +7,7 @@ using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Items;
 using UnityEngine;
+using static SoulsLike.Entities.Character.Components.CharacterAnimatorParameters;
 
 namespace SoulsLike.Entities.Character.Components
 {
@@ -17,78 +18,6 @@ namespace SoulsLike.Entities.Character.Components
         Animations.IObserver<AnimatorStateMachineDto>,
         ILadderAnimator
     {
-        //todo: move to another class holder or create partial class for holding all animator params and layers
-        private static readonly int AnimIdHorizontal = Animator.StringToHash("Horizontal");
-        private static readonly int AnimIdVertical = Animator.StringToHash("Vertical");
-        private static readonly int AnimIdGrounded = Animator.StringToHash("Grounded");
-        private static readonly int AnimIdVerticalVelocity = Animator.StringToHash("VerticalVelocity");
-        private static readonly int AnimIdLandingType = Animator.StringToHash("LandingType");
-        private static readonly int AnimIdJump = Animator.StringToHash("Jump");
-        private static readonly int AnimIdRoll = Animator.StringToHash("Roll");
-        private static readonly int SprintRollInterruptTrigger = Animator.StringToHash("SprintRollInterrupt");
-        private static readonly int AnimIdBackStep = Animator.StringToHash("BackStep");
-        private static readonly int AnimIdRollHorizontal = Animator.StringToHash("RollHorizontal");
-        private static readonly int AnimIdRollVertical = Animator.StringToHash("RollVertical");
-        private static readonly int AnimIdCrouch = Animator.StringToHash("Crouch");
-        private static readonly int AnimIdTurn = Animator.StringToHash("Turn");
-        private static readonly int AnimIdMoving = Animator.StringToHash("Moving");
-        private static readonly int AnimIdSpeed = Animator.StringToHash("Speed");
-        private static readonly int AnimIdLockOn = Animator.StringToHash("LockOn");
-        private static readonly int SpawnTrigger = Animator.StringToHash("Spawn");
-        private static readonly int HitFrontTrigger = Animator.StringToHash("HitFront");
-        private static readonly int HitBackTrigger = Animator.StringToHash("HitBack");
-        private static readonly int HitLeftTrigger = Animator.StringToHash("HitLeft");
-        private static readonly int HitRightTrigger = Animator.StringToHash("HitRight");
-        private static readonly int BlockedTrigger = Animator.StringToHash("Blocked");
-        private static readonly int GuardBrokenTrigger = Animator.StringToHash("GuardBroken");
-        private static readonly int ParriedTrigger = Animator.StringToHash("Parried");
-        private static readonly int PoiseStaggeredTrigger = Animator.StringToHash("PoiseStaggered");
-        private static readonly int StanceBrokenTrigger = Animator.StringToHash("StanceBroken");
-        private static readonly int DeathTrigger = Animator.StringToHash("Death");
-        private static readonly int LightAttackTrigger = Animator.StringToHash("LightAttack");
-        private static readonly int LightAttackAltTrigger = Animator.StringToHash("LightAttackAlt");
-        private static readonly int HeavyAttackTrigger = Animator.StringToHash("HeavyAttack");
-        private static readonly int HeavyAttackAltTrigger = Animator.StringToHash("ChargedHeavyAttack");
-        private static readonly int ChargedSpeedParameter = Animator.StringToHash("ChargedSpeed");
-        private static readonly int RollAttackTrigger = Animator.StringToHash("RollAttack");
-        private static readonly int BackStepAttackTrigger = Animator.StringToHash("BackStepAttack");
-        private static readonly int RunAttackTrigger = Animator.StringToHash("RunAttack");
-        private static readonly int SpecialAttackTrigger = Animator.StringToHash("SpecialAttack");
-        private static readonly int ParryTrigger = Animator.StringToHash("Parry");
-        private static readonly int LeftLightAttackTrigger = Animator.StringToHash("LeftLightAttack");
-        private static readonly int LeftLightAttackAltTrigger = Animator.StringToHash("LeftLightAttackAlt");
-        private static readonly int WeaponBlockParameter = Animator.StringToHash("WeaponBlock");
-        private static readonly int ShieldBlockParameter = Animator.StringToHash("ShieldBlock");
-        private static readonly int EquipmentSwapOutTrigger = Animator.StringToHash("EquipmentSwapOut");
-        private static readonly int EquipmentSwapInTrigger = Animator.StringToHash("EquipmentSwapIn");
-        private static readonly int LeftEquipmentSwapOutTrigger = Animator.StringToHash("LeftEquipmentSwapOut");
-        private static readonly int LeftEquipmentSwapInTrigger = Animator.StringToHash("LeftEquipmentSwapIn");
-        private static readonly int GraceUnblockTrigger = Animator.StringToHash("GraceUnblock");
-        private static readonly int GraceRestStartTrigger = Animator.StringToHash("GraceRestStart");
-        private static readonly int GraceRestEndTrigger = Animator.StringToHash("GraceRestEnd");
-        private static readonly int CriticalAttackTrigger = Animator.StringToHash("CriticalAttack");
-        private static readonly int ItemDrinkTrigger = Animator.StringToHash("ItemDrink");
-        private static readonly int ItemDrinkEmptyTrigger = Animator.StringToHash("ItemDrinkEmpty");
-        private static readonly int AnimIdIsOnLadder = Animator.StringToHash("IsOnLadder");
-        private static readonly int AnimIdLadderClimbSpeed = Animator.StringToHash("LadderClimbSpeed");
-        private static readonly int AnimIdLadderSlide = Animator.StringToHash("LadderSlide");
-        private static readonly int LadderIdleTrigger = Animator.StringToHash("LadderIdle");
-        private static readonly int LadderEnterBottomTrigger = Animator.StringToHash("LadderEnterBottom");
-        private static readonly int LadderEnterTopTrigger = Animator.StringToHash("LadderEnterTop");
-        private static readonly int LadderExitBottomTrigger = Animator.StringToHash("LadderExitBottom");
-        private static readonly int LadderExitTopTrigger = Animator.StringToHash("LadderExitTop");
-        private static readonly int LadderPunchTrigger = Animator.StringToHash("LadderPunch");
-        private static readonly int LadderKickTrigger = Animator.StringToHash("LadderKick");
-        private static readonly int LadderDrinkTrigger = Animator.StringToHash("LadderDrink");
-        private static readonly int LadderUnlockTrigger = Animator.StringToHash("LadderUnlock");
-        private static readonly int FreeLocomotionState = Animator.StringToHash("FreeLocomotion");
-        private static readonly int GraceRestIdleState = Animator.StringToHash("GraceRestIdle");
-        private const string ONE_HANDED_LAYER = "OneHandedLayer";
-        private const string TWO_HANDED_LAYER = "TwoHandedLayer";
-        private const string UPPER_BODY_ACTIONS_LAYER = "UpperBodyActions";
-        private const string FULL_BODY_ACTIONS_LAYER = "FullBodyActions";
-        private const string LADDER_LAYER = "Ladder";
-        
         [SerializeField] private Animator animator;
         [SerializeField] private AnimatorStateMachineReceiver stateMachineReceiver;
      
@@ -119,8 +48,6 @@ namespace SoulsLike.Entities.Character.Components
         private bool _isDeathAnimationPlaying;
         private bool _modelGrounded;
         private bool _groundedOverrideActive;
-
-        private Animator Animator => animator;//todo: with current code features we have - we have populated getter for now reason
 
         //todo: passing Character as impl is low coupling rule violation
         //todo: passing MovementComponent - make this component not modular by adding dependencies of MovementComponent
@@ -204,9 +131,9 @@ namespace SoulsLike.Entities.Character.Components
                 GetRequiredLayerIndex(UPPER_BODY_ACTIONS_LAYER));
             bool isMoving = animator.GetBool(AnimIdMoving);
             animator.runtimeAnimatorController = targetController;
+            stateMachineReceiver.InitializeStateMachines();
             SetGrounded(_modelGrounded);
             animator.SetBool(AnimIdMoving, isMoving);
-            stateMachineReceiver.InitializeStateMachines();//todo: make initialize operation must go first before set state to animator
             SetHandMode(_targetHandMode);
             SetActionLayerWeights(upperBodyActionsLayerWeight);
         }
@@ -214,17 +141,19 @@ namespace SoulsLike.Entities.Character.Components
         public void ResetAnimationProfile()
         {
             _supportsLeftHandAttacks = false;//todo: why we have this boolean flag - we can not equip weapon in left hand. if it is not about attacking with weapon - rename it 
-            if (animator.runtimeAnimatorController == _defaultController) //todo: this is intended behaviour?
+            // No profile restores the original prefab controller.
+            if (animator.runtimeAnimatorController == _defaultController)
             {
+                // The default controller is already active, so preserve live state.
                 return;
             }
             
             float upperBodyLayerWeight = animator.GetLayerWeight(GetRequiredLayerIndex(UPPER_BODY_ACTIONS_LAYER));
             bool isMoving = animator.GetBool(AnimIdMoving);
-            animator.runtimeAnimatorController = _defaultController;//todo: find out why we reset to default controller
+            animator.runtimeAnimatorController = _defaultController;
+            stateMachineReceiver.InitializeStateMachines();
             SetGrounded(_modelGrounded);
             animator.SetBool(AnimIdMoving, isMoving);
-            stateMachineReceiver.InitializeStateMachines();
             SetHandMode(_targetHandMode);
             SetActionLayerWeights(upperBodyLayerWeight);
         }
@@ -266,23 +195,6 @@ namespace SoulsLike.Entities.Character.Components
 
             BeginRootMotionAction();
             animator.SetTrigger(triggerHash);
-        }
-
-        //todo: move this static method to ext or static utilities.  
-        private static int GetRightAttackTrigger(AttackType attackType)
-        {
-            return attackType switch
-            {
-                AttackType.LightAttack => LightAttackTrigger,
-                AttackType.LightAttackAlt => LightAttackAltTrigger,
-                AttackType.RollingLightAttack => RollAttackTrigger,
-                AttackType.SprintingAttack => RunAttackTrigger,
-                AttackType.HeavyAttack => HeavyAttackTrigger,
-                AttackType.HeavyAttackAlt => HeavyAttackAltTrigger,
-                AttackType.SpecialAttack => SpecialAttackTrigger,
-                AttackType.BackStepAttack => BackStepAttackTrigger,
-                _ => throw new ArgumentOutOfRangeException(nameof(attackType), attackType, null)
-            };
         }
 
         //todo: remove this
@@ -593,9 +505,9 @@ namespace SoulsLike.Entities.Character.Components
 
         public void CopyStateFrom(AnimatorComponent source)
         {
-            if (source.Animator != null && this.Animator != null)
+            if (source.animator != null && animator != null)
             {
-                CopyAnimatorValues(source.Animator, this.Animator);
+                CopyAnimatorValues(source.animator, animator);
             }
         }
 

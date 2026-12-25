@@ -11,7 +11,7 @@ namespace SoulsLike.Editor.Tests.Animation
 {
     public sealed class CharacterArrivalAnimationContractTests
     {
-        private const string CONTROLLER_PATH = "Assets/Art/Animation/CharacterGreatSwordAnimator.controller";
+        private const string CONTROLLER_PATH = "Assets/Art/Animation/CharacterBaseAnimator.controller";
         private const string ONE_HANDED_LAYER = "OneHandedLayer";
         private const string TWO_HANDED_LAYER = "TwoHandedLayer";
 

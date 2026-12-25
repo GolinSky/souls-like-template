@@ -19,7 +19,6 @@ namespace SoulsLike.Editor.Tests.Animation
     public sealed class CharacterArrivalTests
     {
         private const string CHARACTER_PREFAB_PATH = "Assets/Prefabs/Models/Character/Character.prefab";
-        private const string CHARACTER_DATA_PATH = "Assets/Settings/Data/CharacterData.asset";
         private const string HEALTH_DATA_PATH = "Assets/Settings/Data/HealthData.asset";
         private const string MOVEMENT_DATA_PATH = "Assets/Settings/Player/MovementData.asset";
         private const string ITEM_DATABASE_PATH = "Assets/Settings/Items/ItemDatabase.asset";
@@ -108,13 +107,12 @@ namespace SoulsLike.Editor.Tests.Animation
             ItemCatalog itemCatalog = CreateItemCatalog();
             movement.Model = new MovementModel(AssetDatabase.LoadAssetAtPath<MovementData>(MOVEMENT_DATA_PATH));
             health.Model = new HealthModel(AssetDatabase.LoadAssetAtPath<HealthData>(HEALTH_DATA_PATH));
+            combatDefense.Model = new CombatDefenseModel(combatDefense.Data);
             equipment.Model = new EquipmentModel();
             attack.InjectDependencies(itemCatalog);
             presentation.InjectDependencies(itemCatalog);
             SetPrivateField(character, "_attackComponent", attack);
             SetPrivateField(character, "_itemCatalog", itemCatalog);
-            SetPrivateField(character, "_characterData",
-                AssetDatabase.LoadAssetAtPath<CharacterData>(CHARACTER_DATA_PATH));
             SetPrivateField(character, "_combatDefense", combatDefense);
             SetPrivateField(character, "_criticalAttackController", criticalAttack);
             var actionStateMachine = new CharacterActionStateMachine();

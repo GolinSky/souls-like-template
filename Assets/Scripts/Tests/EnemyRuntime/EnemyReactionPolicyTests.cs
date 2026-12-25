@@ -38,10 +38,19 @@ namespace SoulsLike.Tests.EnemyRuntime
         {
             Type defenseType = GetRequiredType(
                 "SoulsLike.Entities.Combat.CombatDefenseComponent");
+            Type defenseDataType = GetRequiredType(
+                "SoulsLike.Entities.Combat.CombatDefenseData");
+            Type defenseModelType = GetRequiredType(
+                "SoulsLike.Entities.Combat.CombatDefenseModel");
             var gameObject = new GameObject("Defense");
+            ScriptableObject defenseData = ScriptableObject.CreateInstance(defenseDataType);
             try
             {
                 Component defense = gameObject.AddComponent(defenseType);
+                object defenseModel = Activator.CreateInstance(
+                    defenseModelType,
+                    new object[] { defenseData });
+                defenseType.GetProperty("Model").SetValue(defense, defenseModel);
                 defenseType.GetMethod("SetHyperArmor").Invoke(
                     defense,
                     new object[] { true, 0f, false });
@@ -55,6 +64,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             finally
             {
                 UnityEngine.Object.DestroyImmediate(gameObject);
+                UnityEngine.Object.DestroyImmediate(defenseData);
             }
         }
 

@@ -14,6 +14,7 @@ using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Entities.Elevator;
+using SoulsLike.Extensions;
 using SoulsLike.Items;
 using SoulsLike.Services;
 using UnityEngine;
@@ -57,13 +58,11 @@ namespace SoulsLike.Entities.Character
         
         private PlayerMeleeCombatRelay _meleeCombatRelay;
         private CriticalAttackController _criticalAttackController;
-        private CharacterData _characterData;//todo: declared but not used . why
         private CharacterAttributeStats _attributes;
         private InventoryEntryId _activeItemEntryId;
         private ConsumableDefinition _activeConsumable;
         private GracePhase _gracePhase;
         private MovementLockReason _movementLockReasons;
-        private ItemId _activeItemId;//todo: declared but not used . why
         private int _heldCurrency;
         private bool _isDeathAnimationPlaying;
         private bool _isItemUseInProgress;
@@ -98,36 +97,34 @@ namespace SoulsLike.Entities.Character
         public void Configure(
             IEntityLocator entityLocator,
             ICombatStateNotifier combatStateNotifier,
-            CriticalAttackController criticalAttackController,
             CharacterActionStateMachine actionStateMachine,
             CharacterActionCoordinator actionCoordinator,
             ItemCatalog itemCatalog,
             CharacterData characterData,
             EquipmentPresentation presentation,
-            PlayerMeleeCombatRelay meleeCombatRelay,
             AttackComponent attackComponent,
-            CombatDefenseComponent combatDefense)
+            CombatDefenseComponent combatDefense,
+            CriticalAttackController criticalAttackController,
+            PlayerMeleeCombatRelay meleeCombatRelay)
         {
-            //todo: make clean order - categorise diff classes by type/base types 
-            _attackComponent = attackComponent;
-            equipmentPresentation = presentation;
-            _itemCatalog = itemCatalog;
             _entityLocator = entityLocator;
             _combatStateNotifier = combatStateNotifier;
-            _characterData = characterData;
-            _combatDefense = combatDefense;
-            _meleeCombatRelay = meleeCombatRelay;
-            _criticalAttackController = criticalAttackController;
             _actionStateMachine = actionStateMachine;
             _actionCoordinator = actionCoordinator;
+            _itemCatalog = itemCatalog;
             _attributes = characterData.Attributes;
             _heldCurrency = characterData.StartingCurrency;
+            equipmentPresentation = presentation;
+            _attackComponent = attackComponent;
+            _combatDefense = combatDefense;
+            _criticalAttackController = criticalAttackController;
+            _meleeCombatRelay = meleeCombatRelay;
             animatorComponent.ConfigureCharacter(this, movementComponent);
         }
 
         public void StageSpawn(Vector3? spawnPosition)
         {
-            //todo: if nullable spawnPosition has not value - what we do? do we have another entry point for setting position ?
+            // A null position preserves the prefab world position from factory Instantiate(..., true).
             if (spawnPosition.HasValue)
             {
                 transform.position = spawnPosition.Value;
@@ -144,7 +141,8 @@ namespace SoulsLike.Entities.Character
             animatorComponent.SetHandMode(equipmentComponent.Model.ActiveHandMode);
             ApplyEquipmentLoadout(equipmentComponent.BuildLoadout());
             ApplyMovementPresentation();
-            SetInputBlocked(true);//todo: not clear that we need to play entry animation or we sit on grace  - that is why we block input - no linear connections 
+            // Gate input until the selected world-spawn animation or grace arrival completes.
+            SetInputBlocked(true);
         }
         
         public void Dispose()
@@ -172,7 +170,7 @@ namespace SoulsLike.Entities.Character
         
         public void Tick(in CharacterInput input)
         {
-            float now = Time.time;//todo: not informative variable name
+            float currentTime = Time.time;
             _attackComponent.SetStrongAttackHeld(input.StrongAttackHeld);
             if (!input.StrongAttackHeld)
             {
@@ -182,7 +180,7 @@ namespace SoulsLike.Entities.Character
             if (ladderClimber.IsBusy)
             {
                 ladderClimber.TickPlayer(input, Time.deltaTime);
-                _combatDefense.SetBlocking(false);
+                _combatDefense.SetBlockRequested(false);
                 healthComponent.TickStaminaRecovery(Time.deltaTime, false);
                 return;
             }
@@ -195,7 +193,7 @@ namespace SoulsLike.Entities.Character
                 && !_combatDefense.IsInHitReaction
                 && !_combatDefense.IsParryStunned
                 && !_combatDefense.IsInCriticalState);
-            _actionCoordinator.Process(input, now, this);
+            _actionCoordinator.Process(input, currentTime, this);
             ApplyActionStateMachineRequests();
             EquipmentLoadout loadout = equipmentComponent.BuildLoadout();
             bool blockRequested = input.GuardHeld
@@ -224,7 +222,7 @@ namespace SoulsLike.Entities.Character
                     movementModel.CombatSprintStaminaStartThreshold);
             movementComponent.SetMovementBlocked(_movementLockReasons != MovementLockReason.None);
             movementComponent.Move(
-                ToUnityVector2(input.MoveInput),
+                input.MoveInput.ToUnityVector2(),
                 input.CameraYaw,
                 input.SprintHeld && sprintAllowed,
                 input.CrouchHeld);
@@ -245,7 +243,7 @@ namespace SoulsLike.Entities.Character
 
             animatorComponent.SetShieldBlock(shieldBlock);
             animatorComponent.SetWeaponBlock(weaponBlock);
-            _combatDefense.SetBlocking(shieldBlock || weaponBlock);
+            _combatDefense.SetBlockRequested(shieldBlock || weaponBlock);
             _combatDefense.TickRecovery(Time.deltaTime);
             healthComponent.TickStaminaRecovery(Time.deltaTime, shieldBlock || weaponBlock);
             ApplyMovementPresentation();
@@ -263,7 +261,7 @@ namespace SoulsLike.Entities.Character
         public void CompleteDeathAnimation()
         {
             _isDeathAnimationPlaying = false;
-            _combatDefense.SetBlocking(false);
+            _combatDefense.SetBlockRequested(false);
             _combatDefense.SetHitReaction(false);
             _combatDefense.SetParryStunned(false);
             _actionStateMachine.Clear();
@@ -416,7 +414,7 @@ namespace SoulsLike.Entities.Character
             AttackResolution resolution = _attackComponent.ResolveAttack(action);
             animatorComponent.SetChargedAttackSpeed(resolution.ChargedSpeed);
             movementComponent.FaceInputDirection(
-                ToUnityVector2(action.MoveInput),
+                action.MoveInput.ToUnityVector2(),
                 action.CameraYaw);
             animatorComponent.PlayAttack(
                 resolution.AttackType,
@@ -442,7 +440,7 @@ namespace SoulsLike.Entities.Character
             }
 
             if (!movementComponent.TryStartRoll(
-                    ToUnityVector2(action.MoveInput),
+                    action.MoveInput.ToUnityVector2(),
                     action.CameraYaw,
                     true,
                     canInterrupt))
@@ -725,7 +723,7 @@ namespace SoulsLike.Entities.Character
             equipmentComponent.CancelSwap();
             _meleeCombatRelay.Cancel();
             _actionStateMachine.Clear();
-            _combatDefense.SetBlocking(false);
+            _combatDefense.SetBlockRequested(false);
             _combatDefense.SetHitReaction(false);
             _combatDefense.SetParryStunned(false);
             healthComponent.SetRecoveryInvulnerable(false);
@@ -886,7 +884,6 @@ namespace SoulsLike.Entities.Character
                 _isItemUseInProgress = true;
                 _hasItemUseProgressFired = false;
                 _activeItemEntryId = quickItem.Entry.EntryId;
-                _activeItemId = quickItem.ItemId;
                 _activeConsumable = consumable;
 
                 equipmentPresentation.SetArmamentVisible(EquipmentSlotGroup.RightHandArmament, false);
@@ -956,12 +953,6 @@ namespace SoulsLike.Entities.Character
                 : loadout.EffectiveRight == null && !leftWeaponId.HasValue
                     ? ItemId.Fist
                     : null;
-        }
-
-        //todo: move to ext class - this is utility operation. add ext method for unity vector
-        private static Vector2 ToUnityVector2(System.Numerics.Vector2 value)
-        {
-            return new Vector2(value.X, value.Y);
         }
 
         public CharacterActionExecution Execute(in CharacterAction action)

@@ -6,5 +6,10 @@
         {
             return new Timer(delay);
         }
+
+        public static ITimer ConstructTimer(float delay, System.Func<float> currentTime)
+        {
+            return new Timer(delay, currentTime);
+        }
     }
 }

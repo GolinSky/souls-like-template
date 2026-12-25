@@ -45,6 +45,9 @@ namespace SoulsLike.Services.VContainer
             // Health and presentation.
             builder.Register<HealthModel>(Lifetime.Singleton).AsSelf();
             builder.RegisterComponentInHierarchy<HealthComponent>().UnderTransform(transform).AsSelf().AsImplementedInterfaces();
+            CombatDefenseComponent defense = GetComponentInChildren<CombatDefenseComponent>();
+            builder.RegisterInstance(defense.Data).AsSelf();
+            builder.Register<CombatDefenseModel>(Lifetime.Singleton).AsSelf();
             builder.RegisterComponentInHierarchy<CombatDefenseComponent>().UnderTransform(transform).AsSelf().AsImplementedInterfaces();
             builder.RegisterComponentInHierarchy<VisibilityComponent>().UnderTransform(transform).AsSelf().AsImplementedInterfaces();
             builder.RegisterComponentInHierarchy<EnemyHealthUiComponent>().UnderTransform(transform).AsSelf().AsImplementedInterfaces();

@@ -1049,14 +1049,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b503c431d9c971b4591a293add47587b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoulsLike.Entities.Combat.CombatDefenseComponent
-  guardAngle: 120
-  guardBreakDurationSeconds: 1.5
-  maxPoise: 100
-  poiseRecoveryPerSecond: 25
-  poiseRecoveryDelaySeconds: 1
-  maxStance: 100
-  stanceRecoveryPerSecond: 10
-  criticalOpportunityDurationSeconds: 2
+  data: {fileID: 11400000, guid: 4ed2197435cef8640ad9b28600e1fc87, type: 2}
 --- !u!114 &7159643812481444141
 MonoBehaviour:
   m_ObjectHideFlags: 0

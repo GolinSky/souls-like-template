@@ -58,17 +58,24 @@ namespace SoulsLike.Tests.EnemyRuntime
             Type executorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyActionExecutor");
             Type healthType = GetRequiredType("SoulsLike.Entities.Character.Components.Health.HealthComponent");
             Type defenseType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseComponent");
+            Type defenseDataType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseData");
+            Type defenseModelType = GetRequiredType("SoulsLike.Entities.Combat.CombatDefenseModel");
             Type motorType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyNavigationMotor");
             Type navMeshAgentType = GetRequiredType("UnityEngine.AI.NavMeshAgent");
             Type modeType = GetRequiredType("SoulsLike.Entities.Enemy.EnemyExecutionMode");
 
             var gameObject = new GameObject("ExecutorTest");
             var healthGo = new GameObject("HealthGo");
+            ScriptableObject defenseData = ScriptableObject.CreateInstance(defenseDataType);
             try
             {
                 Component executor = gameObject.AddComponent(executorType);
                 Component health = healthGo.AddComponent(healthType);
                 Component defense = gameObject.AddComponent(defenseType);
+                object defenseModel = Activator.CreateInstance(
+                    defenseModelType,
+                    new object[] { defenseData });
+                defenseType.GetProperty("Model").SetValue(defense, defenseModel);
                 Component navMeshAgent = gameObject.AddComponent(navMeshAgentType);
                 CharacterController characterController = gameObject.AddComponent<CharacterController>();
                 Component motor = gameObject.AddComponent(motorType);
@@ -112,6 +119,7 @@ namespace SoulsLike.Tests.EnemyRuntime
             {
                 UnityEngine.Object.DestroyImmediate(gameObject);
                 UnityEngine.Object.DestroyImmediate(healthGo);
+                UnityEngine.Object.DestroyImmediate(defenseData);
             }
         }
 

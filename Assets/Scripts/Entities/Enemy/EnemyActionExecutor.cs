@@ -766,8 +766,6 @@ namespace SoulsLike.Entities.Enemy
                 _ => DefenderReaction.None
             };
 
-        private enum DefenderReaction { None, Authored, Forced }//todo: why enum declaration is placed in the middle of the class???
-
         private static int GetHitTrigger(in MeleeHitResult result)
         {
             return result.Type switch
@@ -788,5 +786,7 @@ namespace SoulsLike.Entities.Enemy
                 }
             };
         }
+
+        private enum DefenderReaction { None, Authored, Forced }
     }
 }
