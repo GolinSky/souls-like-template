@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Gameplay.Characters
 {
     [Serializable]
     public struct CharacterAttributeStats

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Services.PlayerSession
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Provides local camera and control state without exposing Character internals.</summary>
     public readonly struct PlayerSessionSnapshot

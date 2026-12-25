@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Provides one actor frame of resolved movement and actions.</summary>
     public readonly struct CharacterInput

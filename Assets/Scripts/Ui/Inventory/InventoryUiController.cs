@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
 using SoulsLike.Services;

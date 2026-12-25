@@ -1,7 +1,7 @@
 using UnityEngine;
 using SoulsLike.Core;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Gameplay.Characters
 {
     [CreateAssetMenu(fileName = "CharacterData", menuName = "Data/CharacterData")]
     public sealed class CharacterData : Data

@@ -1,10 +1,9 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using PlayerCharacter = SoulsLike.Entities.Character.Character;
-using SoulsLike.Entities.Character.Runtime;
-using SoulsLike.Entities.Combat;
+using PlayerCharacter = SoulsLike.Gameplay.Characters.Character;
 using SoulsLike.Gameplay.Animation;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;

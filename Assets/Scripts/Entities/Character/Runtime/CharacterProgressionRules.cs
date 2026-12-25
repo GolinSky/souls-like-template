@@ -1,6 +1,6 @@
 using System;
 
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Calculates level costs and projected scalar progression without UI dependencies.</summary>
     public static class CharacterProgressionRules

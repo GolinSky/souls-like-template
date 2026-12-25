@@ -87,7 +87,7 @@ namespace SoulsLike.Tests.EnemyRuntime
         public void Executor_ExposesIndexedReportActiveStarted()
         {
             Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
-            Type actionIdType = GetRequiredType("SoulsLike.Entities.Combat.CharacterActionId");
+            Type actionIdType = GetRequiredType("SoulsLike.Gameplay.Characters.CharacterActionId");
 
             MethodInfo singleParamMethod = executorType.GetMethod(
                 "ReportActiveStarted",

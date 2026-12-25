@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.PlayerSession
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Owns the local binding that submits intent to one actor runtime.</summary>
     public interface IPlayerSession

@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Arbitrates input and coordinates action admission with outer execution adapters.</summary>
     public sealed class CharacterActionCoordinator

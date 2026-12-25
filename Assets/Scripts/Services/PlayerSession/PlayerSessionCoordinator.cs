@@ -1,7 +1,5 @@
 using System;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
@@ -10,7 +8,7 @@ using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Input;
 using VContainer.Unity;
 
-namespace SoulsLike.Services.PlayerSession
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Owns local input, targeting, interaction, death, and rest binding for one actor.</summary>
     public sealed class PlayerSessionCoordinator : IPlayerSession, IInitializable, IGameStateObserver, IDisposable

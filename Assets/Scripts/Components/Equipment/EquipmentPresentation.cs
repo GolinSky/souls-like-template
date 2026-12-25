@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using VContainer;
 
 namespace SoulsLike.Gameplay.Equipment

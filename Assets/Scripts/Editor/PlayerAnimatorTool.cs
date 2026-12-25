@@ -1,6 +1,6 @@
-using SoulsLike.Entities.Character;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Characters;
 
 namespace SoulsLike.EditorTools
 {

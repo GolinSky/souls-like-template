@@ -190,7 +190,7 @@ namespace SoulsLike.Tests.EnemyRuntime
                 actionType,
                 action,
                 "actionId",
-                Enum.Parse(GetRequiredType("SoulsLike.Entities.Combat.CharacterActionId"), actionId));
+                Enum.Parse(GetRequiredType("SoulsLike.Gameplay.Characters.CharacterActionId"), actionId));
             Array followUpArray = Array.CreateInstance(actionType, followUps.Length);
             for (int index = 0; index < followUps.Length; index++)
             {

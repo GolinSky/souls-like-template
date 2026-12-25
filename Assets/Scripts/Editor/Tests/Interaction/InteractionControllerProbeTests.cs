@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Layer;

@@ -4,8 +4,8 @@ using System.Reflection;
 using NUnit.Framework;
 using SoulsLike.Composition;
 using SoulsLike.Flow;
-using SoulsLike.Services.PlayerSession;
 using UnityEngine;
+using SoulsLike.Gameplay.Characters;
 using VContainer;
 using VContainer.Unity;
 

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using SoulsLike.Core;
 
-namespace SoulsLike.Entities.Character.Components
+namespace SoulsLike.Gameplay.Characters
 {
     [CreateAssetMenu(fileName = "CharacterAudioData", menuName = "Data/CharacterAudioData")]
     public sealed class CharacterAudioData : Data

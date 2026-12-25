@@ -1,4 +1,4 @@
-using SoulsLike.Entities.Combat;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using UnityEngine;

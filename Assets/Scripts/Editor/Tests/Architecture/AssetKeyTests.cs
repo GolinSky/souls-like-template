@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Mono.Cecil;
 using NUnit.Framework;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Platform.Assets;
 using UnityEditor;
 using UnityEditor.AddressableAssets;

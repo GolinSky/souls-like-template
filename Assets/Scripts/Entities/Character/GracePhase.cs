@@ -1,4 +1,4 @@
-﻿namespace SoulsLike.Entities.Character
+﻿namespace SoulsLike.Gameplay.Characters
 {
     public enum GracePhase
     {

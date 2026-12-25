@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace SoulsLike.Services.PlayerSession
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Captures local physical input after gesture recognition and before action priority.</summary>
     public readonly struct PlayerSessionInput

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using SoulsLike.Composition;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.World;
 using SoulsLike.Services.Fade;
 using UnityEngine;

@@ -1,6 +1,6 @@
 using System;
-using SoulsLike.Entities.Character;
 using UnityEngine;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Platform.Assets;
 using VContainer.Unity;
 

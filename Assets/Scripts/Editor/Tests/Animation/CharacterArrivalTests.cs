@@ -1,8 +1,7 @@
 using System.Reflection;
 using NUnit.Framework;
-using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Gameplay.Animation;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.Movement;

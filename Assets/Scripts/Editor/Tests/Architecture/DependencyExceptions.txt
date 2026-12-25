@@ -1,10 +1,10 @@
 # Known module-direction violations. One edge per line, sorted: From.Type -> To.Type  # rules; from module -> to module
 # The test fails on a violation not listed here and on a stale line. This list only shrinks.
 SoulsLike.Gameplay.Entities.GroundItemCollectionCommand -> SoulsLike.Ui.PlayerHud.PlayerHudUiController  # R3; Gameplay/Entities -> Ui/PlayerHud
-SoulsLike.Entities.Character.Character -> SoulsLike.Flow.CombatState  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Entities.Character.Character -> SoulsLike.Flow.ICombatStateNotifier  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Entities.Character.CharacterActorTick -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Entities.Character.CharacterActorTick -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.Character -> SoulsLike.Flow.CombatState  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.Character -> SoulsLike.Flow.ICombatStateNotifier  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.CharacterActorTick -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.CharacterActorTick -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine
@@ -32,10 +32,10 @@ SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntity 
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntityLocator  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Flow.CoreGameOrchestrator -> SoulsLike.Composition.CharacterFactory  # R2; Flow -> Composition
 SoulsLike.Platform.PreviewRender.IPreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
-SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.ICoreGameOrchestrator  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Character -> Flow
-SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.IGameStateObserver  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.PlayerSessionCoordinator -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.PlayerSessionCoordinator -> SoulsLike.Flow.ICoreGameOrchestrator  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.PlayerSessionCoordinator -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Character -> Flow
+SoulsLike.Gameplay.Characters.PlayerSessionCoordinator -> SoulsLike.Flow.IGameStateObserver  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Platform.PreviewRender.PreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.Scenes.SceneModel -> UnityEngine.SceneManagement.Scene  # R7; Platform/Scenes -> UnityEngine
 SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.ISaveService  # R3; Gameplay/World -> Platform/Save

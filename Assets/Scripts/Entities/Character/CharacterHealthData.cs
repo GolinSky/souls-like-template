@@ -1,6 +1,6 @@
 using SoulsLike.Gameplay.Combat;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Gameplay.Characters
 {
     //TODO: REMOVE THIS USELESS CLASS. USE DECORATOR 
     public sealed class CharacterHealthData : IHealthData

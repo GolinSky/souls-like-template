@@ -1,7 +1,6 @@
 using System;
-using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Combat;
 using SoulsLike.Gameplay.Animation;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Entities;
 using UnityEngine;
 using UnityEngine.Audio;

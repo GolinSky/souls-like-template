@@ -1,7 +1,6 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
-using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Runtime;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Ui.LevelUp;
 
 namespace SoulsLike.Editor.Tests.LevelUp

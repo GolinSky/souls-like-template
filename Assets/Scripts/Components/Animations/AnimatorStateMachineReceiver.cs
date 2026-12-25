@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 
 namespace SoulsLike.Gameplay.Animation
 {

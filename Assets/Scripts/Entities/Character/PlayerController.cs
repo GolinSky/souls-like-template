@@ -1,11 +1,9 @@
-using SoulsLike.Entities.Character.Input;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services.PlayerSession;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Feeds local input and camera updates through the player-session boundary.</summary>
     public sealed class PlayerController : ITickable, ILateTickable, IInitializable

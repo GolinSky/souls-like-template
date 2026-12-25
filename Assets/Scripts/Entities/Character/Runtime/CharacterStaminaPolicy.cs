@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Owns pure stamina admission and attack-cost calculations while adapters retain storage.</summary>
     public static class CharacterStaminaPolicy

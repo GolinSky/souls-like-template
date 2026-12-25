@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Describes one semantic action without Unity dependencies.</summary>
     public readonly struct CharacterAction

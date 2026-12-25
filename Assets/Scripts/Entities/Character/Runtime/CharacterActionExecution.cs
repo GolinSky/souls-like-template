@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Reports the physical result and state started by one action execution.</summary>
     public readonly struct CharacterActionExecution

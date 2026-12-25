@@ -1,6 +1,6 @@
 using NUnit.Framework;
 using System.Numerics;
-using SoulsLike.Entities.Character.Runtime;
+using SoulsLike.Gameplay.Characters;
 
 namespace SoulsLike.Tests.CharacterRuntime
 {

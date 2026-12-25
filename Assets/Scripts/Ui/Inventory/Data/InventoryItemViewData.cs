@@ -1,5 +1,5 @@
 using System;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Equipment;
 using UnityEngine;
 

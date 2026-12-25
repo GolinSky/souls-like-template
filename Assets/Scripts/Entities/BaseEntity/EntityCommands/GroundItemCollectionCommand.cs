@@ -1,6 +1,6 @@
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.PlayerHud;
-using PlayerCharacter = SoulsLike.Entities.Character.Character;
+using PlayerCharacter = SoulsLike.Gameplay.Characters.Character;
 
 namespace SoulsLike.Gameplay.Entities
 {

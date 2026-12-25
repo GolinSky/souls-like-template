@@ -1,9 +1,8 @@
 #if UNITY_EDITOR
 using System;
 using NUnit.Framework;
-using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components;
 using SoulsLike.Gameplay.Animation;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Equipment;

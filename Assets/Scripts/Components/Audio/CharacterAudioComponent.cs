@@ -5,7 +5,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Audio;
 using VContainer;
 
-namespace SoulsLike.Entities.Character.Components
+namespace SoulsLike.Gameplay.Characters
 {
     public sealed class CharacterAudioComponent : BaseComponent, IObserver<IAudioSettingsData>
     {

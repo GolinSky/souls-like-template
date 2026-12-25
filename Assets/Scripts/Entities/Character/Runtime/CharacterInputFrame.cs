@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Represents raw local-control intent before action arbitration.</summary>
     public readonly struct CharacterInputFrame

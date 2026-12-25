@@ -1,9 +1,8 @@
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services.PlayerSession;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Character.Input
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Recognizes local input gestures before the session applies action priority.</summary>
     public sealed class PlayerInputReader

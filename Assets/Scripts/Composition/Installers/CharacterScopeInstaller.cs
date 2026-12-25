@@ -1,9 +1,6 @@
 using SoulsLike;
-using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Input;
-using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Gameplay.Animation;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
@@ -18,7 +15,6 @@ using SoulsLike.Ui.LockOn;
 using SoulsLike.Ui.PauseNavigation;
 using SoulsLike.Ui.PlayerHud;
 using SoulsLike.Ui.Status;
-using SoulsLike.Services.PlayerSession;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;

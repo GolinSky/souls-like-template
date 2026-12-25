@@ -1,9 +1,8 @@
-using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Combat;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Consumes one submitted frame and ticks the actor after local input has updated.</summary>
     public sealed class CharacterActorTick : IPostTickable

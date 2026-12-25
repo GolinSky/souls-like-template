@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Entities;
 using UnityEngine;
 using VContainer;

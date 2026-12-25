@@ -1,6 +1,6 @@
 using System;
 
-namespace SoulsLike.Entities.Character.Runtime
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Owns action admission, queue windows, and the single buffered action.</summary>
     public sealed class CharacterActionStateMachine

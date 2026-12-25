@@ -1,6 +1,6 @@
 {
   "name": "SoulsLike.Character.Runtime",
-  "rootNamespace": "SoulsLike.Entities.Character.Runtime",
+  "rootNamespace": "SoulsLike.Gameplay.Characters",
   "references": [],
   "includePlatforms": [],
   "excludePlatforms": [],

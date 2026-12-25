@@ -2,8 +2,6 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Core;
-using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Combat;
@@ -15,7 +13,7 @@ using SoulsLike.Gameplay.World;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Character
+namespace SoulsLike.Gameplay.Characters
 {
     /// <summary>Coordinates Unity-facing character components while runtime rules stay in plain C# services.</summary>
     public sealed class Character : MonoBehaviour, IInitializable, IDisposable, IPlatformRiderMotor, ICharacterActionExecutor
