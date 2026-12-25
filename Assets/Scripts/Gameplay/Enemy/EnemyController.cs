@@ -31,6 +31,7 @@ namespace SoulsLike.Gameplay.Enemy
         private readonly ICombatStateNotifier _combatStateNotifier;
         private readonly LadderClimber _ladderClimber;
         private readonly IEntityLocator _entityLocator;
+        private readonly IGameplayClock _clock;
 
         private GameState _gameState;
         private float _nextDecisionTime;
@@ -55,7 +56,8 @@ namespace SoulsLike.Gameplay.Enemy
             IGameStateNotifier gameStateNotifier,
             ICombatStateNotifier combatStateNotifier,
             LadderClimber ladderClimber,
-            IEntityLocator entityLocator)
+            IEntityLocator entityLocator,
+            IGameplayClock clock)
         {
             _actor = actor;
             _motor = motor;
@@ -73,6 +75,7 @@ namespace SoulsLike.Gameplay.Enemy
             _combatStateNotifier = combatStateNotifier;
             _ladderClimber = ladderClimber;
             _entityLocator = entityLocator;
+            _clock = clock;
         }
 
         public EnemyGoal Goal { get; private set; }
@@ -153,14 +156,14 @@ namespace SoulsLike.Gameplay.Enemy
 
             if (Goal == EnemyGoal.Dormant)
             {
-                TickDormant(Time.time);
+                TickDormant(_clock.Now);
                 return;
             }
 
             float deltaTime = Time.deltaTime;
             if (_ladderClimber.IsBusy)
             {
-                if (_perception.TryGetRecentMemory(Time.time, out EnemyMemory ladderTarget)
+                if (_perception.TryGetRecentMemory(_clock.Now, out EnemyMemory ladderTarget)
                     && ladderTarget.EntityId.HasValue
                     && _entityLocator.TryGetEntity(ladderTarget.EntityId.Value, out IEntity targetEntity)
                     && targetEntity.TryGetComponent(out TargetingCommand targeting))
@@ -178,7 +181,7 @@ namespace SoulsLike.Gameplay.Enemy
                 return;
             }
             _defense.TickRecovery(deltaTime);
-            float now = Time.time;
+            float now = _clock.Now;
             if (_defense.IsInCriticalState
                 || _defense.HasCriticalOpportunity
                 || _defense.IsParryStunned
@@ -498,7 +501,7 @@ namespace SoulsLike.Gameplay.Enemy
 
             if (goal == EnemyGoal.Search)
             {
-                _searchGoal.Enter(Time.time);
+                _searchGoal.Enter(_clock.Now);
             }
         }
 
@@ -541,7 +544,7 @@ namespace SoulsLike.Gameplay.Enemy
                 return;
             }
 
-            float now = Time.time;
+            float now = _clock.Now;
             if (!_perception.RegisterDamageStimulus(
                     damage.SourceEntityId,
                     _actor.BehaviourProfile,

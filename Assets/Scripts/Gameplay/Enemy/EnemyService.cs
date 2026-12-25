@@ -14,6 +14,7 @@ namespace SoulsLike.Gameplay.Enemy
         private readonly List<EnemyActor> _dynamicEnemies = new();
         private IGameStateNotifier _gameStateNotifier;
         private IEnemyFactory _enemyFactory;
+        private IGameplayClock _clock;
         private EnemyGroupCoordinator _dynamicCoordinator;
         private bool _isConstructed;
         private bool _isObserverRegistered;
@@ -24,10 +25,14 @@ namespace SoulsLike.Gameplay.Enemy
         public EnemyCatalog Catalog => catalog;
 
         [Inject]
-        public void Construct(IGameStateNotifier gameStateNotifier, IEnemyFactory enemyFactory)
+        public void Construct(
+            IGameStateNotifier gameStateNotifier,
+            IEnemyFactory enemyFactory,
+            IGameplayClock clock)
         {
             _gameStateNotifier = gameStateNotifier;
             _enemyFactory = enemyFactory;
+            _clock = clock;
             _isConstructed = true;
             DiscoverGroups();
             TryRegisterObserver();
@@ -76,10 +81,10 @@ namespace SoulsLike.Gameplay.Enemy
         {
             foreach (GroupState state in _groups.Values)
             {
-                state.Coordinator.Tick(Time.time);
+                state.Coordinator.Tick(_clock.Now);
             }
 
-            _dynamicCoordinator?.Tick(Time.time);
+            _dynamicCoordinator?.Tick(_clock.Now);
         }
 
         public void OnGameStateChanged(GameState newState)

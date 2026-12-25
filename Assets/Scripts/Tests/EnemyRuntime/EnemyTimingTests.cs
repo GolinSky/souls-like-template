@@ -82,6 +82,13 @@ namespace SoulsLike.Tests.EnemyRuntime
                 combatType.GetField("_executor", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combatGoal, executor);
                 combatType.GetField("_groupCoordinator", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combatGoal, coordinator);
 
+                // This test assembly cannot name the clock contract, so it sets the time of the real clock.
+                const float NOW = 7f;
+                Type clockType = GetRequiredType("SoulsLike.Platform.Scenes.GameplayClock");
+                object clock = FormatterServices.GetUninitializedObject(clockType);
+                clockType.GetField("<Now>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(clock, NOW);
+                combatType.GetField("_clock", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combatGoal, clock);
+
                 FieldInfo postActionField = combatType.GetField("_postActionDecisionUntil", BindingFlags.Instance | BindingFlags.NonPublic);
                 MethodInfo onCompletedMethod = combatType.GetMethod("OnActionCompleted");
 
@@ -98,7 +105,7 @@ namespace SoulsLike.Tests.EnemyRuntime
                     .SetValue(executor, Enum.Parse(modeType, "Locomotion"));
 
                 onCompletedMethod.Invoke(combatGoal, new object[] { null });
-                Assert.That((float)postActionField.GetValue(combatGoal), Is.GreaterThan(0f), "Action chain completion must set post-action delay.");
+                Assert.That((float)postActionField.GetValue(combatGoal), Is.EqualTo(NOW + 0.5f), "Action chain completion must set post-action delay from the gameplay clock.");
             }
             finally
             {

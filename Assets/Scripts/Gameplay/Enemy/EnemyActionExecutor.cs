@@ -1,3 +1,4 @@
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
@@ -50,6 +51,7 @@ namespace SoulsLike.Gameplay.Enemy
         private CombatDefenseComponent _defense;
         private IHealthComponent _health;
         private LadderClimber _ladderClimber;
+        private IGameplayClock _clock;
         private EnemyMove _queuedMove;
         private CharacterActionDefinition _forcedAction;
         private bool _isInitialized;
@@ -96,7 +98,8 @@ namespace SoulsLike.Gameplay.Enemy
             WeaponDatabase weaponDatabase,
             CombatDefenseComponent defense,
             IHealthComponent health,
-            LadderClimber ladderClimber)
+            LadderClimber ladderClimber,
+            IGameplayClock clock)
         {
             _entityLocator = entityLocator;
             _entity = entity;
@@ -104,6 +107,7 @@ namespace SoulsLike.Gameplay.Enemy
             _defense = defense;
             _health = health;
             _ladderClimber = ladderClimber;
+            _clock = clock;
         }
 
         public void Initialize()
@@ -584,7 +588,7 @@ namespace SoulsLike.Gameplay.Enemy
             CurrentMove = move;
             _forcedAction = null;
             _currentMoveStarted = false;
-            _pendingMoveEntryDeadline = Time.time + ACTION_ENTRY_TIMEOUT_SECONDS;
+            _pendingMoveEntryDeadline = _clock.Now + ACTION_ENTRY_TIMEOUT_SECONDS;
             BeginAction(move.Action, EnemyExecutionMode.Action);
         }
 

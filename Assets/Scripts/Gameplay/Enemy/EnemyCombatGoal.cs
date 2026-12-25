@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.World;
@@ -27,6 +28,7 @@ namespace SoulsLike.Gameplay.Enemy
         private readonly LadderClimber _ladderClimber;
         private readonly LadderSystem _ladderSystem;
         private readonly IEntityLocator _entityLocator;
+        private readonly IGameplayClock _clock;
 
         private float _postActionDecisionUntil;
         private float _firstAttackReadyTime;
@@ -48,7 +50,8 @@ namespace SoulsLike.Gameplay.Enemy
             CombatDefenseComponent defense,
             LadderClimber ladderClimber,
             LadderSystem ladderSystem,
-            IEntityLocator entityLocator)
+            IEntityLocator entityLocator,
+            IGameplayClock clock)
         {
             _actor = actor;
             _motor = motor;
@@ -62,6 +65,7 @@ namespace SoulsLike.Gameplay.Enemy
             _ladderClimber = ladderClimber;
             _ladderSystem = ladderSystem;
             _entityLocator = entityLocator;
+            _clock = clock;
         }
 
         public void Enter()
@@ -302,7 +306,7 @@ namespace SoulsLike.Gameplay.Enemy
 
         public void OnActionStarted(EnemyMove move)
         {
-            _actionSelector.CommitStarted(move, Time.time);
+            _actionSelector.CommitStarted(move, _clock.Now);
             _hasStartedAttack = true;
             _startedAttackCount++;
         }
@@ -313,7 +317,7 @@ namespace SoulsLike.Gameplay.Enemy
             {
                 _committedAttackPoint = default;
                 _groupCoordinator.ReleasePressureSlot(_actor);
-                _postActionDecisionUntil = Time.time + _actor.BehaviourProfile.PostActionDecisionDelaySeconds;
+                _postActionDecisionUntil = _clock.Now + _actor.BehaviourProfile.PostActionDecisionDelaySeconds;
             }
         }
 
@@ -321,7 +325,7 @@ namespace SoulsLike.Gameplay.Enemy
         {
             _committedAttackPoint = default;
             _groupCoordinator.ReleasePressureSlot(_actor);
-            _postActionDecisionUntil = Time.time + _actor.BehaviourProfile.PostActionDecisionDelaySeconds;
+            _postActionDecisionUntil = _clock.Now + _actor.BehaviourProfile.PostActionDecisionDelaySeconds;
         }
 
         private EnemyCombatMovement ResolveCombatMovement(
