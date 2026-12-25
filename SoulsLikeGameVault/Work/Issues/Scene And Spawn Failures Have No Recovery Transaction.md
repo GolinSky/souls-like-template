@@ -42,7 +42,7 @@ MEDIUM — lifecycle correctness/availability. Evidence is static; failure-injec
 - `Assets/Scripts/Gameplay/World/Travel/TravelService.cs:20–21` — prepare and load are separate operations.
 - `Assets/Scripts/Gameplay/World/Spawn/CharacterSpawnService.cs:59–63,78–113` — mutable pending data, early persistence and consume.
 - `Assets/Scripts/Gameplay/World/Grace/GraceSystem.cs:64–67` — resolution in construction.
-- `Assets/Scripts/Orchestrators/Core/CoreGameOrchestrator.cs:55–64,149–179` — consume before creation; separate same-scene respawn/failure cleanup.
+- `Assets/Scripts/Flow/Core/CoreGameOrchestrator.cs:55–64,149–179` — consume before creation; separate same-scene respawn/failure cleanup.
 
 ### Hypotheses
 

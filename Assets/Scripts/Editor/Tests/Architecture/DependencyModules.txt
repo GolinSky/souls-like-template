@@ -1,18 +1,17 @@
 # Path under Assets/Scripts (folder or file) = target module. The longest covering path wins.
-# Target tree and rules: vault plan "Clean Architecture Refactor Waves". After W4, folder = module.
+# Target tree and rules: vault plan "Clean Architecture Refactor Waves". Folder = module.
 Composition = Composition
 Core = Core
+Flow = Flow
 
-Gameplay/Entities = Gameplay/Entities
 Gameplay/Animation = Gameplay/Animation
-Gameplay/Combat = Gameplay/Combat
 Gameplay/Character = Gameplay/Character
+Gameplay/Combat = Gameplay/Combat
+Gameplay/Enemy = Gameplay/Enemy
+Gameplay/Entities = Gameplay/Entities
 Gameplay/Equipment = Gameplay/Equipment
 Gameplay/Movement = Gameplay/Movement
 Gameplay/World = Gameplay/World
-Gameplay/Enemy = Gameplay/Enemy
-
-Orchestrators = Flow
 
 Platform/Assets = Platform/Assets
 Platform/Audio = Platform/Audio

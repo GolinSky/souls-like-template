@@ -103,7 +103,7 @@ Authoritative values defined in [`Assets/Settings/Player/MovementData.asset`](..
 +-----------------------------------------------------------------------------+
 ```
 
-- **Combat Sprint Stamina Drain**: Sprinting drains stamina ($10.0\text{ pts/s}$) only when `ICombatStateNotifier` in `Assets/Scripts/Orchestrators/Core/ICombatStateNotifier.cs` reports `CombatState.Combat`. Out of combat, sprinting incurs zero stamina cost.
+- **Combat Sprint Stamina Drain**: Sprinting drains stamina ($10.0\text{ pts/s}$) only when `ICombatStateNotifier` in `Assets/Scripts/Flow/Core/ICombatStateNotifier.cs` reports `CombatState.Combat`. Out of combat, sprinting incurs zero stamina cost.
 - **Sprint Gating**: If stamina drops to $\le 0$, sprinting is suppressed until stamina regenerates above `CombatSprintStaminaStartThreshold = 0.0`.
 
 ---

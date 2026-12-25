@@ -36,7 +36,7 @@ MEDIUM — lifecycle correctness/availability. Evidence is static; failure-injec
 
 - `Assets/Scripts/Ui/Fade/FadeUi.cs:15–63` — replacement/destruction kills and completion-only callbacks.
 - `Assets/Scripts/Ui/Fade/FadeService.cs:6–35` — callback-only API shared by callers.
-- `Assets/Scripts/Orchestrators/Core/CoreGameOrchestrator.cs:159–179` — waits with no cancellation; finally is not reached while pending.
+- `Assets/Scripts/Flow/Core/CoreGameOrchestrator.cs:159–179` — waits with no cancellation; finally is not reached while pending.
 - `Assets/Scripts/Ui/Grace/GraceUiController.cs:108` — another shared fade caller.
 - [DOTween upstream Kill contract](https://github.com/Demigiant/dotween/blob/develop/_autodocs/02-tween-extensions.md) — `complete = false` by default, retrieved with Context7.
 

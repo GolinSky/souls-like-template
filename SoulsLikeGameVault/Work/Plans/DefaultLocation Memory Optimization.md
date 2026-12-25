@@ -146,7 +146,7 @@ Execution started on 2026-09-08. **Measurement gate blocked:** the read-only pre
 - [ ] If steady-state residency still exceeds budget, design real zone streaming with bounds, neighbor prefetch, unload hysteresis, and a global scene for shared services. Include Rocks in the residency decision.
 - [ ] Before streaming, inspect cross-scene references, entity/service lifetime, enemies, save state, physics and NavMesh links, lighting, and occlusion data. Do not replace the loader with distance-based unloading without that architecture work.
 
-Exact entry points: `Assets/Scripts/Platform/Scenes/SceneService.cs`, `Assets/Scripts/Orchestrators/Game/GameOrchestrator.cs`, `Assets/Settings/Data/SceneData.asset`, `Assets/AddressableAssetsData/AssetGroups/Scenes - DefaultLocation.asset`.
+Exact entry points: `Assets/Scripts/Platform/Scenes/SceneService.cs`, `Assets/Scripts/Flow/Game/GameOrchestrator.cs`, `Assets/Settings/Data/SceneData.asset`, `Assets/AddressableAssetsData/AssetGroups/Scenes - DefaultLocation.asset`.
 
 Verify: peak and settled memory, transition completion, released handles, failure recovery, and repeated travel. Spatial streaming requires a separate reviewed design.
 
