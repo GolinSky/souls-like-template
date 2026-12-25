@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Mono.Cecil;
 using NUnit.Framework;
+using SoulsLike.Composition;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Platform.Assets;
 using UnityEditor;
@@ -63,8 +64,7 @@ namespace SoulsLike.Editor.Tests.Architecture
 
         private static System.Type[] FindGenericArguments(string methodName)
         {
-            System.Reflection.Assembly production = typeof(AssetMappingData).Assembly;
-            using AssemblyDefinition assembly = CompiledAssemblyReader.Open(production);
+            using AssemblyDefinition assembly = CompiledAssemblyReader.Open(typeof(EntityLifetimeScope).Assembly);
             return assembly.MainModule.Types
                 .SelectMany(CompiledAssemblyReader.WithNested)
                 .SelectMany(type => type.Methods)
@@ -73,7 +73,7 @@ namespace SoulsLike.Editor.Tests.Architecture
                 .Select(instruction => instruction.Operand)
                 .OfType<GenericInstanceMethod>()
                 .Where(call => call.Name == methodName && !call.GenericArguments[0].IsGenericParameter)
-                .Select(call => production.GetType(call.GenericArguments[0].FullName, true))
+                .Select(call => CompiledAssemblyReader.FindProductionType(call.GenericArguments[0].FullName))
                 .Distinct()
                 .ToArray();
         }

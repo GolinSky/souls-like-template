@@ -103,7 +103,7 @@ namespace SoulsLike.Editor.Tests.Architecture
                 line += $"({registration.Lifetime})";
             line += string.Concat(registration.Contracts.Select(contract => " " + contract));
 
-            Type type = registration.TypeFullName == null ? null : typeof(EntityLifetimeScope).Assembly.GetType(registration.TypeFullName);
+            Type type = registration.TypeFullName == null ? null : CompiledAssemblyReader.FindProductionType(registration.TypeFullName);
             string[] entryPoints = type == null
                 ? Array.Empty<string>()
                 : type.GetInterfaces().Where(contract => contract.Namespace == typeof(IInitializable).Namespace)

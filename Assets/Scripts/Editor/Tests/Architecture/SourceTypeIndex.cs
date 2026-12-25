@@ -12,7 +12,12 @@ namespace SoulsLike.Editor.Tests.Architecture
     {
         public const string PROJECT_FOLDER = "Scripts/";
 
-        private static readonly string[] PROJECT_ASMDEFS = { "SoulsLike.Core.asmdef", "SoulsLike.Character.Runtime.asmdef" };
+        private static readonly string[] PROJECT_ASMDEFS =
+        {
+            "SoulsLike.Core.asmdef",
+            "SoulsLike.Platform.asmdef",
+            "SoulsLike.Character.Runtime.asmdef"
+        };
 
         public static Dictionary<string, string> Build(string assetsPath)
         {

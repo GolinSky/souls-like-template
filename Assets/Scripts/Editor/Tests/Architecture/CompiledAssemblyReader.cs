@@ -14,6 +14,7 @@ namespace SoulsLike.Editor.Tests.Architecture
         public static readonly Assembly[] PRODUCTION_ASSEMBLIES =
         {
             typeof(SoulsLike.Core.Model).Assembly,
+            typeof(SoulsLike.Platform.Scenes.SceneModel).Assembly,
             typeof(SoulsLike.Composition.EntityLifetimeScope).Assembly,
             typeof(SoulsLike.Gameplay.Characters.CharacterActionStateMachine).Assembly
         };
@@ -35,6 +36,12 @@ namespace SoulsLike.Editor.Tests.Architecture
             }
 
             return edges;
+        }
+
+        // Null for a type outside the production assemblies.
+        public static Type FindProductionType(string fullName)
+        {
+            return PRODUCTION_ASSEMBLIES.Select(assembly => assembly.GetType(fullName)).FirstOrDefault(type => type != null);
         }
 
         public static AssemblyDefinition Open(Assembly assembly)

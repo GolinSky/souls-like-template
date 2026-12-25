@@ -1,0 +1,25 @@
+{
+  "name": "SoulsLike.Platform",
+  "rootNamespace": "SoulsLike.Platform",
+  "references": [
+    "SoulsLike.Core",
+    "UniTask",
+    "Unity.Addressables",
+    "Unity.AI.Navigation",
+    "Unity.Cinemachine",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.ResourceManager",
+    "UnityEngine.UI",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
