@@ -67,7 +67,7 @@ namespace SoulsLike.Tests.EnemyRuntime
 
         private static Type GetRequiredType(string typeName) =>
             Type.GetType($"{typeName}, SoulsLike.Gameplay")
-            ?? Type.GetType($"{typeName}, Assembly-CSharp")
+            ?? Type.GetType($"{typeName}, SoulsLike.Composition")
             ?? throw new InvalidOperationException($"Type '{typeName}' was not loaded.");
     }
 }

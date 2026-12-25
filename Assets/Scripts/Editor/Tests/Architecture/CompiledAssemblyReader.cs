@@ -19,7 +19,9 @@ namespace SoulsLike.Editor.Tests.Architecture
             typeof(SoulsLike.Ui.Base.BaseUi).Assembly,
             typeof(SoulsLike.Flow.CoreGameOrchestrator).Assembly,
             typeof(SoulsLike.Composition.EntityLifetimeScope).Assembly,
-            typeof(SoulsLike.Gameplay.Characters.CharacterActionStateMachine).Assembly
+            typeof(SoulsLike.Gameplay.Characters.CharacterActionStateMachine).Assembly,
+            // Third-party code only. A project type outside every module folder compiles here and fails as unmapped.
+            Assembly.Load("Assembly-CSharp")
         };
 
         // Top-level type -> outermost types it names.
