@@ -9,7 +9,7 @@ context_keys:
   - acceptance-queue
 tags:
   - vault/index
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # User Acceptance Queue
@@ -46,6 +46,7 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W8, gameplay clock (`824a809a`..`826828c9`): travel between two graces in different scenes, and go to the main menu and back. Right after each load, roll, jump and backstab an enemy, let an enemy attack several times, punch and drink on a ladder, and pull an elevator lever. Attack pauses, cooldowns and the lever return feel as before, and nothing hangs. Then open the menu in the middle of a fight: enemies keep attacking at the same pace.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W10, Core assembly (`3b3e6fed`): open the Editor once; the Console shows no compile errors. Open the `Character`, enemy and scope prefabs (`Assets/Prefabs/Models`, `Assets/Prefabs/View/VContainer`): none shows a missing script. Then enter the main menu and load `DefaultLocation`.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W10, Platform assembly (`e4a5005e`..`0f7d0e73`): open the Editor once; the Console shows no compile errors and no missing script. From the main menu, load `DefaultLocation`, then travel to a grace in another scene. Change a graphics, an audio and a camera setting, restart, and check they are kept. Open the inventory and equipment screens: they look as before. No character preview is expected there, because nothing in the game starts `PreviewRenderService`.
+- [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W10, Gameplay assembly (`514e6c50`..`daac0094`): open the Editor once; the Console shows no compile errors. The `Character` and enemy prefabs show no missing script, and the states of their Animator controllers still list their behaviours. Then play the main route: move, sprint, roll, jump, attack, block and parry, take damage and die, one enemy fight, a ladder, an elevator, a grace rest, and pick up an item. All feel as before. Rebuild the Addressables content before a player build.
 
 ### Architecture Lifecycle Remediation and Local Validation
 

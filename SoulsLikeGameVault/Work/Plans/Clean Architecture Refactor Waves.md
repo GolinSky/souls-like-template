@@ -9,7 +9,7 @@ domains:
   - ui
 status: in-progress
 authority: advisory
-updated: 2026-12-25
+updated: 2026-12-26
 aliases:
   - Refactor Waves
 tags:
@@ -268,11 +268,20 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
     - Serialization: no asset holds a managed reference or an assembly-qualified name of a `Platform` type. Prefabs, scenes and data assets reference the scripts by GUID, which did not change.
     - Gaps: no player build and no Play Mode run. `Platform` alone also compiles without `UNITY_EDITOR` and the `UnityEditor` DLLs; this is an approximation of a player compile. Addressables content built before `0f7d0e73` stores the old assembly name, so rebuild it before using it (`Use Existing Build`, or an old player).
     - Found, not changed: nothing calls `IPreviewRenderService`, no scope registers it, and no prefab or scene holds a `PreviewRenderService`. The game shows no character preview today. The user check is in [[Work/User Acceptance Queue]].
-  - **Next candidates** (from the compiled references of 2026-12-25; the user picks):
-    - `Gameplay` as one assembly: its references allow it now. It uses only `Core`, `Platform`, `SoulsLike.Character.Runtime` and packages. By the W10 rule it is blocked by 5 R7 exceptions (`CombatDefenseModel`, `HealthModel`, `MovementModel`), which do not stop the compile. Its 8 modules form one cycle, so none can go alone.
-    - `Ui` as one assembly: 0 exceptions, but it needs `Gameplay` first. `FadeUi` also uses `Image.DOFade` from the DOTween modules in `Assembly-CSharp-firstpass`, which an asmdef cannot reference. Fix: an asmdef for those modules, or `DOTween.To` in `FadeUi`.
-    - `Flow`: 0 exceptions; needs `Gameplay` and `Ui` first.
-    - `Composition`: 0 exceptions; needs all the others first, so it goes last.
+  - **Approval (2026-12-26, user):** "Approve Gameplay — Clear the 5 model exception lines, then add one Gameplay asmdef; compile and test".
+  - **Evidence for `Gameplay` (2026-12-26, commits `514e6c50`..`daac0094`):** the Editor compiles with 0 errors. 365/365 Edit Mode tests pass in batch mode: the selections of 58 and 307 (299 and 8 new test cases). The standalone scene loading harness passes 10/10. Exceptions went from 5 to 0. 435 types mapped, unchanged. `ScopeRegistrations.txt` did not change. No existing asset changed.
+    - Survey of the compiled references: `Gameplay` uses no `Ui`, `Flow` or `Composition` type, no code from `Assembly-CSharp-firstpass`, no DOTween, no third-party code and no `UnityEditor` code.
+    - `514e6c50` (R7, 1 line): `CombatDefenseModel` uses `Math.Max` and `Math.Min` instead of `Mathf`.
+    - `5f5c251c` (R7, 1 line): `HealthModel` uses `Math.Max` and `Math.Clamp`. New tests: `HealthModelTests` (2).
+    - `6af63416` (R7, 3 lines): `IMovementData` gives the ground mask as an `int` and the acceleration curve as `EvaluateSpeedChangeRate(time)`. `MovementData` keeps the serialized `LayerMask` and `AnimationCurve`; `MovementModel` forwards the call, so each evaluation costs two more calls and no allocation. New tests: `MovementModelTests` (6 cases).
+    - `daac0094`: `SoulsLike.Gameplay.asmdef`, `autoReferenced`. References: `SoulsLike.Character.Runtime`, `SoulsLike.Core`, `SoulsLike.Platform`, `UniTask`, `Unity.AI.Navigation`, `Unity.InputSystem`, `VContainer`. No other asmdef needed a reference. `SoulsLike.Character.Runtime` stays a separate nested assembly and references nothing.
+    - Same commit: the architecture tests read the new assembly, and five `EnemyRuntime` fixtures look up gameplay types in `SoulsLike.Gameplay` instead of `Assembly-CSharp`.
+    - Serialization: no asset holds a managed reference or an assembly-qualified name of a `Gameplay` type, and there is no `link.xml`. Prefabs, data assets and Animator state behaviours reference the scripts by GUID, which did not change. `m_EditorClassIdentifier` lines still name `Assembly-CSharp`; most already named old namespaces, and the scripts load.
+    - Gaps: no player build, no Play Mode run, no profiler capture. `Gameplay` alone also compiles without `UNITY_EDITOR` and the `UnityEditor` DLLs; this is an approximation of a player compile. Addressables content built before `daac0094` stores the old assembly name, so rebuild it before using it. The user check is in [[Work/User Acceptance Queue]].
+  - **Next candidates** (from the compiled references of 2026-12-26; the user picks). All have 0 exceptions:
+    - `Ui` as one assembly: its project references allow it now (`Core`, `Platform`, `Gameplay`, `SoulsLike.Character.Runtime`). One blocker: `FadeUi` uses `Image.DOFade` from the DOTween modules in `Assembly-CSharp-firstpass`, which an asmdef cannot reference. Fix: `DOTween.To` in `FadeUi` (smallest), or an asmdef for those modules. `UnityEditor` code is only in `CustomButtonToggle`, inside `#if UNITY_EDITOR`.
+    - `Flow`: needs `Ui` first.
+    - `Composition`: needs `Ui` and `Flow` first, so it goes last.
 
 ## Risks and Rollback
 
