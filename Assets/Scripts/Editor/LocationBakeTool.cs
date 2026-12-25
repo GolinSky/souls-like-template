@@ -13,8 +13,8 @@ namespace SoulsLike.Editor
 {
     public static class LocationBakeTool
     {
-        private const string DEFAULT_LOCATION_FOLDER = "Assets/Scenes/DefaultLocation";
-        private const string MAIN_SCENE_PATH = DEFAULT_LOCATION_FOLDER + "/DefaultLocation.unity";
+        internal const string DEFAULT_LOCATION_FOLDER = "Assets/Scenes/DefaultLocation";
+        internal const string MAIN_SCENE_PATH = DEFAULT_LOCATION_FOLDER + "/DefaultLocation.unity";
         private const string DEFAULT_LOCATION_BAKING_SET_PATH = DEFAULT_LOCATION_FOLDER + "/DefaultLocation Baking Set.asset";
         public static readonly string LogFilePath = "Assets/Scenes/DefaultLocation/bake_progress.txt";
 

@@ -16,9 +16,8 @@ namespace SoulsLike.Editor
 {
     public static class DefaultLocationNavMeshBakeTool
     {
-        private const string DEFAULT_LOCATION_FOLDER = "Assets/Scenes/DefaultLocation";
-        private const string MAIN_SCENE_PATH =
-            DEFAULT_LOCATION_FOLDER + "/DefaultLocation.unity";
+        private const string DEFAULT_LOCATION_FOLDER = LocationBakeTool.DEFAULT_LOCATION_FOLDER;
+        private const string MAIN_SCENE_PATH = LocationBakeTool.MAIN_SCENE_PATH;
         private const string NAVIGATION_FOLDER =
             DEFAULT_LOCATION_FOLDER + "/Navigation";
         private const string NAVIGATION_ROOT_NAME = "Navigation";
@@ -37,7 +36,7 @@ namespace SoulsLike.Editor
         };
 
         public static string[] NavigationScenePaths =>
-            GetDefaultLocationScenes()
+            LocationBakeTool.AllScenes
                 .Where(IsNavigationScene)
                 .ToArray();
 
@@ -47,7 +46,7 @@ namespace SoulsLike.Editor
             EnsureFolder(NAVIGATION_FOLDER);
             LayerMask navigationLayerMask = LayerDataEditorProvider.GetMask(LayerMaskName.NavigationBake);
 
-            string[] allScenePaths = GetDefaultLocationScenes();
+            string[] allScenePaths = LocationBakeTool.AllScenes;
             string[] navigationScenePaths = allScenePaths
                 .Where(IsNavigationScene)
                 .ToArray();
@@ -108,30 +107,6 @@ namespace SoulsLike.Editor
         public static void FinalizeNavigationBake()
         {
             BakeNavigation();
-        }
-
-        private static string[] GetDefaultLocationScenes()
-        {
-            return AssetDatabase.FindAssets("t:Scene", new[] { DEFAULT_LOCATION_FOLDER })
-                .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(path => path.EndsWith(".unity", StringComparison.OrdinalIgnoreCase))
-                .OrderBy(GetSceneSortKey)
-                .ThenBy(path => path, StringComparer.OrdinalIgnoreCase)
-                .ToArray();
-        }
-
-        private static int GetSceneSortKey(string scenePath)
-        {
-            if (scenePath.Equals(MAIN_SCENE_PATH, StringComparison.OrdinalIgnoreCase))
-            {
-                return 0;
-            }
-
-            return Path.GetFileNameWithoutExtension(scenePath).StartsWith(
-                    "Zone_",
-                    StringComparison.OrdinalIgnoreCase)
-                ? 1
-                : 2;
         }
 
         private static bool IsNavigationScene(string scenePath)
