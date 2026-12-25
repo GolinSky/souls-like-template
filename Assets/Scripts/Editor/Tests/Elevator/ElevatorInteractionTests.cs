@@ -9,7 +9,6 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Settings;
-using SoulsLike.Platform.Storage;
 using UnityEngine;
 
 namespace SoulsLike.Editor.Tests.Elevator

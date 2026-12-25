@@ -5,11 +5,6 @@ SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Comba
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.Mathf  # R7; Gameplay/Movement -> UnityEngine
-SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.ISaveService  # R3; Gameplay/World -> Platform/Save
-SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.SaveStore`1  # R3; Gameplay/World -> Platform/Save
-SoulsLike.Gameplay.World.ElevatorSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
-SoulsLike.Gameplay.World.GraceSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
-SoulsLike.Gameplay.World.LadderSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.EntityType  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntity  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntityLocator  # R4; Platform/Camera -> Gameplay/Entities

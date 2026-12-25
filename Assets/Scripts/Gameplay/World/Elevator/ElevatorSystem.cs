@@ -6,7 +6,6 @@ using SoulsLike.Core;
 using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Cameras;
-using SoulsLike.Platform.Storage;
 using VContainer;
 using VContainer.Unity;
 

@@ -1,4 +1,6 @@
-namespace SoulsLike.Platform.Save
+using SoulsLike.Core;
+
+namespace SoulsLike.Gameplay.World
 {
     /// <summary>
     /// Thin per-key wrapper over <see cref="ISaveService"/>. Centralises the

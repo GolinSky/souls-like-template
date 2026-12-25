@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace SoulsLike.Platform.Storage
+namespace SoulsLike.Core
 {
     public interface IStorageRegistry
     {

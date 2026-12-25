@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 using Newtonsoft.Json;
+using SoulsLike.Core;
 using UnityEngine;
 #if !DISABLESTEAMWORKS && STEAMWORKS_NET
 using Steamworks;
@@ -16,15 +17,6 @@ namespace SoulsLike.Platform.Save
     /// or UFS is off in the Steamworks portal, the Steam path is silently skipped
     /// and only the local file is used — no errors, no crashes.
     /// </summary>
-    public interface ISaveService
-    {
-        bool Exists(string fileName);
-        void Save<T>(string fileName, T data);
-        T Load<T>(string fileName);
-        void Delete(string fileName);
-        void DeleteAll();
-    }
-
     public class SaveService : ISaveService
     {
         private const string FILE_EXTENSION = ".json";

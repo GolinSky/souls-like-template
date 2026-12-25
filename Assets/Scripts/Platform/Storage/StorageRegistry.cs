@@ -2,6 +2,7 @@
 using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
+using SoulsLike.Core;
 
 namespace SoulsLike.Platform.Storage
 {
