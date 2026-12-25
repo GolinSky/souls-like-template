@@ -139,6 +139,8 @@ Every parent handoff must name the required skill and only the conditional/domai
 
 `DependencyDirectionTests` enforces the rules. Its data is in `Assets/Scripts/Editor/Tests/Architecture/`: `DependencyModules.txt` maps folders to modules, `DependencyExceptions.txt` lists the known violations. The exception list only shrinks; adding a line needs the user's approval. Namespaces, placement and moves: context key `module-rules`.
 
+Each top-level folder in the map is one assembly, `SoulsLike.<Folder>`, plus the engine-free `SoulsLike.Character.Runtime` inside `Gameplay`. A new package or project reference goes into that folder's `.asmdef`.
+
 ## Dependency Injection
 
 - Treat constructor-injected dependencies as required and rely on VContainer to fail fast when a binding cannot be resolved.

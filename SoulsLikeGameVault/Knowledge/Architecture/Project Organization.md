@@ -120,7 +120,8 @@ Run it with `-TestName DependencyDirectionTests` ([[Knowledge/Guides/Tooling/Too
 ### Moving or Renaming Code
 
 - Move each file with its `.meta`, so its GUID and every prefab and scene reference survive. `Tools/Refactor/run_specs.sh` does this in bulk; it needs a closed Editor and a clean working tree.
-- Before renaming a type, check the places that find it by name: `AssetMappingData` UI keys, Addressables keys built with `nameof`, animator state names, and Editor tools. `AssetKeyTests` covers the first two.
+- Before renaming a type, check the places that find it by name: `AssetMappingData` UI keys, Addressables keys built with `nameof`, animator state names, Editor tools, and the parent of a VContainer scope (`parentReference.TypeName` in prefabs and scenes). `AssetKeyTests` covers the first two.
+- The scope parent is the full type name as text, so a new namespace breaks it too. VContainer reports no error, and the next save of the scene empties the field.
 
 ## Asset Folders
 
@@ -150,11 +151,15 @@ Run it with `-TestName DependencyDirectionTests` ([[Knowledge/Guides/Tooling/Too
 ## Edge Cases
 
 - Edit Mode tests live under `Scripts/Editor/Tests/`, while the two test assemblies live under `Scripts/Tests/`.
-- Four folders have their own runtime assembly. All other production code compiles into `Assembly-CSharp`, which sees them without a setting. A new asmdef must list each one it uses.
+- Each top-level module folder is one assembly, and `Gameplay` holds one more. `Assembly-CSharp` has only third-party scripts (StarterAssets, DoubleL and demo code) and sees all of these without a setting. A new asmdef must list each one it uses.
   - `Core` (`SoulsLike.Core`): engine, no project references, so the compiler enforces R1.
   - `Platform` (`SoulsLike.Platform`): one assembly for all services. It references only `SoulsLike.Core` and packages, so the compiler enforces R4. A service that needs a new package adds it to `SoulsLike.Platform.asmdef`.
   - `Gameplay` (`SoulsLike.Gameplay`): one assembly for all features, because they reference each other. It references `SoulsLike.Core`, `SoulsLike.Platform`, `SoulsLike.Character.Runtime` and packages, so it cannot name a `Ui`, `Flow` or `Composition` type. The test alone still guards `Platform/Save` and `Platform/Storage`.
   - `Gameplay/Character/Runtime` (`SoulsLike.Character.Runtime`), nested inside `Gameplay`: no engine and no project references.
+  - `Ui` (`SoulsLike.Ui`): one assembly for all screens. It references `Gameplay`, `Platform`, `Core` and UI packages, so it cannot name a `Flow` or `Composition` type.
+  - `Flow` (`SoulsLike.Flow`): references `Ui`, `Gameplay`, `Platform` and `Core`.
+  - `Composition` (`SoulsLike.Composition`): references every other module, and none references it, so the compiler enforces R2.
+- A script directly in `Assets/Scripts`, or in a new top-level folder without an asmdef, compiles into `Assembly-CSharp`. `EveryProductionType_HasAModule` fails on it.
 - An asmdef cannot use code under `Assets/Plugins` that has no asmdef, such as the DOTween modules (`Image.DOFade`). `DOTween.dll` itself is available.
 - A new production assembly also needs its entry in `CompiledAssemblyReader.PRODUCTION_ASSEMBLIES` and `SourceTypeIndex.PROJECT_ASMDEFS`; without them the dependency test does not read it.
 - Enemy code compiles into `SoulsLike.Gameplay`; `SoulsLike.Enemy.Runtime.Tests` is a test assembly with no matching `SoulsLike.Enemy.Runtime`.
