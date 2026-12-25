@@ -3,7 +3,6 @@ using System.Linq;
 using Mono.Cecil;
 using NUnit.Framework;
 using SoulsLike.Entities.Character;
-using SoulsLike.Ui.Popups;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
@@ -23,9 +22,7 @@ namespace SoulsLike.Editor.Tests.Architecture
         public void EveryCreatedUi_ResolvesToAPrefabWithThatComponent()
         {
             AssetMappingData mapping = LoadByKey<AssetMappingData>(MAPPING_KEY);
-            System.Type[] uiTypes = FindGenericArguments("CreateUi")
-                .Where(type => type != typeof(AlertPopup)) // has no prefab and no caller: dead code, W1 deletes it
-                .ToArray();
+            System.Type[] uiTypes = FindGenericArguments("CreateUi");
 
             Assert.That(uiTypes, Is.Not.Empty);
             Assert.That(uiTypes.Where(type => !HasOnRoot(LoadByKey<GameObject>(mapping.GetUiKey(type.Name)), type)), Is.Empty,
