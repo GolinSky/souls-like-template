@@ -87,20 +87,13 @@ namespace SoulsLike.Gameplay.Characters
             }
         }
 
-        public void Submit(in PlayerSessionInput input)
+        public void Submit(in CharacterInputFrame frame)
         {
             if (!CanReadGameplayInput())
             {
                 ClearInput();
                 return;
             }
-
-            CharacterInputFrame frame = new CharacterInputFrame(
-                input.MoveInput, input.CameraYaw, input.SprintHeld, input.RollRequested,
-                input.CrouchHeld, input.GuardPressed, input.GuardHeld, input.AttackPressed,
-                input.AttackHeld, input.StrongAttackPressed, input.StrongAttackHeld,
-                input.SpecialAttackPressed, input.SwitchWeaponPressed, input.SwitchShieldPressed,
-                input.SwitchFlaskPressed, input.UseItemPressed, input.TwoHandedPressed, input.JumpPressed);
 
             if (_currentGameState == GameState.Paused)
             {

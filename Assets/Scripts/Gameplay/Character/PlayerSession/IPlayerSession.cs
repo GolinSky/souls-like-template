@@ -4,7 +4,7 @@ namespace SoulsLike.Gameplay.Characters
     public interface IPlayerSession
     {
         PlayerSessionSnapshot Snapshot { get; }
-        void Submit(in PlayerSessionInput input);
+        void Submit(in CharacterInputFrame input);
         void ClearInput();
     }
 }

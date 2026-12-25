@@ -21,7 +21,7 @@ namespace SoulsLike.Gameplay.Characters
             _cameraService = cameraService;
         }
 
-        public PlayerSessionInput Read()
+        public CharacterInputFrame Read()
         {
             ProjectInputActions.CharacterActions actions = _inputService.CharacterActions;
             UpdateSprintGesture(
@@ -31,7 +31,7 @@ namespace SoulsLike.Gameplay.Characters
             return CreateInput(actions, _sprintQualified, _rollRequestedOnRelease);
         }
 
-        public PlayerSessionInput ReadMovementOnly()
+        public CharacterInputFrame ReadMovementOnly()
         {
             return CreateInput(_inputService.CharacterActions, false, false);
         }
@@ -43,13 +43,13 @@ namespace SoulsLike.Gameplay.Characters
             _rollRequestedOnRelease = false;
         }
 
-        private PlayerSessionInput CreateInput(
+        private CharacterInputFrame CreateInput(
             ProjectInputActions.CharacterActions actions,
             bool sprintHeld,
             bool rollRequested)
         {
             UnityEngine.Vector2 move = actions.Move.ReadValue<UnityEngine.Vector2>();
-            return new PlayerSessionInput(
+            return new CharacterInputFrame(
                 new System.Numerics.Vector2(move.x, move.y),
                 _cameraService.GetYaw(),
                 sprintHeld,
