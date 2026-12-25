@@ -7,7 +7,6 @@ using NUnit.Framework;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Equipment;
 using SoulsLike.Ui.Inventory;
-using SoulsLike.Ui.Inventory.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;

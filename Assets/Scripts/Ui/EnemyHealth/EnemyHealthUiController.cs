@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Platform.Cameras;
-using SoulsLike.Services;
 using UnityEngine;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.EnemyHealth

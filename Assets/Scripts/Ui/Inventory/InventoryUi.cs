@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Ui.Base;
-using SoulsLike.Ui.Inventory.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using UI.Base;
 
 namespace SoulsLike.Ui.Inventory
 {

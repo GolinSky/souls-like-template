@@ -222,8 +222,8 @@ namespace SoulsLike.Editor
             SetRelativeInt(sword, "critical", 100);
             SetRelativeInt(sword, "requirements.Strength", 10);
             SetRelativeInt(sword, "requirements.Dexterity", 10);
-            SetRelativeInt(sword, "scaling.Strength", (int)ScalingGrade.D);
-            SetRelativeInt(sword, "scaling.Dexterity", (int)ScalingGrade.D);
+            SetRelativeInt(sword, "scaling.Strength", (int)SoulsLike.Gameplay.Equipment.ScalingGrade.D);
+            SetRelativeInt(sword, "scaling.Dexterity", (int)SoulsLike.Gameplay.Equipment.ScalingGrade.D);
             SetRelativeString(sword, "skillName", "Square Off");
             SetRelativeInt(sword, "skillFocusCost", 8);
             Apply(serialized, true);

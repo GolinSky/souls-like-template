@@ -1,7 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;
-using System.Ui.Base;
+using SoulsLike.Ui.Base;
 using SoulsLike.Ui.LevelUp;
 using TMPro;
 using UnityEditor;

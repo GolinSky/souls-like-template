@@ -1,4 +1,4 @@
-﻿namespace SoulsLike
+﻿namespace SoulsLike.Ui.SystemMenu
 {
     public interface ISystemPresenter
     {

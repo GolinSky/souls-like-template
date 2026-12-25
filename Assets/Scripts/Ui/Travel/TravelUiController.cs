@@ -3,8 +3,8 @@ using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Input;
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services;
-using SoulsLike.Services.GenericPopupService;
+using SoulsLike.Ui.Base;
+using SoulsLike.Ui.Popups;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Travel

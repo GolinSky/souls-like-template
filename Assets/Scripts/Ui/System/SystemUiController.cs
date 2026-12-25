@@ -1,9 +1,9 @@
 using System;
 using SoulsLike.Flow;
-using SoulsLike.Services;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
-namespace SoulsLike
+namespace SoulsLike.Ui.SystemMenu
 {
     public class SystemUiController : UiController, IInitializable, ISystemPresenter, ISystemRoute
     {

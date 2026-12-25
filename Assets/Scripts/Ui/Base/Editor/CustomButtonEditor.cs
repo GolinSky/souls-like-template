@@ -1,8 +1,8 @@
-using System.Ui.Base;
 using UnityEditor;
 using UnityEditor.UI;
+using SoulsLike.Ui.Base;
 
-namespace UI.Base.Editor
+namespace SoulsLike.Editor.Ui
 {
     [CustomEditor(typeof(CustomButton))]
     [CanEditMultipleObjects]

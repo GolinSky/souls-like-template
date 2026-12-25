@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services;
+using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Equipment;
 using SoulsLike.Ui.Inventory;
 using SoulsLike.Ui.Navigation;
 using SoulsLike.Ui.Settings;
 using SoulsLike.Ui.Status;
+using SoulsLike.Ui.SystemMenu;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.PauseNavigation

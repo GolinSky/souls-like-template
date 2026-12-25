@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Ui.Base;
 
-namespace UI.Base
+namespace SoulsLike.Ui.Base
 {
     [System.Serializable]
     public class ButtonTypeMap

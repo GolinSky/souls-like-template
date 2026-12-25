@@ -6,8 +6,8 @@ using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services;
 using UnityEngine;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Cheats

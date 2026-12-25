@@ -1,4 +1,4 @@
-namespace SoulsLike.Ui.Inventory.Data
+namespace SoulsLike.Ui.Inventory
 {
     public enum InventoryPrimaryCategory
     {

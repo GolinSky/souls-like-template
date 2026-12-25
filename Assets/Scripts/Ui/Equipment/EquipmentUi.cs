@@ -4,7 +4,6 @@ using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Inventory;
-using SoulsLike.Ui.Inventory.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

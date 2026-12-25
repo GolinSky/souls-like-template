@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Ui.Inventory;
-using SoulsLike.Ui.Inventory.Data;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

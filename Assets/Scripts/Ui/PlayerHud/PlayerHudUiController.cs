@@ -3,8 +3,8 @@ using SoulsLike.Flow;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.World;
-using SoulsLike.Services;
 using UnityEngine;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.PlayerHud

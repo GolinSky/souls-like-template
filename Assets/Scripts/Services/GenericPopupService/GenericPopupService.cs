@@ -1,7 +1,8 @@
 using System;
+using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Popups;
 
-namespace SoulsLike.Services.GenericPopupService
+namespace SoulsLike.Ui.Popups
 {
     public interface IGenericPopupService
     {

@@ -41,8 +41,8 @@ SoulsLike.Platform.Scenes.SceneModel -> UnityEngine.SceneManagement.Scene  # R7;
 SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.ISaveService  # R3; Gameplay/World -> Platform/Save
 SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.SaveStore`1  # R3; Gameplay/World -> Platform/Save
 SoulsLike.Gameplay.World.TravelService -> SoulsLike.Flow.IGameOrchestrator  # R3,R5; Gameplay/World -> Flow
-SoulsLike.Services.UiService -> SoulsLike.Composition.UiFactory  # R2; Ui/Base -> Composition
-SoulsLike.SystemUiController -> SoulsLike.Flow.ICoreGameOrchestrator  # R5; Ui/System -> Flow
+SoulsLike.Ui.Base.UiService -> SoulsLike.Composition.UiFactory  # R2; Ui/Base -> Composition
+SoulsLike.Ui.SystemMenu.SystemUiController -> SoulsLike.Flow.ICoreGameOrchestrator  # R5; Ui/System -> Flow
 SoulsLike.Ui.Cheats.CheatsUiController -> SoulsLike.Flow.GameState  # R5; Ui/Cheats -> Flow
 SoulsLike.Ui.Cheats.CheatsUiController -> SoulsLike.Flow.IGameStateNotifier  # R5; Ui/Cheats -> Flow
 SoulsLike.Ui.Cheats.CheatsUiController -> SoulsLike.Flow.IGameStateObserver  # R5; Ui/Cheats -> Flow

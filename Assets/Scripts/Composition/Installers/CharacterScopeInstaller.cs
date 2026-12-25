@@ -1,4 +1,3 @@
-using SoulsLike;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
@@ -16,6 +15,7 @@ using SoulsLike.Ui.PauseNavigation;
 using SoulsLike.Ui.PlayerHud;
 using SoulsLike.Ui.Status;
 using UnityEngine;
+using SoulsLike.Ui.SystemMenu;
 using VContainer;
 using VContainer.Unity;
 

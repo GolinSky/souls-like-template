@@ -1,11 +1,11 @@
 
-using System.Ui.Base;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using SoulsLike.Ui.Base;
 
-namespace UI.Base.Editor
+namespace SoulsLike.Editor.Ui
 {
     public static class CustomButtonHierarchyMenu
     {

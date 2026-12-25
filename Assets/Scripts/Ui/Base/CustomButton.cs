@@ -1,8 +1,9 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-namespace System.Ui.Base
+namespace SoulsLike.Ui.Base
 {
     [Serializable]
     public class CustomButton : Button, ICustomButton

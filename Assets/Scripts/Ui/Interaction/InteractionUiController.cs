@@ -1,6 +1,6 @@
 using System;
 using SoulsLike.Gameplay.World;
-using SoulsLike.Services;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Interaction

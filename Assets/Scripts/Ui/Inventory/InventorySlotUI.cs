@@ -1,6 +1,5 @@
 using System;
 using MPUIKIT;
-using SoulsLike.Ui.Inventory.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;

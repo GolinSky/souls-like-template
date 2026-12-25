@@ -1,8 +1,8 @@
 ﻿using SoulsLike.Platform.PreviewRender;
-using SoulsLike.Services;
-using SoulsLike.Services.Fade;
-using SoulsLike.Services.GenericPopupService;
 using UnityEngine;
+using SoulsLike.Ui.Base;
+using SoulsLike.Ui.Fade;
+using SoulsLike.Ui.Popups;
 using VContainer;
 using VContainer.Unity;
 

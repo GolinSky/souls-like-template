@@ -1,7 +1,7 @@
 #if UNITY_EDITOR
 using System.Reflection;
-using System.Ui.Base;
 using NUnit.Framework;
+using SoulsLike.Ui.Base;
 using SoulsLike.Ui.PauseNavigation;
 using SoulsLike.Ui.Status;
 using UnityEditor;

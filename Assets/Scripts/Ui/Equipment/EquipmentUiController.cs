@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services;
-using SoulsLike.Ui.Inventory.Data;
 using UnityEngine;
+using SoulsLike.Ui.Base;
+using SoulsLike.Ui.Inventory;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Equipment

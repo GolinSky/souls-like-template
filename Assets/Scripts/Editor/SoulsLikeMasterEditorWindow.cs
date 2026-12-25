@@ -3,10 +3,9 @@ using System.IO;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using System.Ui.Base;
-using UI.Base;
-using UI.Base.Editor;
 using DoubleL;
+using SoulsLike.Editor.Ui;
+using SoulsLike.Ui.Base;
 
 namespace SoulsLike.EditorTools
 {

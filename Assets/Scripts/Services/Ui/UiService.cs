@@ -4,7 +4,7 @@ using SoulsLike.Ui.Base;
 using UnityEngine;
 using VContainer;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Ui.Base
 {
     public interface IUiService
     {

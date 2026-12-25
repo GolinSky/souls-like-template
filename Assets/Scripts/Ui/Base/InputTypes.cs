@@ -1,4 +1,6 @@
-﻿namespace System.Ui.Base
+﻿using System;
+
+namespace SoulsLike.Ui.Base
 {
     [Serializable]
     public enum InputTypes

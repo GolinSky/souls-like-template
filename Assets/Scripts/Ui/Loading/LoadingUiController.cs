@@ -1,7 +1,7 @@
 using System;
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services;
 using UnityEngine;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Loading

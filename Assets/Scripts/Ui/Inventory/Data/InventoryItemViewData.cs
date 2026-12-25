@@ -3,7 +3,7 @@ using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Equipment;
 using UnityEngine;
 
-namespace SoulsLike.Ui.Inventory.Data
+namespace SoulsLike.Ui.Inventory
 {
     public sealed class InventoryItemViewData
     {

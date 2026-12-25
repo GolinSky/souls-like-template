@@ -4,7 +4,7 @@ using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services;
+using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Status;
 using UnityEngine;
 using VContainer.Unity;

@@ -2,8 +2,8 @@ using System;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Cameras;
-using SoulsLike.Services;
 using UnityEngine;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.LockOn

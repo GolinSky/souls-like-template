@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-namespace UI.Base
+namespace SoulsLike.Ui.Base
 {
     public class CustomButtonToggle : Toggle
     {

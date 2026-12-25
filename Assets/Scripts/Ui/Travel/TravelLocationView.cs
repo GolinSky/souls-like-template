@@ -1,6 +1,6 @@
 using System;
 using SoulsLike.Platform.Scenes;
-using UI.Base;
+using SoulsLike.Ui.Base;
 using UnityEngine;
 using UnityEngine.UI;
 

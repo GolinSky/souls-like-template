@@ -1,4 +1,4 @@
-using SoulsLike.Services;
+using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Loading;
 using UnityEngine;
 using VContainer;

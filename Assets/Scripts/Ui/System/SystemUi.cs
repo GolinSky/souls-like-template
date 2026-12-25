@@ -1,8 +1,7 @@
-using System.Ui.Base;
 using SoulsLike.Ui.Base;
 using UnityEngine;
 
-namespace SoulsLike
+namespace SoulsLike.Ui.SystemMenu
 {
     public class SystemUi : BaseUi
     {

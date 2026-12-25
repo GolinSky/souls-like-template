@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace System.Ui.Base
+namespace SoulsLike.Ui.Base
 {
     public interface ICustomButton
     {

@@ -4,7 +4,6 @@ using NUnit.Framework;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Settings;
-using SoulsLike.Services;
 using SoulsLike.Ui.Base;
 using SoulsLike.Ui.EnemyHealth;
 using UnityEditor;

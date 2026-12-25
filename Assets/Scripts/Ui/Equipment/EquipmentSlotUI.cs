@@ -1,7 +1,7 @@
 using System;
 using MPUIKIT;
 using SoulsLike.Gameplay.Equipment;
-using SoulsLike.Ui.Inventory.Data;
+using SoulsLike.Ui.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;

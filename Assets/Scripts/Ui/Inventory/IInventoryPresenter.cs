@@ -1,5 +1,4 @@
 using SoulsLike.Gameplay.Equipment;
-using SoulsLike.Ui.Inventory.Data;
 
 namespace SoulsLike.Ui.Inventory
 {

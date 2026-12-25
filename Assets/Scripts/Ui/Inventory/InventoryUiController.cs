@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Platform.Input;
-using SoulsLike.Services;
-using SoulsLike.Ui.Inventory.Data;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Inventory

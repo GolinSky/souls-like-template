@@ -4,8 +4,8 @@ using System.Threading;
 using SoulsLike.Composition;
 using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.World;
-using SoulsLike.Services.Fade;
 using UnityEngine;
+using SoulsLike.Ui.Fade;
 using VContainer.Unity;
 
 namespace SoulsLike.Flow

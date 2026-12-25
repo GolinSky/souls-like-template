@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Platform.Settings;
-using SoulsLike.Services;
 using UnityEngine;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Settings
