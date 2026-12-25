@@ -178,8 +178,8 @@ Focus state is retained when `Bind` refreshes an item. `EquipmentUi.Show` restor
 | [`IEquipmentRoute`](../../../../Assets/Scripts/Ui/Equipment/IEquipmentRoute.cs) | `SoulsLike.Ui.Equipment` | Pause navigation route interface (inherits `IPauseNavigationRoute`). Exposes `InventoryRequested` event and `SelectItem` method. |
 | [`EquipmentSlotUI`](../../../../Assets/Scripts/Ui/Equipment/EquipmentSlotUI.cs) | `SoulsLike.Ui.Equipment` | Interactive slot view component handling Unity EventSystem events (`ISelectHandler`, `IDeselectHandler`, `IPointerClickHandler`, `ISubmitHandler`, `IMoveHandler`). |
 | [`CharacterStatsUi`](../../../../Assets/Scripts/Ui/Inventory/CharacterStatsUi.cs) | `SoulsLike.Ui.Inventory` | Reusable character attribute and combat stat panel shared between Equipment and Inventory screens. |
-| [`EquipmentComponent`](../../../../Assets/Scripts/Components/Equipment/EquipmentComponent.cs) | `SoulsLike.Entities.Character.Components.Equipment` | Domain component managing equipped inventory entries, slot assignments, active weapon cycling, and hand modes. |
-| [`EquipmentSlotCatalog`](../../../../Assets/Scripts/Components/Equipment/EquipmentSlots.cs) | `SoulsLike.Entities.Character.Components.Equipment` | Static catalog defining slot groups, compatibility groups, cyclability, and display names for all 28 slots. |
+| [`EquipmentComponent`](../../../../Assets/Scripts/Components/Equipment/EquipmentComponent.cs) | `SoulsLike.Gameplay.Equipment` | Domain component managing equipped inventory entries, slot assignments, active weapon cycling, and hand modes. |
+| [`EquipmentSlotCatalog`](../../../../Assets/Scripts/Components/Equipment/EquipmentSlots.cs) | `SoulsLike.Gameplay.Equipment` | Static catalog defining slot groups, compatibility groups, cyclability, and display names for all 28 slots. |
 
 ### VContainer DI Registration & Lifecycle
 `EquipmentUiController` is registered as a Singleton in `CharacterFactory.cs` under the player's `CharacterScope`:

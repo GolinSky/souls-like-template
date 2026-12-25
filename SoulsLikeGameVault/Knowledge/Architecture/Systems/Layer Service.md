@@ -110,7 +110,7 @@ To prevent preview models and interaction triggers from interfering with physics
 ### 5.1 `ILayerService` Interface
 
 ```csharp
-namespace SoulsLike.Services.Layer
+namespace SoulsLike.Platform.Layer
 {
     public interface ILayerService
     {

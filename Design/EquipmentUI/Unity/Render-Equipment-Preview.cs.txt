@@ -25,31 +25,31 @@ try
     var ui = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene); ui.transform.SetParent(canvasGo.transform,false);
     var rect = (UnityEngine.RectTransform)ui.transform; rect.anchorMin = UnityEngine.Vector2.zero; rect.anchorMax=UnityEngine.Vector2.one; rect.offsetMin=rect.offsetMax=UnityEngine.Vector2.zero;
     foreach(var group in ui.GetComponentsInChildren<UnityEngine.CanvasGroup>(true)) group.alpha=1;
-    var db = UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ItemDatabase>("Assets/Settings/Data/Items/ItemDatabase.asset");
-    var catalog = new SoulsLike.Items.ItemCatalog(db,
-        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.WeaponDatabase>("Assets/Settings/Data/Items/WeaponDatabase.asset"),
-        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ShieldDatabase>("Assets/Settings/Data/Items/ShieldDatabase.asset"),
-        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ConsumableDatabase>("Assets/Settings/Data/Items/ConsumableDatabase.asset"));
-    var constructor = typeof(SoulsLike.Ui.Inventory.Data.InventoryItemViewData).GetConstructors(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Single();
-    SoulsLike.Ui.Inventory.Data.InventoryItemViewData Item(SoulsLike.Items.ItemId id,int count) =>
-        (SoulsLike.Ui.Inventory.Data.InventoryItemViewData)constructor.Invoke(new object[]{new SoulsLike.Entities.Character.Components.Inventory.InventoryEntry(SoulsLike.Entities.Character.Components.Inventory.InventoryEntryId.Create(),id,count),db.GetRequired(id),catalog.GetStats(id),catalog.GetSkillIcon(id),true,string.Empty,true});
-    var sword=Item(SoulsLike.Items.ItemId.GreatSword,1); var shield=Item(SoulsLike.Items.ItemId.WoodenShield,1); var flask=Item(SoulsLike.Items.ItemId.CrimsonFlask,5);
+    var db = UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Gameplay.Equipment.ItemDatabase>("Assets/Settings/Data/Items/ItemDatabase.asset");
+    var catalog = new SoulsLike.Gameplay.Equipment.ItemCatalog(db,
+        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Gameplay.Equipment.WeaponDatabase>("Assets/Settings/Data/Items/WeaponDatabase.asset"),
+        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Gameplay.Equipment.ShieldDatabase>("Assets/Settings/Data/Items/ShieldDatabase.asset"),
+        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Gameplay.Equipment.ConsumableDatabase>("Assets/Settings/Data/Items/ConsumableDatabase.asset"));
+    var constructor = typeof(SoulsLike.Ui.Inventory.InventoryItemViewData).GetConstructors(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Single();
+    SoulsLike.Ui.Inventory.InventoryItemViewData Item(SoulsLike.Gameplay.Equipment.ItemId id,int count) =>
+        (SoulsLike.Ui.Inventory.InventoryItemViewData)constructor.Invoke(new object[]{new SoulsLike.Gameplay.Equipment.InventoryEntry(SoulsLike.Gameplay.Equipment.InventoryEntryId.Create(),id,count),db.GetRequired(id),catalog.GetStats(id),catalog.GetSkillIcon(id),true,string.Empty,true});
+    var sword=Item(SoulsLike.Gameplay.Equipment.ItemId.GreatSword,1); var shield=Item(SoulsLike.Gameplay.Equipment.ItemId.WoodenShield,1); var flask=Item(SoulsLike.Gameplay.Equipment.ItemId.CrimsonFlask,5);
     var slots=ui.GetComponentsInChildren<SoulsLike.Ui.Equipment.EquipmentSlotUI>(true);
-    for(int i=0;i<slots.Length;i++) slots[i].Bind((SoulsLike.Entities.Character.Components.Equipment.EquipmentSlotId)i,null,false);
-    slots[0].Bind(SoulsLike.Entities.Character.Components.Equipment.EquipmentSlotId.RightHand1,sword);
-    slots[3].Bind(SoulsLike.Entities.Character.Components.Equipment.EquipmentSlotId.LeftHand1,shield);
-    slots[18].Bind(SoulsLike.Entities.Character.Components.Equipment.EquipmentSlotId.QuickItem1,flask);
+    for(int i=0;i<slots.Length;i++) slots[i].Bind((SoulsLike.Gameplay.Equipment.EquipmentSlotId)i,null,false);
+    slots[0].Bind(SoulsLike.Gameplay.Equipment.EquipmentSlotId.RightHand1,sword);
+    slots[3].Bind(SoulsLike.Gameplay.Equipment.EquipmentSlotId.LeftHand1,shield);
+    slots[18].Bind(SoulsLike.Gameplay.Equipment.EquipmentSlotId.QuickItem1,flask);
     var characterGo=new UnityEngine.GameObject("PreviewCharacterData"); characterGo.SetActive(false); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(characterGo,scene);
-    var character=characterGo.AddComponent<SoulsLike.Entities.Character.Character>();
-    var data=UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Entities.Character.CharacterData>("Assets/Settings/Data/CharacterData.asset");
-    typeof(SoulsLike.Entities.Character.Character).GetField("_characterData",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(character,data);
+    var character=characterGo.AddComponent<SoulsLike.Gameplay.Characters.Character>();
+    var data=UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Gameplay.Characters.CharacterData>("Assets/Settings/Data/CharacterData.asset");
+    typeof(SoulsLike.Gameplay.Characters.Character).GetField("_characterData",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(character,data);
     var view=ui.GetComponent<SoulsLike.Ui.Equipment.EquipmentUi>();
     view.CharacterStats.Display(character,sword.Weight+shield.Weight+flask.Weight,45f+character.Attributes.Endurance*1.5f,sword.Stats.PhysicalAttack,shield.Stats.PhysicalAttack);
     view.DisplayPlayerSummary(character);
     var lore=ui.GetComponentInChildren<SoulsLike.Ui.Inventory.LoreCardUi>(true);
     var texts=ui.GetComponentsInChildren<TMPro.TMP_Text>(true);
     texts.Single(t=>t.name=="LoadoutSummaryText").text="3 equipped · 28 slots";
-    void Selected(int index,string name,string slotName,SoulsLike.Ui.Inventory.Data.InventoryItemViewData item)
+    void Selected(int index,string name,string slotName,SoulsLike.Ui.Inventory.InventoryItemViewData item)
     {
         foreach(var slot in slots)slot.OnDeselect(null); slots[index].OnSelect(null);
         texts.Single(t=>t.name=="SelectedSlotText").text=slotName;

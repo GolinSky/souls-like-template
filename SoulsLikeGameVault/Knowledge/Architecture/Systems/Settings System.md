@@ -57,9 +57,9 @@ The Audio subsystem exemplifies how domain-segregated settings are defined, owne
 Settings contracts are split into a read-only interface and a mutable, serializable DTO:
 
 #### Interface: `IAudioSettingsData`
-Defined in `SoulsLike.Services.Audio.Data`:
+Defined in `SoulsLike.Platform.Audio`:
 ```csharp
-namespace SoulsLike.Services.Audio.Data
+namespace SoulsLike.Platform.Audio
 {
     public interface IAudioSettingsData
     {
@@ -72,9 +72,9 @@ namespace SoulsLike.Services.Audio.Data
 ```
 
 #### Concrete DTO: `AudioSettingsData`
-Defined in `SoulsLike.Services.Audio.Data`:
+Defined in `SoulsLike.Platform.Audio`:
 ```csharp
-namespace SoulsLike.Services.Audio.Data
+namespace SoulsLike.Platform.Audio
 {
     [Serializable]
     public class AudioSettingsData : IAudioSettingsData
@@ -167,7 +167,7 @@ public class AudioService : IAudioService, IInitializable, IDisposable
 
 ### 2.3 Reactive Observers: `CharacterAudioComponent` & `AmbienceSystem`
 
-Consumers implement `SoulsLike.Services.IObserver<IAudioSettingsData>`:
+Consumers implement `SoulsLike.Core.IObserver<IAudioSettingsData>`:
 
 ```csharp
 public sealed class CharacterAudioComponent : BaseComponent, IObserver<IAudioSettingsData>
@@ -244,7 +244,7 @@ All future settings in the project should follow this exact pattern:
 ### Example: Blueprint for Graphics Settings
 
 ```csharp
-namespace SoulsLike.Services.Graphics.Data
+namespace SoulsLike.Platform.Settings
 {
     public interface IGraphicsSettingsData
     {
@@ -346,7 +346,7 @@ graph TD
 
 1. **Keep DTOs Pure**: Settings DTOs and interfaces must contain only serializable data and validation clamps. Do not put engine or hardware manipulation logic inside DTOs.
 2. **Domain Service Ownership**: The domain service is the authoritative source of truth for its domain settings during runtime.
-3. **Use Generic Observers**: Use `SoulsLike.Services.IObserver<T>` for change propagation. Avoid creating redundant custom event delegates for settings updates.
+3. **Use Generic Observers**: Use `SoulsLike.Core.IObserver<T>` for change propagation. Avoid creating redundant custom event delegates for settings updates.
 4. **Lifecycle Cleanliness**: Any component registering as an observer must unregister in `OnDestroy()` or `Dispose()`.
 5. **VContainer Scoping**: Domain services are registered in `ProjectScope` as singletons (`Lifetime.Singleton`), making them accessible across scene transitions.
 6. **No Defensive Null Boilerplate**: Injected dependencies are mandatory and fail-fast via VContainer; do not add redundant null-guard clauses or try-catch boilerplate around DI.

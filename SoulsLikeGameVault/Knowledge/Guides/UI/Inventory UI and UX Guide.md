@@ -246,7 +246,7 @@ Managed by `InventoryViewStateController` manipulating `CanvasGroup` visibility 
 | [`ItemDetailsUi`](../../../../Assets/Scripts/Ui/Inventory/ItemDetailsUi.cs) | `SoulsLike.Ui.Inventory` | Detailed item specs card (damage ratings, scaling grades, requirements, weapon skill). |
 | [`LoreCardUi`](../../../../Assets/Scripts/Ui/Inventory/LoreCardUi.cs) | `SoulsLike.Ui.Inventory` | Lore text card displaying item artwork, title, effect summary, and extended narrative text. |
 | [`CharacterStatsUi`](../../../../Assets/Scripts/Ui/Inventory/CharacterStatsUi.cs) | `SoulsLike.Ui.Inventory` | Character attributes and attack comparison panel. |
-| [`InventoryItemViewData`](../../../../Assets/Scripts/Ui/Inventory/Data/InventoryItemViewData.cs) | `SoulsLike.Ui.Inventory.Data` | UI presentation data model computed from `InventoryEntry`, `ItemCatalog`, `EquipmentComponent`, and `CharacterAttributeStats`. |
+| [`InventoryItemViewData`](../../../../Assets/Scripts/Ui/Inventory/Data/InventoryItemViewData.cs) | `SoulsLike.Ui.Inventory` | UI presentation data model computed from `InventoryEntry`, `ItemCatalog`, `EquipmentComponent`, and `CharacterAttributeStats`. |
 
 ### VContainer DI Registration & Lifecycle
 `InventoryUiController` is registered as a Singleton in `CharacterFactory.cs` under the player's `CharacterScope`:

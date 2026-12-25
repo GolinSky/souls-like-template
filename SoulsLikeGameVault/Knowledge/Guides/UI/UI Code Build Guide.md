@@ -82,11 +82,11 @@ namespace SoulsLike.Ui.MainMenu
 ```
 
 ### C. Create UI Controller Script (`<FeatureName>UiController.cs`)
-Inherits from `UiController` (from `SoulsLike`) and implements `IInitializable` (from `VContainer.Unity`) as well as the Presenter interface (`I<FeatureName>Presenter`).
+Inherits from `UiController` (from `SoulsLike.Ui.Base`) and implements `IInitializable` (from `VContainer.Unity`) as well as the Presenter interface (`I<FeatureName>Presenter`).
 
 ```csharp
-using SoulsLike.Orchestrators.MainMenu;
-using SoulsLike.Services;
+using SoulsLike.Flow;
+using SoulsLike.Ui.Base;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.MainMenu
