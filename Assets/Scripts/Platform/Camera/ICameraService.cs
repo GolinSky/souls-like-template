@@ -7,9 +7,10 @@ namespace SoulsLike.Platform.Cameras
     {
         void SetTarget(Transform target);
         void UpdateFollowTarget(bool grounded, float verticalVelocity);
-        void UpdateRotation(Vector2 look);
+        /// <summary>A null target releases an active lock-on.</summary>
+        void UpdateRotation(Vector2 look, CameraLockOnTarget? lockOnTarget);
         float GetYaw();
-        void SetLockOnTarget(long? targetEntityId);
+        void SetLockOnTarget(in CameraLockOnTarget target);
         void ClearLockOnTarget();
         void RecenterCamera();
         Camera GetMainCamera();

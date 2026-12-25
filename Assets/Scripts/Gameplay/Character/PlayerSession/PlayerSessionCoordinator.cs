@@ -129,6 +129,17 @@ namespace SoulsLike.Gameplay.Characters
             _character.Tick(_pendingInput);
         }
 
+        /// <summary>Reads the living lock-on target for the camera, or null when there is none.</summary>
+        public CameraLockOnTarget? ReadCameraLockOnTarget()
+        {
+            return _targetingService.TryGetCurrentTarget(out TargetingSnapshot snapshot) && snapshot.IsAlive
+                ? ToCameraTarget(snapshot)
+                : null;
+        }
+
+        private static CameraLockOnTarget ToCameraTarget(in TargetingSnapshot snapshot) =>
+            new CameraLockOnTarget(snapshot.EntityId, snapshot.Position, snapshot.LockPoint);
+
         private void ClearInput()
         {
             _interactionController.ClearTarget();
@@ -162,7 +173,7 @@ namespace SoulsLike.Gameplay.Characters
                 && _targetingService.TryGetCurrentTarget(out TargetingSnapshot snapshot))
             {
                 _character.SetLockOnTarget(true, snapshot.EntityId);
-                _cameraService.SetLockOnTarget(snapshot.EntityId);
+                _cameraService.SetLockOnTarget(ToCameraTarget(snapshot));
             }
             else
             {

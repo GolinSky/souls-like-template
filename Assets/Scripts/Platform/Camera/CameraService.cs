@@ -1,9 +1,7 @@
-using System;
 using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Input;
 using SoulsLike.Platform.Settings;
 using VContainer;
@@ -96,8 +94,7 @@ namespace SoulsLike.Platform.Cameras
         private Tween _zoomTween;
         private Tween _rigTween;
         private Tween _lockAimTiltTween;
-        private long? _lockOnTargetEntityId;
-        private IEntityLocator _entityLocator;
+        private long? _lockOnTargetId;
         private IInputService _inputService;
         private ISettingsService _settingsService;
         private CameraData _cameraData;
@@ -138,12 +135,10 @@ namespace SoulsLike.Platform.Cameras
 
         [Inject]
         public void Construct(
-            IEntityLocator entityLocator,
             IInputService inputService,
             CameraData cameraData,
             ISettingsService settingsService)
         {
-            _entityLocator = entityLocator;
             _inputService = inputService;
             _settingsService = settingsService;
             _cameraData = cameraData;
@@ -258,38 +253,25 @@ namespace SoulsLike.Platform.Cameras
                 .SetEase(ZOOM_EASE);
         }
 
-        public void SetLockOnTarget(long? targetEntityId)
+        public void SetLockOnTarget(in CameraLockOnTarget target)
         {
-            if (!targetEntityId.HasValue)
-            {
-                ClearLockOnTarget();
-                return;
-            }
-
             _lockAimTiltTween?.Kill();
-            if (_lockOnTargetEntityId == targetEntityId)
+            if (_lockOnTargetId == target.Id)
             {
                 cinemachineCamera.LookAt = _lockLookAtTarget;
                 return;
             }
 
-            bool wasUnlocked = !_lockOnTargetEntityId.HasValue;
-            _lockOnTargetEntityId = targetEntityId;
+            bool wasUnlocked = !_lockOnTargetId.HasValue;
+            _lockOnTargetId = target.Id;
 
             if (wasUnlocked)
             {
-                if (TryGetLockTarget(out TargetingSnapshot snapshot))
-                {
-                    Vector3 cameraToTarget = snapshot.LockPoint - targetCamera.transform.position;
-                    float depth = Mathf.Max(
-                        Vector3.Dot(cameraToTarget, targetCamera.transform.forward),
-                        LOCK_INITIAL_FOCUS_MIN_DISTANCE);
-                    _filteredLockPoint = targetCamera.transform.position + targetCamera.transform.forward * depth;
-                }
-                else
-                {
-                    _filteredLockPoint = targetCamera.transform.position + targetCamera.transform.forward * LOCK_INITIAL_FOCUS_MIN_DISTANCE;
-                }
+                Vector3 cameraToTarget = target.LockPoint - targetCamera.transform.position;
+                float depth = Mathf.Max(
+                    Vector3.Dot(cameraToTarget, targetCamera.transform.forward),
+                    LOCK_INITIAL_FOCUS_MIN_DISTANCE);
+                _filteredLockPoint = targetCamera.transform.position + targetCamera.transform.forward * depth;
 
                 _lockPointVelocity = Vector3.zero;
                 _lockLookAtTarget.position = _filteredLockPoint;
@@ -323,7 +305,7 @@ namespace SoulsLike.Platform.Cameras
 
         public void ClearLockOnTarget()
         {
-            if (!_lockOnTargetEntityId.HasValue)
+            if (!_lockOnTargetId.HasValue)
             {
                 return;
             }
@@ -343,7 +325,7 @@ namespace SoulsLike.Platform.Cameras
                     0f);
             }
 
-            _lockOnTargetEntityId = null;
+            _lockOnTargetId = null;
             cinemachineCamera.LookAt = null;
             ResetLockModeState();
 
@@ -393,17 +375,17 @@ namespace SoulsLike.Platform.Cameras
             _settings = SettingsDataUtility.Copy(settings);
         }
 
-        public void UpdateRotation(Vector2 look)
+        public void UpdateRotation(Vector2 look, CameraLockOnTarget? lockOnTarget)
         {
-            if (_lockOnTargetEntityId.HasValue)
+            if (_lockOnTargetId.HasValue)
             {
-                if (TryGetLockTarget(out TargetingSnapshot snapshot))
+                if (lockOnTarget is CameraLockOnTarget target)
                 {
-                    UpdateStableLockDirection(snapshot);
-                    UpdateLockBearingRate(snapshot, Time.deltaTime);
+                    UpdateStableLockDirection(target);
+                    UpdateLockBearingRate(target, Time.deltaTime);
                     UpdateLockBodyYaw(Time.deltaTime);
-                    UpdateLockLookAtTarget(snapshot, Time.deltaTime);
-                    UpdateLockAimPitch(snapshot, Time.deltaTime);
+                    UpdateLockLookAtTarget(target, Time.deltaTime);
+                    UpdateLockAimPitch(target, Time.deltaTime);
                 }
                 else
                 {
@@ -411,13 +393,13 @@ namespace SoulsLike.Platform.Cameras
                 }
             }
 
-            if (!_lockOnTargetEntityId.HasValue && look.sqrMagnitude > 0f)
+            if (!_lockOnTargetId.HasValue && look.sqrMagnitude > 0f)
             {
                 ApplyFreeLook(look);
             }
 
             _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
-            if (!_lockOnTargetEntityId.HasValue)
+            if (!_lockOnTargetId.HasValue)
             {
                 _cinemachineTargetPitch = ClampAngle(
                     _cinemachineTargetPitch,
@@ -452,9 +434,9 @@ namespace SoulsLike.Platform.Cameras
                 * sensitivityMultiplier * verticalMultiplier;
         }
 
-        private void UpdateStableLockDirection(TargetingSnapshot snapshot)
+        private void UpdateStableLockDirection(in CameraLockOnTarget target)
         {
-            Vector3 toRoot = snapshot.Position - _followTarget.position;
+            Vector3 toRoot = target.Position - _followTarget.position;
             Vector3 planarDirection = Vector3.ProjectOnPlane(toRoot, Vector3.up);
             float planarDistance = planarDirection.magnitude;
 
@@ -479,9 +461,9 @@ namespace SoulsLike.Platform.Cameras
             }
         }
 
-        private void UpdateLockBearingRate(TargetingSnapshot snapshot, float deltaTime)
+        private void UpdateLockBearingRate(in CameraLockOnTarget target, float deltaTime)
         {
-            Vector3 toTargetRoot = snapshot.Position - _followTarget.position;
+            Vector3 toTargetRoot = target.Position - _followTarget.position;
             Vector3 planarDirection = Vector3.ProjectOnPlane(toTargetRoot, Vector3.up);
 
             float rawBearingRate = 0f;
@@ -582,9 +564,9 @@ namespace SoulsLike.Platform.Cameras
                 deltaTime);
         }
 
-        private void UpdateLockAimPitch(TargetingSnapshot snapshot, float deltaTime)
+        private void UpdateLockAimPitch(in CameraLockOnTarget target, float deltaTime)
         {
-            Vector3 toTarget = snapshot.Position - _sourceTarget.position;
+            Vector3 toTarget = target.Position - _sourceTarget.position;
             toTarget.y = 0f;
             float targetTilt = Mathf.Lerp(
                 LOCK_BASE_PITCH,
@@ -605,9 +587,9 @@ namespace SoulsLike.Platform.Cameras
             _isPitchOrbiting = Mathf.Abs(_cinemachineRecomposer.Tilt - targetTilt) > 0.1f;
         }
 
-        private void UpdateLockLookAtTarget(TargetingSnapshot snapshot, float deltaTime)
+        private void UpdateLockLookAtTarget(in CameraLockOnTarget target, float deltaTime)
         {
-            Vector3 desiredLockPoint = snapshot.LockPoint;
+            Vector3 desiredLockPoint = target.LockPoint;
             float heightOffset = desiredLockPoint.y - _followTarget.position.y;
             float clampedHeight = Mathf.Clamp(heightOffset, LOCK_MIN_FOCUS_HEIGHT, LOCK_MAX_FOCUS_HEIGHT);
             desiredLockPoint.y = _followTarget.position.y + clampedHeight;
@@ -622,26 +604,6 @@ namespace SoulsLike.Platform.Cameras
 
             _lockLookAtTarget.position = _filteredLockPoint;
             cinemachineCamera.LookAt = _lockLookAtTarget;
-        }
-
-        private bool TryGetLockTarget(out TargetingSnapshot snapshot)
-        {
-            snapshot = default;
-            if (!_lockOnTargetEntityId.HasValue
-                || !_entityLocator.TryGetEntity(_lockOnTargetEntityId.Value, out IEntity entity))
-            {
-                return false;
-            }
-
-            if (!entity.TryGetComponent(out TargetingCommand command))
-            {
-                throw new InvalidOperationException(
-                    $"Target entity {entity.Id} ({entity.EntityType}) is missing "
-                    + $"{nameof(TargetingCommand)}.");
-            }
-
-            snapshot = command.Read();
-            return snapshot.IsAlive;
         }
 
         private void BeginLockTargetChange()

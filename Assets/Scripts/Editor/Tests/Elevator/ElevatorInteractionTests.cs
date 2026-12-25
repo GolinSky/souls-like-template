@@ -281,9 +281,9 @@ namespace SoulsLike.Editor.Tests.Elevator
 
             public void SetTarget(Transform target) { }
             public void UpdateFollowTarget(bool grounded, float verticalVelocity) { }
-            public void UpdateRotation(Vector2 look) { }
+            public void UpdateRotation(Vector2 look, CameraLockOnTarget? lockOnTarget) { }
             public float GetYaw() => 0f;
-            public void SetLockOnTarget(long? targetEntityId) { }
+            public void SetLockOnTarget(in CameraLockOnTarget target) { }
             public void ClearLockOnTarget() { }
             public void RecenterCamera() { }
             public Camera GetMainCamera() => null;

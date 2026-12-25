@@ -45,7 +45,7 @@ namespace SoulsLike.Gameplay.Characters
                 Vector2 look = snapshot.CanRotateCamera
                     ? _inputService.CharacterActions.Look.ReadValue<Vector2>()
                     : Vector2.zero;
-                _cameraService.UpdateRotation(look);
+                _cameraService.UpdateRotation(look, _session.ReadCameraLockOnTarget());
             }
         }
     }

@@ -147,12 +147,12 @@ namespace SoulsLike.Editor.Tests.EnemyHealth
             {
             }
 
-            public void UpdateRotation(Vector2 look)
+            public void UpdateRotation(Vector2 look, CameraLockOnTarget? lockOnTarget)
             {
             }
 
             public float GetYaw() => 0f;
-            public void SetLockOnTarget(long? targetEntityId)
+            public void SetLockOnTarget(in CameraLockOnTarget target)
             {
             }
 

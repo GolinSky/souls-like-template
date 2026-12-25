@@ -5,11 +5,6 @@ SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Comba
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.Mathf  # R7; Gameplay/Movement -> UnityEngine
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.EntityType  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntity  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.IEntityLocator  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.TargetingCommand  # R4; Platform/Camera -> Gameplay/Entities
-SoulsLike.Platform.Cameras.CameraService -> SoulsLike.Gameplay.Entities.TargetingSnapshot  # R4; Platform/Camera -> Gameplay/Entities
 SoulsLike.Platform.PreviewRender.IPreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.PreviewRender.PreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.Scenes.SceneModel -> UnityEngine.SceneManagement.Scene  # R7; Platform/Scenes -> UnityEngine
