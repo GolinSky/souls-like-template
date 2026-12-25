@@ -129,6 +129,7 @@ RegisterScriptableObject<SceneData>
 RegisterScriptableObject<LocationData>
 Register<SceneModel>(Singleton) AsSelf
 Register<SceneService>(Singleton) As<ISceneService>
+Register<GameplayClock>(Singleton) AsImplementedInterfaces | ITickable
 Register<SaveService>(Singleton) As<ISaveService>
 RegisterScriptableObject<SettingsDefaultsData>
 Register<GraphicsSettingsApplier>(Singleton) AsSelf As<IGraphicsSettingsApplier>

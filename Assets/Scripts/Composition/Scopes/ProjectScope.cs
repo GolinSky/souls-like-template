@@ -33,6 +33,7 @@ namespace SoulsLike.Composition
             builder.RegisterScriptableObject<LocationData>();
             builder.Register<SceneModel>(Lifetime.Singleton).AsSelf();
             builder.Register<SceneService>(Lifetime.Singleton).As<ISceneService>();
+            builder.Register<GameplayClock>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<SaveService>(Lifetime.Singleton).As<ISaveService>();
             builder.RegisterScriptableObject<SettingsDefaultsData>();
             builder.Register<GraphicsSettingsApplier>(Lifetime.Singleton).AsSelf().As<IGraphicsSettingsApplier>();
