@@ -2,10 +2,10 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Gameplay.World;
+using SoulsLike.Gameplay.Equipment;
 using UnityEngine;
 
-namespace SoulsLike.Gameplay.Equipment
+namespace SoulsLike.Gameplay.World
 {
     public enum GroundItemRewardType
     {

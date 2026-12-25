@@ -7,7 +7,7 @@ using SoulsLike.Gameplay.Entities;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Gameplay.Equipment
+namespace SoulsLike.Gameplay.World
 {
     public sealed class GroundItemSystem : MonoBehaviour, IInitializable, IDisposable
     {

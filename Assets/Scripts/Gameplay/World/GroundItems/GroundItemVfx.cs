@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace SoulsLike.Gameplay.Equipment
+namespace SoulsLike.Gameplay.World
 {
     public sealed class GroundItemVfx : MonoBehaviour
     {

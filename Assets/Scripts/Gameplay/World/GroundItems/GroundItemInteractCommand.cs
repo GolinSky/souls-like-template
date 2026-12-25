@@ -1,11 +1,10 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Gameplay.Equipment;
-using SoulsLike.Gameplay.World;
+using SoulsLike.Gameplay.Entities;
 using UnityEngine;
 
-namespace SoulsLike.Gameplay.Entities
+namespace SoulsLike.Gameplay.World
 {
     public sealed class GroundItemInteractCommand : EntityCommand, IInteractableCommand
     {

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
+using SoulsLike.Gameplay.World;
 using UnityEditor;
 using UnityEngine;
 

@@ -1,7 +1,6 @@
 using System;
 using SoulsLike.Core;
 using SoulsLike.Gameplay.Combat;
-using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.World;
 using UnityEngine;

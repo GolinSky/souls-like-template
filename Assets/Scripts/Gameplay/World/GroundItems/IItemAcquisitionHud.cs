@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Gameplay.Entities
+namespace SoulsLike.Gameplay.World
 {
     public interface IItemAcquisitionHud
     {

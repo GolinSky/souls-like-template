@@ -5,7 +5,6 @@ using System.Linq;
 using NUnit.Framework;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -37,7 +36,7 @@ namespace SoulsLike.Editor.Tests.Configuration
         }
 
         [TestCase(typeof(LadderView), "Assets/Scripts/Gameplay/World/Ladder/LadderView.cs")]
-        [TestCase(typeof(GroundItem), "Assets/Scripts/Gameplay/Equipment/Items/GroundItem.cs")]
+        [TestCase(typeof(GroundItem), "Assets/Scripts/Gameplay/World/GroundItems/GroundItem.cs")]
         [TestCase(typeof(EnemySpawner), "Assets/Scripts/Gameplay/Enemy/EnemySpawner.cs")]
         public void AuthoredScenes_HaveRequiredConfiguration(Type componentType, string scriptPath)
         {

@@ -1,7 +1,8 @@
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
 using PlayerCharacter = SoulsLike.Gameplay.Characters.Character;
 
-namespace SoulsLike.Gameplay.Entities
+namespace SoulsLike.Gameplay.World
 {
     public sealed class GroundItemCollectionCommand : EntityCommand
     {
