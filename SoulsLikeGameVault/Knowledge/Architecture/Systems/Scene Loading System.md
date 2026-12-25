@@ -24,6 +24,6 @@ Addressables releases a successful scene-load handle when its scene unload compl
 
 `GameOrchestrator` forwards calls. Menu/travel callers still prepare pending spawn state before requesting a load; the service gate does not protect that earlier mutation. See [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent]] for the remaining cross-caller ownership defect.
 
-Source: `Assets/Scripts/Services/Scenes/SceneService.cs`, `Assets/Scripts/Orchestrators/Game/GameOrchestrator.cs`, and `Assets/Settings/Data/SceneData.asset`.
+Source: `Assets/Scripts/Platform/Scenes/SceneService.cs`, `Assets/Scripts/Orchestrators/Game/GameOrchestrator.cs`, and `Assets/Settings/Data/SceneData.asset`.
 
 The original sequential/rollback experiment is historical: [[History/Records/DefaultLocation Memory Optimization Phase 6 Bounded Loading]]. The user superseded it with model-owned state, concurrent dependencies, and fail-fast propagation in [[History/Records/Scene Loading Model State and Fail Fast Policy]]. This is not a memory-budget acceptance result.

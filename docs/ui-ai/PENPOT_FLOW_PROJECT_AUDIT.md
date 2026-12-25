@@ -43,7 +43,7 @@ Primary implementation points:
 - `Assets/Scripts/Ui/Base/UiController.cs` delegates creation to `IUiService`.
 - `Assets/Scripts/Ui/Base/UiService.cs` owns the normal UI parent and overlay canvas.
 - `Assets/Scripts/Composition/Factories/UiFactory.cs` resolves, loads, instantiates, validates, and scopes UI prefabs.
-- `Assets/Scripts/Services/AssetService/Data/AssetMappingData.cs` maps UI class names to Addressable prefab references.
+- `Assets/Scripts/Platform/Assets/Data/AssetMappingData.cs` maps UI class names to Addressable prefab references.
 - `Assets/Scripts/Composition/Scopes/SharedSceneScope.cs` registers `UiFactory` and `UiService`.
 - `Assets/Scripts/Composition/Scopes/CoreScope.cs`, `CharacterFactory.cs`, and `MainMenuScope.cs` register feature controllers according to lifetime/ownership.
 

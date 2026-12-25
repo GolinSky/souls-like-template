@@ -27,7 +27,7 @@ tags:
 ## 1. System Overview & Architecture
 
 The system coordinates between three primary components:
-- **`CameraService`** ([`Assets/Scripts/Services/CameraService/CameraService.cs`](../../../../Assets/Scripts/Services/CameraService/CameraService.cs)): Manages Cinemachine 3 virtual cameras, rig blending, look pitch/yaw, vertical follow smoothing with airborne lag, and target look-at tracking.
+- **`CameraService`** ([`Assets/Scripts/Platform/Camera/CameraService.cs`](../../../../Assets/Scripts/Platform/Camera/CameraService.cs)): Manages Cinemachine 3 virtual cameras, rig blending, look pitch/yaw, vertical follow smoothing with airborne lag, and target look-at tracking.
 - **`TargetingService`** ([`Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs`](../../../../Assets/Scripts/Gameplay/Combat/Targeting/TargetingService.cs)): Manages spatial target acquisition and validity checking across `EntityType.Enemy` actors within $20.0\text{m}$.
 - **`MovementComponent`** ([`Assets/Scripts/Gameplay/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Gameplay/Movement/MovementComponent.cs)): Governs motor physics, ground probing, directional facing, and speed scaling in both `Free` and `LockedOn` modes.
 
@@ -110,7 +110,7 @@ flowchart TD
 
 ## 4. Camera Follow Dynamics & Vertical Smoothing
 
-To keep jumping and landing readable without jarring camera snaps, [`CameraService.UpdateFollowTarget`](../../../../Assets/Scripts/Services/CameraService/CameraService.cs) implements vertical lag filtering:
+To keep jumping and landing readable without jarring camera snaps, [`CameraService.UpdateFollowTarget`](../../../../Assets/Scripts/Platform/Camera/CameraService.cs) implements vertical lag filtering:
 
 | State | Smooth Time | Max Speed | Vertical Lag Window |
 |---|---:|---:|---|

@@ -40,8 +40,8 @@ In an isolated save fixture, make the settings write fail (for example, a fake s
 
 ### Evidence
 
-- Assets/Scripts/Services/Save/SaveService.cs:65-94 — Save ignores TryWriteLocal failure beyond logging and returning.
-- Assets/Scripts/Services/Settings/SettingsService.cs:141-160,250-262 — Commit unconditionally updates Current and clears edit state.
+- Assets/Scripts/Platform/Save/SaveService.cs:65-94 — Save ignores TryWriteLocal failure beyond logging and returning.
+- Assets/Scripts/Platform/Settings/SettingsService.cs:141-160,250-262 — Commit unconditionally updates Current and clears edit state.
 - Assets/Scripts/Ui/Settings/SettingsUiController.cs:163-175 — non-confirmation Apply result closes the UI.
 
 ### Hypotheses

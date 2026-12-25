@@ -39,9 +39,9 @@ Use a disposable fixture containing a known valid save. Inject an interruption a
 
 ### Evidence
 
-- Assets/Scripts/Services/Save/SaveService.cs:77-94,122-136 — direct File.WriteAllText and default-return deserialization error path.
-- Assets/Scripts/Services/Storage/StorageRegistry.cs:21-32 — grace/ladder storage also overwrites the destination directly.
-- Assets/Scripts/Services/Save/SaveStore.cs:24-25 — unreadable saves become new T() via LoadOrCreate.
+- Assets/Scripts/Platform/Save/SaveService.cs:77-94,122-136 — direct File.WriteAllText and default-return deserialization error path.
+- Assets/Scripts/Platform/Storage/StorageRegistry.cs:21-32 — grace/ladder storage also overwrites the destination directly.
+- Assets/Scripts/Platform/Save/SaveStore.cs:24-25 — unreadable saves become new T() via LoadOrCreate.
 
 ### Hypotheses
 

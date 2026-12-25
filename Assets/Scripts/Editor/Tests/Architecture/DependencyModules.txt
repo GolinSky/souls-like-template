@@ -14,18 +14,18 @@ Gameplay/Enemy = Gameplay/Enemy
 
 Orchestrators = Flow
 
-Rendering = Platform/Rendering
-Services/AssetService = Platform/Assets
-Services/Audio = Platform/Audio
-Services/CameraService = Platform/Camera
-Services/Input = Platform/Input
-Services/Layer = Platform/Layer
-Services/Navigation = Platform/Navigation
-Services/PreviewRender = Platform/PreviewRender
-Services/Save = Platform/Save
-Services/Scenes = Platform/Scenes
-Services/Settings = Platform/Settings
-Services/Storage = Platform/Storage
+Platform/Assets = Platform/Assets
+Platform/Audio = Platform/Audio
+Platform/Camera = Platform/Camera
+Platform/Input = Platform/Input
+Platform/Layer = Platform/Layer
+Platform/Navigation = Platform/Navigation
+Platform/PreviewRender = Platform/PreviewRender
+Platform/Rendering = Platform/Rendering
+Platform/Save = Platform/Save
+Platform/Scenes = Platform/Scenes
+Platform/Settings = Platform/Settings
+Platform/Storage = Platform/Storage
 
 Ui/Base = Ui/Base
 Ui/Cheats = Ui/Cheats

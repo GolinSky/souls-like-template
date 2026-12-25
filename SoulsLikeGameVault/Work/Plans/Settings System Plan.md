@@ -1348,7 +1348,7 @@ Avoid a project-singleton UI controller holding destroyed scene UI references.
 ## New runtime files
 
 ```text
-Assets/Scripts/Services/Settings/
+Assets/Scripts/Platform/Settings/
 ├── ISettingsService.cs
 ├── SettingsService.cs
 ├── GameSettingsData.cs

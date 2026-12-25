@@ -26,7 +26,7 @@ Graphify turns `Assets/Scripts` into a knowledge graph (`graphify-out/graph.json
 
 ## Important Values
 
-- Scope (`.graphifyignore`): `Assets/Scripts/**` minus `Assets/Scripts/Editor/**` and the generated `Services/Input/ProjectInputActions.cs`.
+- Scope (`.graphifyignore`): `Assets/Scripts/**` minus `Assets/Scripts/Editor/**` and the generated `Platform/Input/ProjectInputActions.cs`.
 - Rebuilds: git hooks (`post-commit`, `post-checkout`, installed by `graphify hook install`) rebuild the code graph after each commit or branch switch. There is no watcher, so uncommitted edits are not in the graph.
 - Current graph: built 2026-09-22 20:01, matching the last commit `4aceaa46`. Every uncommitted change since then is missing from it.
 - Versions: CLI, hooks, skill and MCP all run `graphify` 0.9.125 (MCP pin `graphifyy[mcp]==0.9.125` since 2026-12-15).

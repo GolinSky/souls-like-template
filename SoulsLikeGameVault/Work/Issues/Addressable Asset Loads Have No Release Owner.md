@@ -40,7 +40,7 @@ Trace repeated MainMenu → gameplay → MainMenu creation: UiFactory loads pref
 
 ### Evidence
 
-- Assets/Scripts/Services/AssetService/AddressableAssetService.cs:6-29 — all three APIs LoadAssetAsync/WaitForCompletion without release ownership.
+- Assets/Scripts/Platform/Assets/AddressableAssetService.cs:6-29 — all three APIs LoadAssetAsync/WaitForCompletion without release ownership.
 - Assets/Scripts/Composition/Factories/UiFactory.cs:29-44,48-70 — mapping and prefab loads followed by Object.Instantiate.
 - Assets/Scripts/Composition/Extensions/VContainerExt.cs:10-67 — additional static asset-service consumer.
 - Repository-wide authored C# search for Addressables.Release/ReleaseInstance found only SceneService.cs:116, which releases a scene unload operation, not these asset loads.
