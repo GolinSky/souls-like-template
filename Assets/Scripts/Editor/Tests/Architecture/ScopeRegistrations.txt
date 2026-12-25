@@ -110,6 +110,10 @@ Register<PlatformRideCommand>(Singleton) AsSelf AsImplementedInterfaces | IIniti
 Register<EnemyPerception>(Singleton) AsSelf
 Register<EnemyRandomStreams>(Singleton) AsSelf
 Register<EnemyActionSelector>(Singleton) AsSelf
+Register<EnemySteering>(Singleton) AsSelf
+Register<EnemyCombatGoal>(Singleton) AsSelf
+Register<EnemySearchGoal>(Singleton) AsSelf
+Register<EnemyPatrolGoal>(Singleton) AsSelf
 Register<EnemyController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
 [LoadingScope]
 Register<UiFactory>(Singleton) AsSelf AsImplementedInterfaces

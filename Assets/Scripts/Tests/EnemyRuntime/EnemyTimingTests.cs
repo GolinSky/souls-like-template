@@ -35,23 +35,25 @@ namespace SoulsLike.Tests.EnemyRuntime
         }
 
         [Test]
-        public void Controller_ExposesDedicatedTimerFields_AndNoWaitUntil()
+        public void Goals_ExposeDedicatedTimerFields_AndControllerHasNoWaitUntil()
         {
             Type controllerType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyController");
+            Type patrolType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyPatrolGoal");
+            Type combatType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyCombatGoal");
 
             FieldInfo waitUntilField = controllerType.GetField("_waitUntil", BindingFlags.Instance | BindingFlags.NonPublic);
-            FieldInfo patrolWaitField = controllerType.GetField("_patrolWaitUntil", BindingFlags.Instance | BindingFlags.NonPublic);
-            FieldInfo postActionField = controllerType.GetField("_postActionDecisionUntil", BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo patrolWaitField = patrolType.GetField("_patrolWaitUntil", BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo postActionField = combatType.GetField("_postActionDecisionUntil", BindingFlags.Instance | BindingFlags.NonPublic);
 
             Assert.That(waitUntilField, Is.Null, "EnemyController must not have a generic _waitUntil field.");
-            Assert.That(patrolWaitField, Is.Not.Null, "EnemyController must have _patrolWaitUntil.");
-            Assert.That(postActionField, Is.Not.Null, "EnemyController must have _postActionDecisionUntil.");
+            Assert.That(patrolWaitField, Is.Not.Null, "EnemyPatrolGoal must have _patrolWaitUntil.");
+            Assert.That(postActionField, Is.Not.Null, "EnemyCombatGoal must have _postActionDecisionUntil.");
         }
 
         [Test]
-        public void Controller_ActionCompletion_SetsPostActionDelay_OnlyForLocomotionMode()
+        public void CombatGoal_ActionCompletion_SetsPostActionDelay_OnlyForLocomotionMode()
         {
-            Type controllerType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyController");
+            Type combatType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyCombatGoal");
             Type executorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActionExecutor");
             Type profileType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyBehaviourProfile");
             Type actorType = GetRequiredType("SoulsLike.Gameplay.Enemy.EnemyActor");
@@ -71,32 +73,32 @@ namespace SoulsLike.Tests.EnemyRuntime
                 profileField.SetValue(actor, profile);
 
                 Component executor = gameObject.AddComponent(executorType);
-                object controller = FormatterServices.GetUninitializedObject(controllerType);
+                object combatGoal = FormatterServices.GetUninitializedObject(combatType);
 
                 object coordinator = Activator.CreateInstance(coordinatorType, 1, 3f);
 
-                // Inject actor, executor, coordinator into controller
-                controllerType.GetField("_actor", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, actor);
-                controllerType.GetField("_executor", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, executor);
-                controllerType.GetField("_groupCoordinator", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, coordinator);
+                // Inject actor, executor, coordinator into the combat goal
+                combatType.GetField("_actor", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combatGoal, actor);
+                combatType.GetField("_executor", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combatGoal, executor);
+                combatType.GetField("_groupCoordinator", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combatGoal, coordinator);
 
-                FieldInfo postActionField = controllerType.GetField("_postActionDecisionUntil", BindingFlags.Instance | BindingFlags.NonPublic);
-                MethodInfo onCompletedMethod = controllerType.GetMethod("OnActionCompleted", BindingFlags.Instance | BindingFlags.NonPublic);
+                FieldInfo postActionField = combatType.GetField("_postActionDecisionUntil", BindingFlags.Instance | BindingFlags.NonPublic);
+                MethodInfo onCompletedMethod = combatType.GetMethod("OnActionCompleted");
 
                 // 1. When executor Mode is Action (intermediate combo move), delay should NOT be set
                 executorType.GetField("<Mode>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
                     .SetValue(executor, Enum.Parse(modeType, "Action"));
-                postActionField.SetValue(controller, 0f);
+                postActionField.SetValue(combatGoal, 0f);
 
-                onCompletedMethod.Invoke(controller, new object[] { null });
-                Assert.That((float)postActionField.GetValue(controller), Is.EqualTo(0f), "Intermediate combo completion must not set post-action delay.");
+                onCompletedMethod.Invoke(combatGoal, new object[] { null });
+                Assert.That((float)postActionField.GetValue(combatGoal), Is.EqualTo(0f), "Intermediate combo completion must not set post-action delay.");
 
                 // 2. When executor Mode is Locomotion (final completion), delay MUST be set
                 executorType.GetField("<Mode>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
                     .SetValue(executor, Enum.Parse(modeType, "Locomotion"));
 
-                onCompletedMethod.Invoke(controller, new object[] { null });
-                Assert.That((float)postActionField.GetValue(controller), Is.GreaterThan(0f), "Action chain completion must set post-action delay.");
+                onCompletedMethod.Invoke(combatGoal, new object[] { null });
+                Assert.That((float)postActionField.GetValue(combatGoal), Is.GreaterThan(0f), "Action chain completion must set post-action delay.");
             }
             finally
             {

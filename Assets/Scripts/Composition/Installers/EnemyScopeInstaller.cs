@@ -67,6 +67,10 @@ namespace SoulsLike.Composition
             builder.Register<EnemyPerception>(Lifetime.Singleton).AsSelf();
             builder.Register<EnemyRandomStreams>(Lifetime.Singleton).AsSelf();
             builder.Register<EnemyActionSelector>(Lifetime.Singleton).AsSelf();
+            builder.Register<EnemySteering>(Lifetime.Singleton).AsSelf();
+            builder.Register<EnemyCombatGoal>(Lifetime.Singleton).AsSelf();
+            builder.Register<EnemySearchGoal>(Lifetime.Singleton).AsSelf();
+            builder.Register<EnemyPatrolGoal>(Lifetime.Singleton).AsSelf();
             builder.Register<EnemyController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
         }
     }
