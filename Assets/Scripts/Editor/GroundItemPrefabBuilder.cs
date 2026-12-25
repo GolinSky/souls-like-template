@@ -23,8 +23,7 @@ namespace SoulsLike.Editor
         [MenuItem("Tools/SoulsLike/Build Ground Item")]
         public static void Build()
         {
-            EnsureFolder("Assets/Art", "Materials");
-            EnsureFolder("Assets/Art/Materials", "GroundItems");
+            AssetFolders.Ensure(MATERIAL_FOLDER);
 
             Shader shader = AssetDatabase.LoadAssetAtPath<Shader>(SHADER_PATH);
             if (shader == null)
@@ -469,15 +468,6 @@ namespace SoulsLike.Editor
             var child = new GameObject(objectName);
             child.transform.SetParent(parent, false);
             return child.transform;
-        }
-
-        private static void EnsureFolder(string parent, string child)
-        {
-            string path = parent + "/" + child;
-            if (!AssetDatabase.IsValidFolder(path))
-            {
-                AssetDatabase.CreateFolder(parent, child);
-            }
         }
     }
 }
