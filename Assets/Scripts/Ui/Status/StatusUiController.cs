@@ -154,7 +154,8 @@ namespace SoulsLike.Ui.Status
         private void Refresh()
         {
             _equipmentWeight = _equipment.CalculateEquippedWeight();
-            _equipmentCapacity = 45f + _character.Attributes.Endurance * 1.5f;
+            _equipmentCapacity =
+                CharacterProgressionRules.CalculateProjectedEquipLoad(_character.Attributes.Endurance);
             _displayedPoise = RoundDisplayPoise(_combatDefense.CurrentPoise);
             _view.DisplayProfile(_character.HeldCurrency);
             _view.DisplayAttributes(_character.Attributes);

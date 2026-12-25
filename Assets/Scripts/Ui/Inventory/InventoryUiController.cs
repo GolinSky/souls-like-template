@@ -192,7 +192,8 @@ namespace SoulsLike.Ui.Inventory
             _view.DisplayGridHeader(_primaryCategory, items.Count);
             EquipmentLoadout loadout = _equipment.BuildLoadout();
             float equipWeight = _equipment.CalculateEquippedWeight();
-            float maxEquipWeight = 45f + _character.Attributes.Endurance * 1.5f;
+            float maxEquipWeight =
+                CharacterProgressionRules.CalculateProjectedEquipLoad(_character.Attributes.Endurance);
             int rightAttack = loadout.AssignedRight == null
                 ? 0
                 : _itemCatalog.GetStats(loadout.AssignedRight.ItemId).PhysicalAttack;
