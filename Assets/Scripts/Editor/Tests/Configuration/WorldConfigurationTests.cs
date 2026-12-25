@@ -37,7 +37,7 @@ namespace SoulsLike.Editor.Tests.Configuration
         }
 
         [TestCase(typeof(LadderView), "Assets/Scripts/Entities/Ladder/LadderView.cs")]
-        [TestCase(typeof(GroundItem), "Assets/Scripts/Items/GroundItem.cs")]
+        [TestCase(typeof(GroundItem), "Assets/Scripts/Gameplay/Equipment/Items/GroundItem.cs")]
         [TestCase(typeof(EnemySpawner), "Assets/Scripts/Gameplay/Enemy/EnemySpawner.cs")]
         public void AuthoredScenes_HaveRequiredConfiguration(Type componentType, string scriptPath)
         {

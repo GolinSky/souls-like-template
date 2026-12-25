@@ -7,14 +7,12 @@ Gameplay/Entities = Gameplay/Entities
 Gameplay/Animation = Gameplay/Animation
 Gameplay/Combat = Gameplay/Combat
 Gameplay/Character = Gameplay/Character
-Components/Equipment = Gameplay/Equipment
-Components/Inventory = Gameplay/Equipment
+Gameplay/Equipment = Gameplay/Equipment
 Gameplay/Movement = Gameplay/Movement
 Entities/Elevator = Gameplay/World
 Gameplay/Enemy = Gameplay/Enemy
 Entities/Ladder = Gameplay/World
 Interactions = Gameplay/World
-Items = Gameplay/Equipment
 Services/Spawn = Gameplay/World
 Services/Travel = Gameplay/World
 

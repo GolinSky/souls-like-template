@@ -42,7 +42,7 @@ Conditional content fixture: put head and chest armor in the inventory, open the
 
 - Assets/Scripts/Ui/PauseNavigation/PauseNavigationUiController.cs:175-180,231-246 — exact slot is reduced to broad item-type filters.
 - Assets/Scripts/Ui/Inventory/InventoryUiController.cs:173-200 — selection-mode filtering uses item type.
-- Assets/Scripts/Components/Equipment/EquipmentComponent.cs:49-58 — Assign throws if CanEquipIn(GetCompatibilityGroup(slotId)) is false.
+- Assets/Scripts/Gameplay/Equipment/EquipmentComponent.cs:49-58 — Assign throws if CanEquipIn(GetCompatibilityGroup(slotId)) is false.
 
 ### Hypotheses
 

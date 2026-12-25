@@ -148,7 +148,7 @@ Owns Animator playback and observed timing. Its existing callback into Character
 
 Owns weapon/combo context and attack resolution. `ResolveAttack(in CharacterAction)` reads its own context; callers no longer fetch that context only to pass it back.
 
-### 6.4 `EquipmentComponent` (`Assets/Scripts/Components/Equipment/EquipmentComponent.cs`)
+### 6.4 `EquipmentComponent` (`Assets/Scripts/Gameplay/Equipment/EquipmentComponent.cs`)
 
 Owns slots, active selections, and swap timing. It publishes `SlotChanged` followed by `LoadoutChanged`. Character subscribes to loadout changes and applies presentation/weapon updates once, including one explicit initial application. Equipment does not inject or call Character. Character removes its subscription on disposal.
 
