@@ -57,8 +57,6 @@ namespace SoulsLike.Entities.Enemy
         private bool _isMeleeHitboxOpen;
         private bool _currentMoveStarted;
         private float _pendingMoveEntryDeadline;
-        private bool _recoveryRequested;
-        private bool _criticalDeathCompleted;
         private float _turnEndTime;
         private float _turnTargetYaw;
         private float _turnDirection;
@@ -423,7 +421,6 @@ namespace SoulsLike.Entities.Enemy
             _turnDirection = 0f;
             _turnRetryAfter = 0f;
             IsCriticalVictimLethal = false;
-            _criticalDeathCompleted = false;
             Mode = EnemyExecutionMode.Locomotion;
             if (interruptedAction)
             {
@@ -484,8 +481,6 @@ namespace SoulsLike.Entities.Enemy
             motor.SetRootMotion(false);
             Mode = EnemyExecutionMode.CriticalVictim;
             IsCriticalVictimLethal = lethal;
-            _recoveryRequested = false;
-            _criticalDeathCompleted = false;
             ResetCriticalTriggers();
             animator.SetTrigger(ResolveCriticalVictimTrigger(handMode, lethal));
         }
@@ -499,13 +494,11 @@ namespace SoulsLike.Entities.Enemy
 
             if (IsCriticalVictimLethal)
             {
-                _criticalDeathCompleted = true;
                 ClearTransientProtection();
                 Mode = EnemyExecutionMode.Death;
             }
             else
             {
-                _recoveryRequested = true;
                 animator.SetTrigger(GetUpTrigger);
             }
         }
@@ -526,7 +519,6 @@ namespace SoulsLike.Entities.Enemy
         {
             if (lethal)
             {
-                _criticalDeathCompleted = true;
                 if (Mode == EnemyExecutionMode.CriticalVictim || Mode == EnemyExecutionMode.Death)
                 {
                     ClearTransientProtection();
@@ -561,7 +553,6 @@ namespace SoulsLike.Entities.Enemy
         {
             _health?.SetRecoveryInvulnerable(false);
             _defense?.SetCriticalState(false);
-            _recoveryRequested = false;
             ResetCriticalTriggers();
         }
 

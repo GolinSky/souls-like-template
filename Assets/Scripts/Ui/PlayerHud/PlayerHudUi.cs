@@ -141,8 +141,6 @@ namespace SoulsLike.Ui.PlayerHud
         [SerializeField] private float autoHideDelay = 3.0f;
 
         private IPlayerHudPresenter Presenter { get; set; }
-        private float _inactivityTimer = 0f;
-        private float _targetAlpha = 1f;
 
         // Dark Atmospheric Color Token Constants
         private static readonly Color HpPrimaryColor = HexToColor("#801414"); // Dark Crimson Red
@@ -183,8 +181,6 @@ namespace SoulsLike.Ui.PlayerHud
             hpBar.UpdateValue(stats.CurrentHealth, stats.MaxHealth);
             fpBar.UpdateValue(stats.CurrentFocus, stats.MaxFocus);
             staminaBar.UpdateValue(stats.DisplayCurrentStamina, stats.MaxStamina);
-
-            _targetAlpha = 1f;
         }
 
         public void UpdateEquipment(

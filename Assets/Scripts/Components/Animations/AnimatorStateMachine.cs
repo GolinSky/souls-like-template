@@ -12,13 +12,11 @@ namespace SoulsLike.Entities.Character.Components.Animations
 
         private IAnimatorStateMachineReceiver animatorStateMachineReceiver;
         
-        private int _currentLoopIndex = 0;
         private bool _isProgressFired;
         private bool _isQueueCheckFired;
 
         private void ResetValues()
         {
-            _currentLoopIndex = -1;
             _isProgressFired = false;
             _isQueueCheckFired = false;
         }
