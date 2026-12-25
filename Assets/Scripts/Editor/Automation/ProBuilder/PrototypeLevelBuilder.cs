@@ -114,6 +114,8 @@ namespace SoulsLike.Editor.Automation.ProBuilder
                     BuildElement(spec, element, elements[element.ElementId].transform);
                 }
 
+                // A pending undo record would mark the scene dirty again on the next frame.
+                Undo.FlushUndoRecordObjects();
                 level.SaveScene();
                 RecordOwnership(spec, level, root, elements);
             }

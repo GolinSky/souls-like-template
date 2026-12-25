@@ -20,10 +20,10 @@ namespace SoulsLike.Editor.Automation.ProBuilder
             {
                 PackageVersion = PackageInfo.FindForAssembly(typeof(ProBuilderMesh).Assembly).version,
                 RenderPipeline = GraphicsSettings.currentRenderPipeline.renderPipelineShaderTag,
-                PrototypeLevelSpec.SCHEMA_VERSION,
+                SchemaVersion = PrototypeLevelSpec.SCHEMA_VERSION,
                 Kinds = Enum.GetNames(typeof(PrototypeElementKind)),
-                PrototypeLevelScene.SCENE_FOLDER,
-                PrototypeLevelScene.METADATA_FOLDER
+                SceneFolder = PrototypeLevelScene.SCENE_FOLDER,
+                MetadataFolder = PrototypeLevelScene.METADATA_FOLDER
             });
             return ExitCode.Success;
         }

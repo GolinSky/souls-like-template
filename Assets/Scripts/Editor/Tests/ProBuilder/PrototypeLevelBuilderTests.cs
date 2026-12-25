@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -11,6 +12,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.ProBuilder;
 using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
 
 namespace SoulsLike.Editor.Tests.ProBuilder
 {
@@ -156,6 +158,23 @@ namespace SoulsLike.Editor.Tests.ProBuilder
             Assert.That(result.ChangedAssets, Is.Empty);
             Assert.That(File.ReadAllBytes(_scenePath), Is.EqualTo(scene));
             Assert.That(File.ReadAllBytes(PrototypeLevelScene.GetMetadataPath(_scenePath)), Is.EqualTo(metadata));
+        }
+
+        [UnityTest]
+        public IEnumerator Build_SceneLeftOpen_StaysSavedOnLaterFrames()
+        {
+            Reload();
+            Build();
+            yield return null;
+            yield return null;
+            Assert.That(AgentTestSafetyCommands.FindDirtyScenes(), Is.Empty, "after creating the level");
+
+            Element("door").Dimensions.y = 4f;
+            Build();
+            yield return null;
+            yield return null;
+            Assert.That(AgentTestSafetyCommands.FindDirtyScenes(), Is.Empty, "after updating the level");
+            Assert.That(Build().HasChanges, Is.False);
         }
 
         [Test]
