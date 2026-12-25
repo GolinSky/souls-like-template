@@ -4,21 +4,23 @@ type: issue
 domains:
   - scenes
   - lifecycle
-status: open
+status: review
+acceptance: pending-user
 authority: evidence
 priority: medium
-updated: 2026-09-14
+updated: 2026-12-25
 source_commit: 3925ea83e7cd80b111331a6105835c3e84eeb2b6
 verification: code defect
 aliases:
   - Scene Transitions Allow Concurrent Load Operations
 tags:
   - work/issue
-  - status/open
   - audit/architecture
 ---
 
 # Rejected Scene Transition Can Overwrite Pending Spawn Intent
+
+> **Fixed 2026-12-25 in `6eb47b26`, waiting for the user's in-game check.** `CharacterSpawnService` rejects a spawn request during a transition before it changes the pending spawn. Contract and tests: [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]. The text below describes the state before the fix.
 
 ## Issue Contract
 

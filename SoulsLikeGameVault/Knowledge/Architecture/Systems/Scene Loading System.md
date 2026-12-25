@@ -22,7 +22,7 @@ Failures propagate immediately when observed, including when another dependency 
 
 Addressables releases a successful scene-load handle when its scene unload completes; the service releases the returned unload-operation handle explicitly. Successful destination load handles are retained for scene lifetime and follow Addressables' scene-unloaded release path. `OnSceneChanged` runs after commit, so subscriber exceptions propagate without rolling back a loaded destination. `TargetScene` describes the requested destination, including after a failure; `CurrentScene` resolves the active scene. Existing progress reports cover load progress and do not guarantee activation/unload completion at 100%.
 
-`GameOrchestrator` forwards calls. Menu/travel callers still prepare pending spawn state before requesting a load; the service gate does not protect that earlier mutation. See [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent]] for the remaining cross-caller ownership defect.
+`GameOrchestrator` forwards calls. Menu, travel and respawn callers prepare the pending spawn first. `CharacterSpawnService` rejects that request while `ISceneService.IsLoadingScene` is true, so a rejected request cannot change the accepted one's spawn. `CoreGameOrchestrator` calls `CommitSpawn` after the character exists; only then is the spawn used up and a grace arrival saved. Respawn loads the last grace's scene when it is not the current one.
 
 Source: `Assets/Scripts/Platform/Scenes/SceneService.cs`, `Assets/Scripts/Flow/Game/GameOrchestrator.cs`, and `Assets/Settings/Data/SceneData.asset`.
 

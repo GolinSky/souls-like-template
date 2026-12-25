@@ -68,11 +68,11 @@ Each issue contains the observed source behavior, expected behavior, a reproduct
 | 2 | [[History/Closed Issues/Stance Recovery Is Gated By Poise Delay|Stance Recovery Is Gated By Poise Delay]] | medium | code and architecture mismatch |
 | 3 | [[History/Closed Issues/Inventory Category Controls Are Not Connected|Inventory Category Controls Are Not Connected]] | high | code and prefab defect |
 | 4 | [[Work/Issues/Equipment Picker Compares Against The Wrong Slot|Equipment Picker Compares Against The Wrong Slot]] | medium | code defect |
-| 5 | [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent|Scene Transitions Allow Concurrent Load Operations]] | medium | code defect |
+| 5 | [[Work/Review/Rejected Scene Transition Can Overwrite Pending Spawn Intent|Scene Transitions Allow Concurrent Load Operations]] | medium | code defect |
 | 6 | [[Work/Issues/Addressable Asset Loads Have No Release Owner|Addressable Asset Loads Have No Release Owner]] | medium | resource lifetime defect |
 | 7 | [[Work/Issues/Settings Apply Hides Persistence Failures|Settings Apply Hides Persistence Failures]] | medium | error propagation defect |
 | 8 | [[Work/Issues/Save Writes Can Replace The Last Valid File With Partial Data|Save Writes Can Replace The Last Valid File With Partial Data]] | medium | resilience gap |
-| 9 | [[Work/Issues/Respawn Assumes The Last Grace Is In The Current Scene|Respawn Assumes The Last Grace Is In The Current Scene]] | medium | conditional code defect |
+| 9 | [[Work/Review/Respawn Assumes The Last Grace Is In The Current Scene|Respawn Assumes The Last Grace Is In The Current Scene]] | medium | conditional code defect |
 | 10 | [[Work/Issues/Equipment Picker Does Not Filter Exact Slot Compatibility|Equipment Picker Does Not Filter Exact Slot Compatibility]] | medium | conditional content integration defect |
 | 11 | [[History/Closed Issues/Architecture And Roll Issue Notes Contain Superseded Evidence|Architecture And Roll Issue Notes Contain Superseded Evidence]] | medium | documentation defect |
 

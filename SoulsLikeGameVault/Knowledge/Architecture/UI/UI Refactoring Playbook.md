@@ -73,10 +73,9 @@ All pieces of one screen live in `Assets/Scripts/Ui/<Feature>/` and share its na
 - **Moving mutable state into Data** turns a shared ScriptableObject into session state.
 - **Leaving UI creation in a service** couples gameplay to UI lifetime.
 - **Unrelated scene or scope errors** found during the migration: record them as blockers; do not widen the change.
+- **A controller that subscribes to nothing needs no `IDisposable`.** `MainMenuUiController`, `SystemUiController` and `TravelUiController` only create views; those views remove their own listeners in `OnDestroy`.
 - Open issues found while writing this note (`flag/issue`), not changed here:
-  - `MainMenuUiController`, `SystemUiController` and `TravelUiController` create views but do not implement `IDisposable`. Next action: check each for subscriptions without teardown.
   - `Ui/Base/BaseUi.cs` declares both `IBaseUi` and `BaseUi`, and `Ui/Base/UiService.cs` declares both `IUiService` and `UiService`, which breaks one type per file (root `AGENTS.md` → C# File Organization).
-  - Each `UiFactory.CreateUi` call leaves an undisposed child scope ([[Knowledge/Architecture/VContainer Lifecycle]] → Edge Cases).
 
 ## Files
 

@@ -64,11 +64,11 @@ References below are repository-relative paths and current source lines, not the
 | 2   | [[History/Closed Issues/Stance Recovery Is Gated By Poise Delay]]                       | Remains a code/documentation mismatch requiring a balance decision. `Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs:223,238`. Do not silently change the intended recovery rule.                                                                                                                                                                      |
 | 3   | [[History/Closed Issues/Inventory Category Controls Are Not Connected]]                 | Remains. `Assets/Scripts/Ui/Inventory/InventoryUiController.cs:85` has presenter operations without corresponding view category wiring; `Assets/Prefabs/Ui/Inventory/InventoryUi.prefab` assigns both category containers to the same template RectTransform.                                                                                                   |
 | 4   | [[Work/Issues/Equipment Picker Compares Against The Wrong Slot]]              | Remains. `Assets/Scripts/Ui/PauseNavigation/PauseNavigationUiController.cs:175` passes broad types; `Assets/Scripts/Ui/Inventory/InventoryUiController.cs:99` uses right-attack comparison. Existing slot-aware `EquipmentUiController.FocusCandidate` is bypassed.                                                                                             |
-| 5   | [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent]]            | Remains. `Assets/Scripts/Services/Scenes/SceneService.cs:45,69` has no in-flight gate. Extended by A3 below; do not create a second concurrency issue.                                                                                                                                                                                                          |
+| 5   | [[Work/Review/Rejected Scene Transition Can Overwrite Pending Spawn Intent]]            | Remains. `Assets/Scripts/Services/Scenes/SceneService.cs:45,69` has no in-flight gate. Extended by A3 below; do not create a second concurrency issue.                                                                                                                                                                                                          |
 | 6   | [[Work/Issues/Addressable Asset Loads Have No Release Owner]]                 | Remains. `Assets/Scripts/Services/AssetService/AddressableAssetService.cs:16` and its other load methods discard load handles; matching authored release ownership remains absent. This does not quantify retained memory.                                                                                                                                      |
 | 7   | [[Work/Issues/Settings Apply Hides Persistence Failures]]                     | Remains. `Assets/Scripts/Services/Save/SaveService.cs:67` catches write failure; `Assets/Scripts/Services/Settings/SettingsService.cs:250` clears editing state after the void save boundary.                                                                                                                                                                   |
 | 8   | [[Work/Issues/Save Writes Can Replace The Last Valid File With Partial Data]] | Remains a resilience gap. `Assets/Scripts/Services/Save/SaveService.cs:79` and `Assets/Scripts/Services/Storage/StorageRegistry.cs` directly overwrite live files; `Assets/Scripts/Services/Save/SaveStore.cs:25` falls back to new data on failed load.                                                                                                        |
-| 9   | [[Work/Issues/Respawn Assumes The Last Grace Is In The Current Scene]]        | Conditional, remains. `Assets/Scripts/Orchestrators/Core/CoreGameOrchestrator.cs:163–179` resets death/world state before checkpoint lookup, then only clears the respawning flag on failure. `Assets/Scripts/Services/Spawn/CharacterSpawnService.cs:137–150` throws for another scene or missing grace. `PrepareRespawn` exists at line 66 but has no caller. |
+| 9   | [[Work/Review/Respawn Assumes The Last Grace Is In The Current Scene]]        | Conditional, remains. `Assets/Scripts/Orchestrators/Core/CoreGameOrchestrator.cs:163–179` resets death/world state before checkpoint lookup, then only clears the respawning flag on failure. `Assets/Scripts/Services/Spawn/CharacterSpawnService.cs:137–150` throws for another scene or missing grace. `PrepareRespawn` exists at line 66 but has no caller. |
 | 10  | [[Work/Issues/Equipment Picker Does Not Filter Exact Slot Compatibility]]     | Conditional, remains. `Assets/Scripts/Ui/Inventory/InventoryUiController.cs:173` filters broad types while `Assets/Scripts/Components/Equipment/EquipmentComponent.cs:49` enforces exact compatibility. Required armor/ammunition reproduction content is absent.                                                                                               |
 | 11  | [[History/Closed Issues/Architecture And Roll Issue Notes Contain Superseded Evidence]] | Remains. In addition to historical migration prose, the required Entity Locator note lists `GetEntity(ulong)` while live `Assets/Scripts/Entities/BaseEntity/IEntityLocator.cs` uses `long`. Preserve the locator boundary rule; use the live signature.                                                                                                        |
 
@@ -96,7 +96,7 @@ Source-level counterexample: start attack A, chain attack B, omit A's exit, deli
 
 #### A3 — Scene/spawn failure has no common owner or commit boundary (medium)
 
-[[Work/Issues/Scene And Spawn Failures Have No Recovery Transaction]]
+[[Work/Review/Scene And Spawn Failures Have No Recovery Transaction]]
 
 `SceneService.cs:69–93` loads Loading in Single mode before validating/loading the destination. A later error exits without an authored recovery result or cleanup branch. `TravelService.cs:20–21` prepares mutable singleton spawn data separately; `CharacterSpawnService.cs:85–93` saves the destination during grace resolution; `96–113` clears it before `CoreGameOrchestrator.cs:58–60` finishes creating the character. A failed transition can leave either an unresolved request or a persisted destination without a successfully initialized player. Concurrent requests can also overwrite each other's pending destination (existing issue 5).
 
@@ -104,7 +104,7 @@ These are verified ordering/ownership gaps, with failure symptoms conditional on
 
 #### A4 — Replacing or destroying a fade abandons its caller (medium, conditional integration)
 
-[[Work/Issues/Interrupted Fades Leave Lifecycle Awaiters Unsettled]]
+[[Work/Review/Interrupted Fades Leave Lifecycle Awaiters Unsettled]]
 
 `Assets/Scripts/Ui/Fade/FadeUi.cs:15–63` kills the previous tween and only invokes caller callbacks from OnComplete. `CoreGameOrchestrator.cs:159–173` waits on callback-backed completion sources without cancellation. A replacement or destruction before completion leaves the old wait unsettled; its finally block cannot run while the await remains pending. The shared service also serves `GraceUiController.cs:108`.
 
@@ -135,7 +135,7 @@ DOTween documents `Kill(bool complete = false)` separately from completion and p
 
 ### Handoff
 
-Use [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] for the dedicated local phase. Review the proposed contracts, promote that draft only when executable, then use one writer per bounded scope. Do not mark the old or new issues resolved from static inspection or from an unrelated checkout's passing tests.
+Use [[Work/Review/Architecture Lifecycle Remediation and Local Validation]] for the dedicated local phase. Review the proposed contracts, promote that draft only when executable, then use one writer per bounded scope. Do not mark the old or new issues resolved from static inspection or from an unrelated checkout's passing tests.
 
 ## Evidence Rules
 

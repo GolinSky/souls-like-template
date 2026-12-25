@@ -7,7 +7,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - vcontainer-lifecycle
 aliases:
@@ -40,18 +40,18 @@ Ported from the Empire at War vault on 2026-12-15 and rewritten for this project
 - **Entry points are VContainer's.** Implement `VContainer.Unity` interfaces (`IInitializable`, `IStartable`, `ITickable`, `ILateTickable`, `IPostTickable`, `IPostLateTickable`, …) and register the class with `RegisterEntryPoint` or `.AsImplementedInterfaces()`. Do not add `Update` loops to plain C# work.
 - **Do not depend on order between entry points of the same phase.** VContainer does not document one. When one service must run before another, the owner calls both explicitly in one tick, or the second reacts to the first's event ([[Knowledge/Rules/Code Rules]] → Order).
 - **Teardown is `IDisposable`.** VContainer disposes `Singleton` and `Scoped` registrations that implement `IDisposable` when their `LifetimeScope` is destroyed. Unsubscribe everything you subscribed in `Initialize` there.
-- **Every child scope created in code has an owner that disposes it.** VContainer does not dispose a child scope made with `CreateChild` / `CreateChildFromPrefab` for you; the owner keeps the reference and calls `Dispose()` on unload. Today: `CharacterFactory.Dispose` and `EnemyDespawnHandler` own entity scopes.
+- **Every child scope created in code has an owner that disposes it.** VContainer does not dispose a child scope made with `CreateChild` / `CreateChildFromPrefab` for you; the owner keeps the reference and calls `Dispose()` on unload. Today: `CharacterFactory.Dispose` and `EnemyDespawnHandler` own entity scopes; a screen owns its scope, because `UiFactory` makes the scope a child of the screen.
 - **Entity scopes build once.** `EntityLifetimeScope.BuildOnce` throws on a second build. A factory stages the instance, configures the scope, activates it, then builds.
 - **Composition roots register** ([[Knowledge/Rules/Code Rules]] → Composition and Unity Entry Points). `Configure` and `RegisterBuildCallback` wire objects; they do not run game flow.
-- **Failed creation cleans up.** If a factory throws after creating a scope, dispose that scope before the exception leaves the factory, so a half-built entity does not stay in the scene.
+- **Failed creation cleans up.** If a factory throws after creating a scope, dispose that scope before the exception leaves the factory, so a half-built entity does not stay in the scene. `CharacterFactory` and `EnemyFactory` do this.
 - **The most-parameters constructor wins**, private ones included. Never add a longer private constructor to a container-built class.
 
 ## Edge Cases
 
+- A screen's scope is not optional: it runs the entry points of the screen's component (`BasePopup.Initialize` binds the buttons).
+
 Open issues (`flag/issue`) found while writing this note; each needs its own fix and is not changed here:
 
-- `UiFactory.CreateUi<TUi>` discards the scope returned by `RootScope.CreateChild`, so nothing disposes it. Evidence: `Composition/Factories/UiFactory.cs`. VContainer's docs state a code-created child must be disposed manually to avoid leaks. Next action: return or track the scope with its screen and dispose it with the screen.
-- `CharacterFactory.CreateCharacter` and `EnemyFactory` create the child scope before staging and `BuildOnce`; an exception in between leaves the scope alive. Next action: dispose the scope on failure.
 - `UiFactory` loads `AssetMappingData` by the literal key `"AssetMappingData"` (magic string, [[Knowledge/Rules/Code Rules]] → Strings and Loading).
 - `CoreScope.prefab` names `MainMenuScope` as its parent; `DefaultLocation.unity` overrides it to `SharedSceneScope`. Another scene using the prefab without the override would parent gameplay to the main menu. Confirm in Unity before relying on the prefab default.
 
@@ -61,4 +61,4 @@ Open issues (`flag/issue`) found while writing this note; each needs its own fix
 - `Assets/Scripts/Composition/Installers/` — `CharacterScopeInstaller`, `EnemyScopeInstaller`.
 - `Assets/Scripts/Composition/Factories/` — `CharacterFactory`, `EnemyFactory`, `UiFactory`, `BaseFactory`, `EnemyDespawnHandler`.
 - `Assets/Prefabs/View/VContainer/` — scope prefabs.
-- Tests: `Assets/Scripts/Editor/Tests/VContainer/CharacterScopeInstallerTests.cs`.
+- Tests: `Assets/Scripts/Editor/Tests/VContainer/` — `CharacterScopeInstallerTests`, `EntityFactoryFailureTests`, `UiFactoryTests`.

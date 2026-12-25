@@ -4,19 +4,21 @@ type: issue
 domains:
   - spawn
   - scenes
-status: open
+status: review
+acceptance: pending-user
 authority: evidence
 priority: medium
-updated: 2026-09-07
+updated: 2026-12-25
 source_commit: 3925ea83e7cd80b111331a6105835c3e84eeb2b6
 verification: conditional code defect
 aliases: []
 tags:
   - work/issue
-  - status/open
   - audit/architecture
 ---
 # Respawn Assumes The Last Grace Is In The Current Scene
+
+> **Fixed 2026-12-25 in `cb27f011`, waiting for the user's in-game check.** Respawn loads the last grace's scene when it is not the current one, and reads the grace position before the fade. Contract and tests: [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]. The text below describes the state before the fix.
 
 ## Issue Contract
 

@@ -2,17 +2,20 @@
 title: Interrupted Fades Leave Lifecycle Awaiters Unsettled
 type: issue
 domains: [ui, lifecycle, spawn]
-status: open
+status: review
+acceptance: pending-user
 authority: evidence
 priority: medium
-updated: 2026-09-08
+updated: 2026-12-25
 source_commit: 30e5f953d4fe5824f3923c5628b3dc8748e10a1a
 verification: static source; runtime not reproduced
 aliases: []
-tags: [work/issue, status/open, audit/architecture]
+tags: [work/issue, audit/architecture]
 ---
 
 # Interrupted Fades Leave Lifecycle Awaiters Unsettled
+
+> **Fixed 2026-12-25 in `aeece797`, waiting for the user's in-game check.** Fades return a `UniTask`; a replaced or destroyed fade cancels it, so its caller always settles. Contract and tests: [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]. The text below describes the state before the fix.
 
 ## Issue Contract
 
@@ -60,7 +63,7 @@ Replacement/destruction always settles the old caller; successful completion fir
 
 ### Validation
 
-Source trace and existing-test inspection completed in the worktree. No Unity tests, compilation, asset mutation, or runtime reproduction performed: the only connected Editor targets the main checkout. Use [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] for preflight, bounded Edit Mode fixtures, and the separate gameplay follow-up.
+Source trace and existing-test inspection completed in the worktree. No Unity tests, compilation, asset mutation, or runtime reproduction performed: the only connected Editor targets the main checkout. Use [[Work/Review/Architecture Lifecycle Remediation and Local Validation]] for preflight, bounded Edit Mode fixtures, and the separate gameplay follow-up.
 
 Audit: [[Research/Architecture and Systems Audit 2026-09-08]]. When resolved, mark done and link an implementation record and updated architecture guidance.
 

@@ -71,7 +71,7 @@ These tests alias UniTask to .NET Task and use fake native operations. They esta
 
 - [[Work/Plans/DefaultLocation Memory Optimization]]
 - [[History/Closed Issues/DefaultLocation Memory and Rendering Issues]]
-- [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent]]
+- [[Work/Review/Rejected Scene Transition Can Overwrite Pending Spawn Intent]]
 - [[Knowledge/Architecture/Systems/Scene Loading System]]
 - [[History/Implementation History]]
 

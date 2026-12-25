@@ -30,7 +30,7 @@ Character keeps Unity effects and entity integration outside an engine-independe
 |---|---|
 | `PlayerInputReader` | Recognize physical button edges and the 0.30-second sprint/roll gesture; return session-owned input. |
 | `PlayerController` | Feed the local session and update the camera through a Character-agnostic snapshot. |
-| `PlayerSessionCoordinator` | Translate local input, coordinate targeting/interaction and death/rest, and clear pending input when the binding ends. In VContainer's `IPostTickable` phase, consume the one submitted frame, enforce the pause/death/control gates and tick the actor. |
+| `PlayerSessionCoordinator` | Translate local input, coordinate targeting/interaction and death/rest, and clear pending input when the binding ends. Decide once per frame, through `PlayerInputGate`, which input the actor gets. In VContainer's `IPostTickable` phase, consume that input and tick the actor. |
 | `CharacterActionCoordinator` | Resolve semantic priority, submit actions, and report outer execution results to the existing state machine. |
 | `CharacterActionStateMachine` | Sole owner of action state, one-slot buffering, queue windows, and chained-exit handling. |
 | `Character` | Execute Unity-facing actions, route animation observations, coordinate rest, and expose aggregate operations. |
@@ -60,7 +60,7 @@ When `CharacterFactory.CreateCharacter` is called:
    - Domain models, components, ScriptableObjects, and database catalogs (`ItemCatalog`, `WeaponDatabase`, `ShieldDatabase`, `ConsumableDatabase`).
    - UI Controllers (`PlayerHudUiController`, `LockOnUiController`, `InventoryUiController`, `EquipmentUiController`, `SystemUiController`, `PauseNavigationUiController`, `InteractionUiController`).
    - Player orchestration (`PlayerInputReader`, `InteractionController`, `PlayerSessionCoordinator`, `PlayerController`).
-5. Generates one scoped entity ID through `IUniqueIdGenerator` and returns `Character` only after the build succeeds. `CharacterFactory.Dispose` disposes its one owned local-player scope. Creation failures propagate without factory cleanup of the partial scope.
+5. Generates one scoped entity ID through `IUniqueIdGenerator` and returns `Character` only after the build succeeds. `CharacterFactory.Dispose` disposes its one owned local-player scope. If creation throws, the factory disposes the partial scope and lets the exception propagate.
 
 The `Character` prefab has no `LifetimeScope`. Normal respawn reuses the existing actor, while later coop-specific creation and removal remain at the composition boundary.
 
@@ -72,7 +72,7 @@ The `Character` prefab has no `LifetimeScope`. Normal respawn reuses the existin
 
 The path is `PlayerInputReader -> PlayerController -> PlayerSessionCoordinator -> CharacterActionCoordinator -> Character`. Neither the controller nor the reader references Character components, character commands, or action states.
 
-`CharacterInputFrame` carries axes, button edges, and held values from the reader to the session. `CharacterActionCoordinator` turns it into `CharacterInput` with at most two semantic actions. `PlayerSessionSnapshot` exposes only camera and control information to the local controller.
+`CharacterInputFrame` carries axes, button edges, and held values from the reader to the session. `CharacterActionCoordinator` turns it into `CharacterInput` with at most two semantic actions. `PlayerSessionSnapshot` exposes only camera information to the local controller.
 
 ### 3.1 PlayerInputReader (`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`)
 
@@ -166,13 +166,13 @@ Defense applies `SetBlockRequested` through the model's computed `CanBlock` gate
 
 VContainer phases establish order without depending on registration order within a phase:
 
-1. `PlayerController.ITickable`: read local input, then session targeting/interaction and semantic arbitration; submit a frame.
-2. `PlayerSessionCoordinator.IPostTickable`: consume that frame once; apply existing death/input-block/pause/ladder gates; call Character.Tick.
-3. `PlayerController.ILateTickable`: update camera follow, then the existing Idle camera rotation/tracking path.
+1. `PlayerController.ITickable`: call `PlayerSessionCoordinator.ReadInput`. `PlayerInputGate` decides: dead, input-blocked (unless on a ladder), or any state but Idle and Paused → no input; Paused → movement only, nothing on a ladder; Idle → full input with targeting, interaction and semantic arbitration.
+2. `PlayerSessionCoordinator.IPostTickable`: consume the pending input once and call Character.Tick. It does not check the gate again, so a death or pause between the two phases still gets that one frame.
+3. `PlayerController.ILateTickable`: update camera follow, then the Idle camera rotation. The session passes the living lock-on target into the camera; the camera reads no entity.
 
 Within Character.Tick, preserve strong-attack hold and the ladder branch, then the named steps in order: `TickActions` (state-machine advancement, critical eligibility, semantic submissions and buffer processing), `ResolveBlock` (guard/block decisions, before movement changes the grounded state), `TickMovement` (movement, audio, sprint stamina), `TickDefenseAndRecovery`, `ApplyMovementPresentation`. Animation callbacks may independently open a queue window and process the buffered action.
 
-There is no separate entry for scripted control: input reaches the actor only through `PlayerSessionCoordinator.Submit`, which takes a `CharacterInputFrame`. The session consumes each submitted frame once; reintroduce a seam when a second controller exists. The existing factory still creates the complete local-player composition. Its topology, prefab GUIDs, and serialized component fields are unchanged.
+There is no separate entry for scripted control: input reaches the actor only through `PlayerSessionCoordinator.ReadInput`, which takes the `PlayerInputReader`. The session consumes each input once; reintroduce a seam when a second controller exists. The existing factory still creates the complete local-player composition. Its topology, prefab GUIDs, and serialized component fields are unchanged.
 
 
 ## 8. Animation Feedback & Routing Matrix
@@ -201,7 +201,7 @@ Character initialization sets up components, subscribes to their events, applies
 
 ### 9.2 Death & Respawn
 
-PlayerSessionCoordinator observes health death, calls Character.PlayDeath, then requests the existing core respawn operation when the death animation completes. It unregisters its game-state and death subscriptions on disposal and clears pending input. Factory/scope lifetime ownership remains unchanged.
+PlayerSessionCoordinator observes health death, calls Character.PlayDeath, then requests the existing core respawn operation when the death animation completes. Respawn moves this actor to the last grace, or loads that grace's scene when it is another one. It unregisters its game-state and death subscriptions on disposal and clears pending input. Factory/scope lifetime ownership remains unchanged.
 
 ### 9.3 Grace Rest Transitions
 

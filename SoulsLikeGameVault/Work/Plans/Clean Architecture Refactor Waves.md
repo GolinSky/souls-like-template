@@ -45,7 +45,7 @@ Move `Assets/Scripts` (391 production files) from today's layer-first tree (`Com
 | [[History/Superseded/Plans/Character Architecture and Readability Improvement]] | draft; phases 2, 3, 5 done by Option A | **Superseded** by Option A; phase 1 (ownership map) → W0-f, phase 4 (`Character.cs` navigation) → W6. |
 | [[Work/Plans/Character Clean Architecture with Separate Domain and Application]] (Option B) | draft; "not selected" by Option A | **Optional input to W10** only if the user re-selects it. Not a prerequisite. |
 | [[History/Superseded/Plans/Project Organization Remediation Plan]] | draft; asset and prefab moves largely done, script moves open | **Superseded for scripts**: its type-first targets contradict W4. Remaining asset items (`Settings/Enemy`, `Settings/Items`, root `Assets/Editor/Automation`, `Assets/Prototypes`) → W2. Spec rewrite → W9. |
-| [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] | draft; behaviour-only | **W8** (four fade, scene-request and spawn issues). May run earlier only if it touches no file a structural wave moves. |
+| [[Work/Review/Architecture Lifecycle Remediation and Local Validation]] | in review; code done in W8 | **W8** (four fade, scene-request and spawn issues). |
 
 ### Assumptions and Non-Goals
 
@@ -204,7 +204,31 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
   - Validation gaps: no Play Mode run, no player build, no profiler capture. No test runs `PlayerSessionCoordinator.PostTick`, the three screen controllers or the bake tools; equivalence rests on comparing the old and new code.
   - Character simplification step 2 — fold `CharacterActorTick` into `PlayerSessionCoordinator`: the session keeps the pending `CharacterInput` and runs the actor in its own `IPostTickable.PostTick`, so the actor still runs in the PostTick phase. Delete `CharacterActorTick` and its `CharacterScopeInstaller` registration. Keep the PostTick gates unchanged in this step (they move in W8). Verify: `CharacterScopeInstallerTests`, `CharacterActionStateMachineTests`; [[Knowledge/Guides/Performance/Hot Path Protection]] H1/H2 guard rails.
 - [ ] **W8 — Behaviour changes** (one per commit, each user-approved and accepted in game):
-  - The four issues of [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]].
+  - **Approval (2026-12-25, user):** "Approve all seven" and "Run items 1–7, one commit each, queue an in-game check per item".
+  - **Evidence (2026-12-25, commits `aeece797`..`ccc7e7d4`):** 351/351 Edit Mode tests pass in batch mode: the W7 selections of 54 and 265 plus 32 new tests. The standalone scene loading harness passes 10/10. 432 types mapped (was 427). Exceptions **13 → 8**: R4 7 → 2, R7 6 → 6. `ScopeRegistrations.txt` did not change. No serialized asset changed. Each commit has its own check in [[Work/User Acceptance Queue]].
+  - **Still open, so W8 is not ticked:** item 3 needs a design decision (below).
+  - Item 1, done — details and contracts in [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]: fades cancel their awaiter (`aeece797`); spawn requests are rejected during a transition (`6eb47b26`); the grace checkpoint is saved after the character exists (`27dd8a36`); respawn loads the last grace's scene (`cb27f011`).
+  - Item 2, done:
+    - `62cfbff1`: a screen's child scope is a child of the screen, so both are destroyed and disposed together. Test: `UiFactoryTests`.
+    - `3eb8e77f`: `CharacterFactory` and `EnemyFactory` dispose the new scope when creation throws, and the exception still propagates. Tests: `EntityFactoryFailureTests` (2).
+  - Item 3, stopped — the notes leave two choices open, and both change gameplay:
+    - What "pause" means. `GameState.Paused` does not stop the world: enemies keep fighting and the player can walk, and nothing sets `Time.timeScale`. A clock that stops in `Paused` would freeze enemy cooldowns, attack pacing, ladder actions and elevator levers while everything else moves.
+    - What "save" must keep. No save data holds a timestamp today, and every object that owns a gameplay timer is rebuilt on a scene load.
+    - Option A (recommended): one injected clock that stops only during a scene load and saves nothing. The 22 call sites get one replaceable source and tests; play in the menu stays as it is.
+    - Option B: opening the menu stops the whole world and the clock with it. This is a game design change (the player can no longer walk in the menu).
+    - Option C: option A plus saved elapsed play time, for timers that must survive quitting. No current feature needs it.
+  - Item 4: the bake tool logs a failed progress write (`3c03df33`; no test, private Editor code). The `IDisposable` part needs no change: `MainMenuUiController`, `SystemUiController` and `TravelUiController` subscribe to nothing, and their views remove their own listeners in `OnDestroy`. An empty `Dispose` would do nothing.
+  - Item 5, done (`e9bfe5fe`): `PlayerInputGate` decides `None`, `MovementOnly` or `Full` once per frame, called from `PlayerSessionCoordinator.ReadInput`. `PostTick` and `PlayerController.Tick` no longer check. Tests: `PlayerInputGateTests` (14).
+    - Accepted risk: a death, pause or input block between `Tick` and `PostTick` still gets that one frame of input.
+    - Side effect: pausing while dead, blocked or on a ladder now also resets the sprint hold.
+  - Item 6, done (`a7ad4356`): gameplay passes `CameraLockOnTarget` (id, position, lock point) into `ICameraService`; a null target releases the lock-on. The five `CameraService` → entities exceptions are gone. Tests: `CameraServiceLockOnTests` (2).
+  - Item 7, done; every reference is assigned in the shipped prefabs:
+    - `6de15252`: `ParryWindowStateBehaviour.ResolveDefense` drops its pre-check and named exception, like the melee state. A missing component fails with a null reference. No new test.
+    - `212f1196`: `LevelUpUi` and `StatusUi` share `ReferenceResolutionFitter`; a missing content root fails. Tests: 4.
+    - `cfa91a93`: the HUD bars and the enemy bar share `TrailingFill`; a missing HUD image fails. Tests: 3. `StatBar.currentFill` and `trailingFill` were runtime values stored in the prefab (all 1); Unity drops those lines at the next save.
+    - `ccc7e7d4`: `GroundItemPrefabBuilder` uses `AssetFolders.Ensure`. No test, Editor menu tool.
+  - Validation gaps: no Play Mode run, no player build, no profiler capture. No test runs `PlayerSessionCoordinator`, the respawn path inside one scene, or a scope that is disposed on a real `Destroy`.
+  - The four issues of [[Work/Review/Architecture Lifecycle Remediation and Local Validation]].
   - `UiFactory` child-scope leak; factory cleanup on failed creation ([[Knowledge/Architecture/VContainer Lifecycle]] → Edge Cases).
   - Pause- and save-aware game clock replacing gameplay `Time.time` ([[Knowledge/Rules/Code Rules]] → Time).
   - Empty `catch` in `Editor/LocationBakeTool.cs`; missing `IDisposable` on three UI controllers.

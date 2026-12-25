@@ -2,17 +2,20 @@
 title: Scene And Spawn Failures Have No Recovery Transaction
 type: issue
 domains: [scenes, spawn, lifecycle]
-status: open
+status: review
+acceptance: pending-user
 authority: evidence
 priority: medium
-updated: 2026-09-14
+updated: 2026-12-25
 source_commit: 30e5f953d4fe5824f3923c5628b3dc8748e10a1a
 verification: static source; runtime not reproduced
 aliases: []
-tags: [work/issue, status/open, audit/architecture]
+tags: [work/issue, audit/architecture]
 ---
 
 # Scene And Spawn Failures Have No Recovery Transaction
+
+> **Fixed 2026-12-25 in `27dd8a36`, waiting for the user's in-game check.** The pending spawn is used up and the grace checkpoint saved only after the character is created. Rollback, retry and a recovery scene stay out of scope, as decided earlier. Contract and tests: [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]. The text below describes the state before the fix.
 
 ## Current Scope — 2026-09-14
 
@@ -46,7 +49,7 @@ MEDIUM — lifecycle correctness/availability. Evidence is static; failure-injec
 
 ### Hypotheses
 
-Ordering and absent failure ownership are source-confirmed. Actual load/DI failure outcomes, leaked handles, and retry behavior require local tests. This extends failure handling rather than duplicating [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent]] or [[Work/Issues/Respawn Assumes The Last Grace Is In The Current Scene]].
+Ordering and absent failure ownership are source-confirmed. Actual load/DI failure outcomes, leaked handles, and retry behavior require local tests. This extends failure handling rather than duplicating [[Work/Review/Rejected Scene Transition Can Overwrite Pending Spawn Intent]] or [[Work/Review/Respawn Assumes The Last Grace Is In The Current Scene]].
 
 ### Open Questions
 
@@ -64,7 +67,7 @@ Injected destination/initialization failure reaches a recoverable state; no pend
 
 ### Validation
 
-Source trace and existing-test inspection completed in the worktree. No Unity tests, compilation, asset mutation, or runtime reproduction performed: the only connected Editor targets the main checkout. Use [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] for preflight, bounded Edit Mode fixtures, and the separate gameplay follow-up.
+Source trace and existing-test inspection completed in the worktree. No Unity tests, compilation, asset mutation, or runtime reproduction performed: the only connected Editor targets the main checkout. Use [[Work/Review/Architecture Lifecycle Remediation and Local Validation]] for preflight, bounded Edit Mode fixtures, and the separate gameplay follow-up.
 
 Audit: [[Research/Architecture and Systems Audit 2026-09-08]]. When resolved, mark done and link an implementation record and updated architecture guidance.
 

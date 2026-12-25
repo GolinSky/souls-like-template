@@ -55,7 +55,7 @@ Priority: medium, maintainability. The present structure increases the effort to
 
 Reviewed live source at commit 8d54481f on 2026-09-21. Graphify was used to locate relationships, then the paths above were checked against current source. [[Knowledge/Architecture/Systems/Character System]] is advisory and partially verified; its aggregate-facade intent is useful, while its detailed claims should be checked against source before updating it.
 
-Related active work: [[History/Completed Plans/Character Factory DI Refactor]] owns factory/scope lifecycle, and [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] owns broader lifecycle work. This review does not duplicate those plans.
+Related active work: [[History/Completed Plans/Character Factory DI Refactor]] owns factory/scope lifecycle, and [[Work/Review/Architecture Lifecycle Remediation and Local Validation]] owns broader lifecycle work. This review does not duplicate those plans.
 
 ### Hypotheses
 

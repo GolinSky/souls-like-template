@@ -67,7 +67,7 @@ Missing old exits cannot suppress the current completion; duplicate/stale/wrong-
 
 ### Validation
 
-Source trace and existing-test inspection completed in the worktree. No Unity tests, compilation, asset mutation, or runtime reproduction performed: the only connected Editor targets the main checkout. Use [[Work/Plans/Architecture Lifecycle Remediation and Local Validation]] for preflight, bounded Edit Mode fixtures, and the separate gameplay follow-up.
+Source trace and existing-test inspection completed in the worktree. No Unity tests, compilation, asset mutation, or runtime reproduction performed: the only connected Editor targets the main checkout. Use [[Work/Review/Architecture Lifecycle Remediation and Local Validation]] for preflight, bounded Edit Mode fixtures, and the separate gameplay follow-up.
 
 Audit: [[Research/Architecture and Systems Audit 2026-09-08]]. Completed by user decision on 2026-09-14; see the completion section above and [[History/Records/Vault Simplification and Issue Closure 2026-09-14]].
 

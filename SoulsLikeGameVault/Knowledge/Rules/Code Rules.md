@@ -59,12 +59,12 @@ Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked 
 - Today that source is `Time.time`: `Timer` defaults to it and 22 call sites read it directly (`EnemyController`, `EnemyCombatGoal`, `EnemyService`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
 - New gameplay timing code takes its time from an injected clock or a passed-in `now`, not from `Time.time` inside the rule. `Time.deltaTime` stays for per-frame motion, and `Time.time` stays for visuals, audio cue spacing and frame budgets.
 
-Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet. Introducing one is a behaviour change for its own plan; until then, do not mix `Time.time` with saved timestamps.
+Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet; until then, do not mix `Time.time` with saved timestamps. The user must first decide what it stops for: `GameState.Paused` does not stop the world, so a clock that stops there would freeze enemy timers while the enemies keep moving. Options: [[Work/Plans/Clean Architecture Refactor Waves]] → W8, item 3.
 
 ## Errors
 
 - A `catch` names a specific exception type and states why it is safe to ignore, in a comment or a log line. No empty `catch`.
-  - Known violation: `Editor/LocationBakeTool.cs` has a bare `catch { }`.
+  - Known violations: `Ui/FpsCounter/OnGuiFpsCounter.cs` and `Editor/LayerConfigurationValidator.cs` have a bare `catch` that returns a fallback.
 - Fail fast; no constructor null guards; no `?.` on mandatory dependencies (root `AGENTS.md` → Dependency Injection).
 
 ## Order

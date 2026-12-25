@@ -131,7 +131,7 @@ To keep jumping and landing readable without jarring camera snaps, [`CameraServi
 2. `TargetingService` iterates all registered `EntityType.Enemy` candidates within `MAX_LOCK_ON_DISTANCE = 20.0m` and selects the closest alive entity.
 3. **On Success**:
    - `Character.SetLockOnTarget(true, entityId)` engages locked movement and target-facing orientation.
-   - `CameraService.SetLockOnTarget(entityId)` initiates rig blend and look-at tracking.
+   - `CameraService.SetLockOnTarget(CameraLockOnTarget)` initiates rig blend and look-at tracking. Each frame `PlayerController` passes the current target into `CameraService.UpdateRotation`; a null target (dead or gone) releases the camera.
 4. **On Failure (No Target in Range)**:
    - `CameraService.RecenterCamera()` recenters camera yaw and pitch directly behind the character forward heading.
 

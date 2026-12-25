@@ -78,6 +78,7 @@ All paths are under `Assets/Scripts`.
 - Allowed: anything → `Core`; `Gameplay` → `Platform` (except Save and Storage); `Ui` → `Gameplay`, `Platform`; `Flow` → `Gameplay`, `Ui`, `Platform`; `Composition` → all.
 - Modules of one layer may use each other: no rule covers `Gameplay` → `Gameplay` or `Ui` → `Ui`.
 - **When a rule blocks a call, invert it.** The module that calls owns the interface; the outer module implements it; `Composition` binds them. Example: `IItemAcquisitionHud` sits in `Gameplay/World/GroundItems` and `PlayerHudUiController` implements it. `IEnemyFactory` sits in `Gameplay/Enemy` and `Composition` implements it.
+- **`Platform` takes gameplay facts as plain values.** The camera gets a `CameraLockOnTarget` struct each frame instead of reading the entity.
 - A contract that several layers call goes to `Core`, like `ISaveService`.
 
 ## Enforcement
@@ -91,7 +92,7 @@ All paths are under `Assets/Scripts`.
 | `DependencyRules.cs` | R1–R7 as code. |
 
 - **The exception list only shrinks.** A new violation fails the test, and so does a line that no longer applies. Fix the reference instead of adding a line; adding one needs the user's approval.
-- 13 exceptions are left: `CameraService` → entity types (5, R4), preview render → `AnimatorComponent` (2, R4), and models that use `UnityEngine` (6, R7).
+- 8 exceptions are left: preview render → `AnimatorComponent` (2, R4), and models that use `UnityEngine` (6, R7).
 - After a rename, copy the new line from `Logs/DependencyCheck/DependencyExceptions.proposed.txt`, which every run writes.
 - A new screen or service folder needs its line in `DependencyModules.txt` in the same commit.
 - The test does not check namespaces. Review them by hand.

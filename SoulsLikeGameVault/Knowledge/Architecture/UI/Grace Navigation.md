@@ -124,13 +124,14 @@ sequenceDiagram
     GraceSys->>Notifier: SetState(GameState.OnGraceSit)
     Notifier->>Controller: OnGameStateChanged(GameState.OnGraceSit)
     Controller->>View: Hide()
-    Controller->>Fade: FadeInOut(0.5f, 0.5f, ShowGraceUiAfterFade)
+    Controller->>Fade: await FadeInOut(0.5f, 0.5f)
     Note over Fade: Screen fades to black, rests at grace, fades back in
-    Fade->>Controller: Callback: ShowGraceUiAfterFade()
+    Fade->>Controller: Task completes
     Controller->>View: Show() (_isGraceUiReady = true)
 ```
 
 ### Key Safety Checks During Fade:
+- Each `IFadeService` call returns a `UniTask`. A fade that is replaced or destroyed cancels its task, so the code after `await` does not run.
 - If the player leaves grace before the fade completes (`!_isOnGraceSit` or `_isLeaving`), the UI remains hidden.
 - If a sub-route was somehow opened, `_routeStack.HasOpenRoutes` prevents root view overlap.
 

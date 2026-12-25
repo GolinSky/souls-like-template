@@ -51,7 +51,7 @@ Live Serena C# diagnostics were empty for both production files; targeted `git d
 - [[Knowledge/Architecture/Systems/Scene Loading System]]
 - [[Work/Plans/DefaultLocation Memory Optimization]]
 - [[History/Closed Issues/DefaultLocation Memory and Rendering Issues]]
-- [[Work/Issues/Rejected Scene Transition Can Overwrite Pending Spawn Intent]]
+- [[Work/Review/Rejected Scene Transition Can Overwrite Pending Spawn Intent]]
 - [[History/Records/DefaultLocation Memory Optimization Phase 6 Bounded Loading]] (historical supersession notice)
 
 ### Follow-Up
