@@ -1,14 +1,14 @@
 using System;
-using UnityEngine;
 
 namespace SoulsLike.Gameplay.Movement
 {
     public class MovementModel: SoulsLike.Core.Model,IMovementData
     {
+        private readonly IMovementData _movementData;
+
         public float MoveSpeed { get; }
         public float SprintSpeed { get; }
         public float RotationSmoothTime { get; }
-        public AnimationCurve SpeedChangeRate { get; }
         public float SpeedChangeMultiplier { get; }
         public float StoppingAnimationBlendRate { get; }
         public float JumpHeight { get; }
@@ -26,8 +26,8 @@ namespace SoulsLike.Gameplay.Movement
         public float GroundedOffset { get; }
         public float GroundedRadius { get; }
         public float GroundSnapDistance { get; }
-        public LayerMask GroundProbeMask { get; }
-        public LayerMask GroundLayers => GroundProbeMask;
+        public int GroundProbeMask { get; }
+        public int GroundLayers => GroundProbeMask;
         public float TerminalVelocity { get; set; }
         public float RollCooldown { get; }
         public float RollStaminaCost { get; }
@@ -45,12 +45,11 @@ namespace SoulsLike.Gameplay.Movement
 
         public MovementModel(IMovementData movementData)
         {
-
+            _movementData = movementData;
 
             MoveSpeed = movementData.MoveSpeed;
             SprintSpeed = movementData.SprintSpeed;
             RotationSmoothTime = movementData.RotationSmoothTime;
-            SpeedChangeRate = movementData.SpeedChangeRate;
             SpeedChangeMultiplier = movementData.SpeedChangeMultiplier;
             StoppingAnimationBlendRate = movementData.StoppingAnimationBlendRate;
             JumpHeight = movementData.JumpHeight;
@@ -71,16 +70,21 @@ namespace SoulsLike.Gameplay.Movement
             GroundProbeMask = movementData.GroundProbeMask;
             TerminalVelocity = movementData.TerminalVelocity;
             RollCooldown = movementData.RollCooldown;
-            RollStaminaCost = Mathf.Max(0f, movementData.RollStaminaCost);
+            RollStaminaCost = Math.Max(0f, movementData.RollStaminaCost);
             RollStaminaStartThreshold = movementData.RollStaminaStartThreshold;
-            JumpStaminaCost = Mathf.Max(0f, movementData.JumpStaminaCost);
+            JumpStaminaCost = Math.Max(0f, movementData.JumpStaminaCost);
             JumpStaminaStartThreshold = movementData.JumpStaminaStartThreshold;
-            CombatSprintStaminaDrainPerSecond = Mathf.Max(0f, movementData.CombatSprintStaminaDrainPerSecond);
+            CombatSprintStaminaDrainPerSecond = Math.Max(0f, movementData.CombatSprintStaminaDrainPerSecond);
             CombatSprintStaminaStartThreshold = movementData.CombatSprintStaminaStartThreshold;
             SlideSpeed = movementData.SlideSpeed;
             SlideDuration = movementData.SlideDuration;
             CrouchSpeed = movementData.CrouchSpeed;
             CrouchHeight = movementData.CrouchHeight;
+        }
+
+        public float EvaluateSpeedChangeRate(float time)
+        {
+            return _movementData.EvaluateSpeedChangeRate(time);
         }
 
     }

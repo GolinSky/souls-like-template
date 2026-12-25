@@ -728,7 +728,7 @@ namespace SoulsLike.Gameplay.Movement
 
             _speedChangeTime += deltaTime;
             float changeRate = desiredVelocity.sqrMagnitude > INPUT_DEAD_ZONE
-                ? Model.SpeedChangeRate.Evaluate(_speedChangeTime) * Model.SpeedChangeMultiplier
+                ? Model.EvaluateSpeedChangeRate(_speedChangeTime) * Model.SpeedChangeMultiplier
                 : Model.StoppingAnimationBlendRate;
             float interpolation = 1.0f - Mathf.Exp(-Mathf.Max(0.0f, changeRate) * deltaTime);
             _horizontalVelocity = Vector3.Lerp(_horizontalVelocity, desiredVelocity, interpolation);
@@ -825,7 +825,7 @@ namespace SoulsLike.Gameplay.Movement
             float deltaTime)
         {
             float blendRate = hasMovementInput
-                ? Model.SpeedChangeRate.Evaluate(_speedChangeTime) * Model.SpeedChangeMultiplier
+                ? Model.EvaluateSpeedChangeRate(_speedChangeTime) * Model.SpeedChangeMultiplier
                 : Model.StoppingAnimationBlendRate;
             float interpolation = 1.0f - Mathf.Exp(-Mathf.Max(0.0f, blendRate) * deltaTime);
             _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, interpolation);

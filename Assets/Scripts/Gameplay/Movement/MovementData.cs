@@ -8,7 +8,7 @@ namespace SoulsLike.Gameplay.Movement
         float MoveSpeed { get; }
         float SprintSpeed { get; }
         float RotationSmoothTime { get; }
-        AnimationCurve SpeedChangeRate { get; }
+        float EvaluateSpeedChangeRate(float time);
         float SpeedChangeMultiplier { get; }
         float StoppingAnimationBlendRate { get; }
         float JumpHeight { get; }
@@ -27,8 +27,8 @@ namespace SoulsLike.Gameplay.Movement
         float GroundedRadius { get; }
         float GroundSnapDistance { get; }
         float TerminalVelocity { get; set; }
-        LayerMask GroundProbeMask { get; }
-        LayerMask GroundLayers { get; }
+        int GroundProbeMask { get; }
+        int GroundLayers { get; }
         float RollCooldown { get; }
         float RollStaminaCost { get; }
         float RollStaminaStartThreshold { get; }
@@ -141,7 +141,9 @@ namespace SoulsLike.Gameplay.Movement
         [field: SerializeField, UnityEngine.Serialization.FormerlySerializedAs("GroundLayers"), UnityEngine.Serialization.FormerlySerializedAs("<GroundLayers>k__BackingField")]
         public LayerMask GroundProbeMask { get; private set; }
 
-        public LayerMask GroundLayers => GroundProbeMask;
+        int IMovementData.GroundProbeMask => GroundProbeMask;
+
+        public int GroundLayers => GroundProbeMask;
 
         [Header("Rolling")]
         [Tooltip("Time required to pass before being able to roll again")]
@@ -189,5 +191,10 @@ namespace SoulsLike.Gameplay.Movement
         [Tooltip("Height of the character collider while crouching")]
         [field: SerializeField]
         public float CrouchHeight { get; private set; } = 1.0f;
+
+        public float EvaluateSpeedChangeRate(float time)
+        {
+            return SpeedChangeRate.Evaluate(time);
+        }
     }
 }
