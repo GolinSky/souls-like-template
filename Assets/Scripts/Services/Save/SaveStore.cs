@@ -18,9 +18,6 @@ namespace SoulsLike.Services.Save
 
         public bool Exists => _save.Exists(_key);
 
-        /// <summary>Loads the saved data, or null when absent/corrupt.</summary>
-        public T Load() => _save.Load<T>(_key);
-
         /// <summary>Loads the saved data, or a fresh instance when absent/corrupt.</summary>
         public T LoadOrCreate() => _save.Load<T>(_key) ?? new T();
 

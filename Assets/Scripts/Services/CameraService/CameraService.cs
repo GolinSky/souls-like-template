@@ -246,11 +246,6 @@ namespace SoulsLike.Services.CameraService
             return _cinemachineTargetYaw;
         }
 
-        public float GetPitch()
-        {
-            return _cinemachineTargetPitch;
-        }
-
         public void SwitchAngle()
         {
             _switchTween?.Kill();
@@ -270,11 +265,6 @@ namespace SoulsLike.Services.CameraService
                 targetSide,
                 SWITCH_ANGLE_DURATION)
                 .SetEase(SWITCH_ANGLE_EASE);
-        }
-
-        public Ray GetRay()
-        {
-            return targetCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         }
 
         public void SetZoom(bool isZoomed)

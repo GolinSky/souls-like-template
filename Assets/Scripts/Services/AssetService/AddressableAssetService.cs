@@ -6,7 +6,6 @@ namespace SoulsLike.Services.Repository
     public interface IAssetService
     {
         TSource Load<TSource>(string key) where TSource : Object;
-        TComponent LoadComponent<TComponent>(string key) where TComponent : Component;
         GameObject LoadPrefab(string key);
     
     }
@@ -24,17 +23,6 @@ namespace SoulsLike.Services.Repository
             return asset;
         }
 
-        public TComponent LoadComponent<TComponent>(string key) where TComponent : Component
-        {
-            TComponent component = Load<GameObject>(key).GetComponent<TComponent>();
-            if (component == null)
-            {
-                throw new System.InvalidOperationException($"Addressable prefab for key '{key}' does not contain a {typeof(TComponent).Name} component.");
-            }
-
-            return component;
-        }
-        
         public GameObject LoadPrefab(string key)
         {
             return Load<GameObject>(key);

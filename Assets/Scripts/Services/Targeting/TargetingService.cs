@@ -11,7 +11,6 @@ namespace SoulsLike.Services.Targeting
     {
         long? CurrentTargetEntityId { get; }
         bool IsLockedOn { get; }
-        event Action<long?> TargetChanged;
 
         bool TryAcquireTarget(Vector3 origin);
         bool IsCurrentTargetValid(Vector3 origin);
@@ -31,7 +30,6 @@ namespace SoulsLike.Services.Targeting
 
         public long? CurrentTargetEntityId { get; private set; }
         public bool IsLockedOn => CurrentTargetEntityId.HasValue;
-        public event Action<long?> TargetChanged;
 
         public TargetingService(IEntityLocator locator, ICameraService cameraService)
         {
@@ -130,11 +128,6 @@ namespace SoulsLike.Services.Targeting
         {
             if (CurrentTargetEntityId == target) return;
             CurrentTargetEntityId = target;
-            Action<long?> targetChanged = TargetChanged;
-            if (targetChanged != null)
-            {
-                targetChanged(CurrentTargetEntityId);
-            }
         }
     }
 }

@@ -10,25 +10,6 @@ namespace SoulsLike.Services.Navigation
         private const float NEAREST_POSITION_SEARCH_EPSILON = 0.01f;
 
         private readonly List<NavMeshSurface> _surfaces = new();
-        private readonly List<NavMeshData> _navMeshes = new();
-
-        public IReadOnlyList<NavMeshSurface> Surfaces
-        {
-            get
-            {
-                RefreshSurfaces();
-                return _surfaces;
-            }
-        }
-
-        public IReadOnlyList<NavMeshData> NavMeshes
-        {
-            get
-            {
-                RefreshSurfaces();
-                return _navMeshes;
-            }
-        }
 
         public bool TrySamplePosition(
             Vector3 position,
@@ -102,7 +83,6 @@ namespace SoulsLike.Services.Navigation
         private void RefreshSurfaces(int? agentTypeId = null)
         {
             _surfaces.Clear();
-            _navMeshes.Clear();
 
             foreach (NavMeshSurface surface in NavMeshSurface.activeSurfaces)
             {
@@ -114,7 +94,6 @@ namespace SoulsLike.Services.Navigation
                 }
 
                 _surfaces.Add(surface);
-                _navMeshes.Add(surface.navMeshData);
             }
         }
     }
