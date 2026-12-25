@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Mono.Cecil;
+
+namespace SoulsLike.Editor.Tests.Architecture
+{
+    // Opens the compiled production assemblies with Mono.Cecil. Blind spots, because the compiler leaves no type
+    // token: inlined const fields and enum literals, nameof, and reflection by string.
+    internal static class CompiledAssemblyReader
+    {
+        public static readonly Assembly[] PRODUCTION_ASSEMBLIES =
+        {
+            typeof(SoulsLike.Model.Model).Assembly,
+            typeof(SoulsLike.Entities.Character.Runtime.CharacterActionStateMachine).Assembly
+        };
+
+        // Top-level type -> outermost types it names.
+        public static Dictionary<string, HashSet<string>> ReadEdges()
+        {
+            Dictionary<string, HashSet<string>> edges = new(StringComparer.Ordinal);
+            foreach (Assembly source in PRODUCTION_ASSEMBLIES)
+            {
+                using AssemblyDefinition assembly = Open(source);
+                foreach (TypeDefinition type in assembly.MainModule.Types)
+                {
+                    HashSet<string> targets = new(StringComparer.Ordinal);
+                    new TypeReferenceCollector(targets).AddTypeDefinition(type);
+                    targets.Remove(type.FullName);
+                    edges[type.FullName] = targets;
+                }
+            }
+
+            return edges;
+        }
+
+        public static AssemblyDefinition Open(Assembly assembly)
+        {
+            // Enum-typed attribute arguments need their own assembly resolved.
+            DefaultAssemblyResolver resolver = new();
+            foreach (string directory in AppDomain.CurrentDomain.GetAssemblies()
+                         .Where(loaded => !loaded.IsDynamic && !string.IsNullOrEmpty(loaded.Location))
+                         .Select(loaded => Path.GetDirectoryName(loaded.Location))
+                         .Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                resolver.AddSearchDirectory(directory);
+            }
+
+            return AssemblyDefinition.ReadAssembly(assembly.Location,
+                new ReaderParameters { InMemory = true, AssemblyResolver = resolver });
+        }
+
+        public static IEnumerable<TypeDefinition> WithNested(TypeDefinition type)
+        {
+            return type.NestedTypes.SelectMany(WithNested).Prepend(type);
+        }
+    }
+}

@@ -1,0 +1,152 @@
+[CharacterScopeInstaller]
+RegisterEntryPointExceptionHandler
+RegisterActorServices
+RegisterLocalPlayerServices
+RegisterEntitySystemExt
+RegisterComponentInHierarchy<ViewEntity> UnderTransform AsSelf AsImplementedInterfaces
+RegisterComponentInHierarchy<TargetLockComponent> UnderTransform AsSelf AsImplementedInterfaces
+RegisterComponentInHierarchy<Character> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+Register<InteractionCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<GroundItemCollectionCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<ApplyDamageCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<ResolveMeleeHitCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<TargetingCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<PlatformRideCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+RegisterScriptableObject<CharacterData>
+Register<AnimatorModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<AnimatorComponent> UnderTransform AsSelf AsImplementedInterfaces
+RegisterScriptableObject<CharacterAudioData>
+RegisterComponentInHierarchy<CharacterAudioComponent> UnderTransform AsSelf AsImplementedInterfaces
+RegisterComponentInHierarchy<AttackComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<PlayerMeleeCombatRelay> UnderTransform AsSelf
+RegisterComponentInHierarchy<CriticalAttackController> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+Register<MovementModel>(Singleton) AsSelf
+RegisterScriptableObject<MovementData> As<IMovementData>
+RegisterComponentInHierarchy<MovementComponent> UnderTransform AsSelf AsImplementedInterfaces
+Register<EquipmentModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<EquipmentComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<EquipmentPresentation> UnderTransform AsSelf
+RegisterScriptableObject<InventoryData>
+RegisterScriptableObject<ItemDatabase>
+RegisterScriptableObject<WeaponDatabase>
+RegisterScriptableObject<ShieldDatabase>
+RegisterScriptableObject<ConsumableDatabase>
+Register<ItemCatalog>(Singleton) AsSelf
+Register<InventoryModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<InventoryComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterScriptableObject<HealthData>
+Register<CharacterHealthData>(Singleton) As<IHealthData>
+Register<HealthModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<HealthComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterInstance<CombatDefenseData> AsSelf
+Register<CombatDefenseModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<CombatDefenseComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<LadderClimber> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+Register<CharacterActionStateMachine>(Scoped) AsSelf
+Register<CharacterActionCoordinator>(Scoped) AsSelf
+Register<CharacterActorTick>(Scoped) AsSelf AsImplementedInterfaces | IPostTickable
+Register<PlayerHudUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<LockOnUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable IPostLateTickable
+Register<InventoryUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<EquipmentUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<StatusUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<SystemUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<PauseNavigationUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<LevelUpUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<GraceUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<PlayerInputReader>(Singleton) AsSelf
+Register<InteractionController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<InteractionUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<PlayerSessionCoordinator>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<PlayerController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ILateTickable ITickable
+[CoreScope]
+RegisterComponent<CameraService> AsSelf As<ICameraService>
+RegisterComponent<GraceSystem> AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponent<EnemyService> AsSelf AsImplementedInterfaces
+RegisterComponent<PlayerSpawnPositionProvider> AsSelf
+RegisterComponentOnNewGameObject<LadderSystem> AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentOnNewGameObject<ElevatorSystem> AsSelf AsImplementedInterfaces | ILateTickable
+RegisterBuildCallback
+RegisterComponentOnNewGameObject<GroundItemSystem> AsSelf AsImplementedInterfaces | IInitializable
+Register<TargetingService>(Singleton) As<ITargetingService>
+Register<EnemyHealthUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable IPostLateTickable
+Register<CheatsUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<TravelService>(Singleton)
+Register<TravelUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<SettingsUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+Register<CharacterFactory>(Singleton) WithParameter<CharacterScopeInstaller>
+Register<NavMeshService>(Singleton) As<INavMeshService>
+Register<EnemyFactory>(Singleton) WithParameter<EnemyScopeInstaller>
+RegisterEntryPoint<CoreGameOrchestrator>(Singleton) | IInitializable IStartable
+[EnemyScopeInstaller]
+RegisterEntryPointExceptionHandler
+RegisterEntitySystemExt
+RegisterInstance<HealthData> AsImplementedInterfaces AsSelf
+RegisterInstance<EnemyBehaviourProfile>
+RegisterInstance<WeaponMovesetDefinition>
+RegisterInstance<EnemyGroupCoordinator>
+RegisterInstance<EnemyDespawnHandler> As<IEnemyDespawnHandler>
+RegisterComponentInHierarchy<EnemyActor> UnderTransform AsSelf
+RegisterComponentInHierarchy<ViewEntity> UnderTransform AsSelf AsImplementedInterfaces
+RegisterComponentInHierarchy<TargetLockComponent> UnderTransform AsSelf AsImplementedInterfaces
+Register<HealthModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<HealthComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterInstance<CombatDefenseData> AsSelf
+Register<CombatDefenseModel>(Singleton) AsSelf
+RegisterComponentInHierarchy<CombatDefenseComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<VisibilityComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<EnemyHealthUiComponent> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterScriptableObject<WeaponDatabase>
+RegisterComponentInHierarchy<EnemyNavigationMotor> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<LadderClimber> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<EnemyActionExecutor> UnderTransform AsSelf AsImplementedInterfaces | IInitializable
+RegisterComponentInHierarchy<MeleeHitboxController> UnderTransform AsSelf
+RegisterComponentInHierarchy<EnemyActivationTrigger> UnderTransform AsSelf
+Register<ApplyDamageCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<ResolveMeleeHitCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<CriticalTargetCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<TargetingCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<PlatformRideCommand>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<EnemyPerception>(Singleton) AsSelf
+Register<EnemyRandomStreams>(Singleton) AsSelf
+Register<EnemyActionSelector>(Singleton) AsSelf
+Register<EnemyController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+[LoadingScope]
+Register<UiFactory>(Singleton) AsSelf AsImplementedInterfaces
+RegisterComponent<UiService> As<IUiService>
+RegisterEntryPoint<LoadingUiController>(Singleton) AsSelf | IInitializable
+[MainMenuScope]
+Register<MainMenuUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<SettingsUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
+RegisterEntryPoint<MainMenuOrchestrator>(Singleton) | IInitializable
+[ProjectScope]
+Register<GameOrchestrator>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+Register<InputService>(Singleton) AsSelf AsImplementedInterfaces | IInitializable
+RegisterScriptableObject<SceneData>
+RegisterScriptableObject<LocationData>
+Register<SceneModel>(Singleton) AsSelf
+Register<SceneService>(Singleton) As<ISceneService>
+Register<SaveService>(Singleton) As<ISaveService>
+RegisterScriptableObject<SettingsDefaultsData>
+Register<GraphicsSettingsApplier>(Singleton) AsSelf As<IGraphicsSettingsApplier>
+RegisterEntryPoint<SettingsService>(Singleton) AsSelf As<ISettingsService> | IInitializable
+Register<CharacterSpawnService>(Singleton)
+RegisterScriptableObject<LayerData>
+Register<LayerService>(Singleton) As<ILayerService>
+RegisterScriptableObject<AudioData>
+RegisterScriptableObject<AmbienceData>
+Register<AudioService>(Singleton) AsImplementedInterfaces | IInitializable
+Register<AmbienceSystem>(Singleton) AsImplementedInterfaces | IInitializable ITickable
+Register<CombatStateNotifier>(Singleton) As<ICombatStateNotifier>
+RegisterScriptableObject<CameraData>
+Register<AddressableAssetService>(Singleton) As<IAssetService>
+Register<StorageRegistry>(Singleton) As<IStorageRegistry>
+Register<UniqueIdGenerator>(Singleton) As<IUniqueIdGenerator>
+Register<EntityLocator>(Singleton) As<IEntityLocator>
+RegisterComponent<OnGuiFpsCounter>
+RegisterComponentOnNewGameObject<OnGuiFpsCounter>
+[SharedSceneScope]
+Register<UiFactory>(Singleton) AsSelf AsImplementedInterfaces
+RegisterComponent<UiService> As<IUiService>
+Register<GenericPopupService>(Singleton) As<IGenericPopupService>
+Register<FadeService>(Singleton) As<IFadeService>

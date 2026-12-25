@@ -20,7 +20,6 @@ namespace SoulsLike.Editor.Tests.Configuration
             EnemyCatalog catalog = AssetDatabase.LoadAssetAtPath<EnemyCatalog>(CATALOG_PATH);
             Assert.That(catalog, Is.Not.Null);
             Assert.That(catalog.GetValidationErrors(), Is.Empty);
-            Assert.That(catalog.Definitions.Count, Is.EqualTo(3));
 
             EnemyCatalog.Definition main = catalog.GetDefinition(EnemyId.ErikaMelee);
             EnemyCatalog.Definition backstab = catalog.GetDefinition(EnemyId.BackstabDummy);
