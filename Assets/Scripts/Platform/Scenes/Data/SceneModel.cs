@@ -1,5 +1,3 @@
-using UnityEngine.SceneManagement;
-
 namespace SoulsLike.Platform.Scenes
 {
     public class SceneModel: SoulsLike.Core.Model
@@ -19,9 +17,9 @@ namespace SoulsLike.Platform.Scenes
             return _sceneData.GetScene(sceneType);
         }
 
-        public SceneType GetSceneById(Scene activeScene)
+        public SceneType GetSceneByPath(string scenePath)
         {
-            return _sceneData.GetSceneById(activeScene);
+            return _sceneData.GetSceneByPath(scenePath);
         }
 
         public bool TryGetDependencies(SceneType sceneType, out SceneReference[] scenesToLoad) =>

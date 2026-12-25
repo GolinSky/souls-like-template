@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using SoulsLike.Core;
 
 namespace SoulsLike.Platform.Scenes
@@ -29,11 +28,6 @@ namespace SoulsLike.Platform.Scenes
         public SceneReference GetScene(SceneType sceneType)
         {
             return scenes.Dictionary[sceneType];
-        }
-
-        public SceneType GetSceneById(Scene activeScene)
-        {
-            return GetSceneByPath(activeScene.path);
         }
 
         public SceneType GetSceneByPath(string scenePath)

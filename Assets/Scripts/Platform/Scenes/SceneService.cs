@@ -20,7 +20,7 @@ namespace SoulsLike.Platform.Scenes
         {
             get
             {
-                return _sceneModel.GetSceneById(SceneManager.GetActiveScene());
+                return _sceneModel.GetSceneByPath(SceneManager.GetActiveScene().path);
             }
         }
 
