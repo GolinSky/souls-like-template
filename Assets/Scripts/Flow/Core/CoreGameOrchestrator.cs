@@ -43,9 +43,10 @@ namespace SoulsLike.Flow
         public void Initialize()
         {
             SetGameState(GameState.Initialized);
-            if (_characterSpawnService.TryConsumeSpawn(out Vector3 spawnPosition, out _startsOnGrace))
+            if (_characterSpawnService.TryGetSpawn(out Vector3 spawnPosition, out _startsOnGrace))
             {
                 _character = _characterFactory.CreateCharacter(spawnPosition);
+                _characterSpawnService.CommitSpawn();
                 return;
             }
 

@@ -86,19 +86,12 @@ namespace SoulsLike.Gameplay.World
                 throw new InvalidOperationException("A grace spawn can only be resolved while a grace request is pending.");
             }
 
-            CharacterSpawnData data = _store.LoadOrCreate();
-            data.ResumesAtGrace = true;
-            data.HasCurrentPosition = true;
-            data.CurrentScene = _locationData.GetLocation(_pendingGraceId).Id;
-            data.CurrentPosition = position;
-            data.LastGraceId = _pendingGraceId;
-            _store.Save(data);
-
             _pendingPosition = position;
             _pendingSpawnKind = PendingSpawnKind.ResolvedGracePosition;
         }
 
-        public bool TryConsumeSpawn(out Vector3 position, out bool startsOnGrace)
+        /// <summary>Reads the pending spawn without using it up; call <see cref="CommitSpawn"/> once the character exists.</summary>
+        public bool TryGetSpawn(out Vector3 position, out bool startsOnGrace)
         {
             if (_pendingSpawnKind == PendingSpawnKind.UnresolvedGrace)
             {
@@ -114,8 +107,24 @@ namespace SoulsLike.Gameplay.World
 
             position = _pendingPosition;
             startsOnGrace = _pendingSpawnKind == PendingSpawnKind.ResolvedGracePosition;
-            ClearPendingSpawn();
             return true;
+        }
+
+        /// <summary>Uses up the pending spawn and saves a grace arrival as the new checkpoint.</summary>
+        public void CommitSpawn()
+        {
+            if (_pendingSpawnKind == PendingSpawnKind.ResolvedGracePosition)
+            {
+                CharacterSpawnData data = _store.LoadOrCreate();
+                data.ResumesAtGrace = true;
+                data.HasCurrentPosition = true;
+                data.CurrentScene = _locationData.GetLocation(_pendingGraceId).Id;
+                data.CurrentPosition = _pendingPosition;
+                data.LastGraceId = _pendingGraceId;
+                _store.Save(data);
+            }
+
+            ClearPendingSpawn();
         }
 
         public void SaveCurrentPosition(Vector3 position)

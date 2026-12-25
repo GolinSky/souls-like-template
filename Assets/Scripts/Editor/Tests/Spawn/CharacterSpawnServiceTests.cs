@@ -48,7 +48,7 @@ namespace SoulsLike.Editor.Tests.Spawn
             CharacterSpawnService service = CreateService(save);
 
             Assert.That(service.PrepareResume(), Is.EqualTo(SceneType.Sandbox));
-            Assert.That(service.TryConsumeSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
+            Assert.That(service.TryGetSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
             Assert.That(position, Is.EqualTo(new Vector3(1f, 2f, 3f)));
             Assert.That(startsOnGrace, Is.False);
         }
@@ -67,7 +67,7 @@ namespace SoulsLike.Editor.Tests.Spawn
 
             service.ResolvePendingGrace(new Vector3(4f, 5f, 6f));
 
-            Assert.That(service.TryConsumeSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
+            Assert.That(service.TryGetSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
             Assert.That(position, Is.EqualTo(new Vector3(4f, 5f, 6f)));
             Assert.That(startsOnGrace, Is.True);
         }
@@ -81,7 +81,7 @@ namespace SoulsLike.Editor.Tests.Spawn
             service.SaveCurrentPosition(new Vector3(7f, 8f, 9f));
 
             Assert.That(service.PrepareResume(), Is.EqualTo(SceneType.Workshop));
-            Assert.That(service.TryConsumeSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
+            Assert.That(service.TryGetSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
             Assert.That(position, Is.EqualTo(new Vector3(7f, 8f, 9f)));
             Assert.That(startsOnGrace, Is.False);
         }
@@ -106,9 +106,43 @@ namespace SoulsLike.Editor.Tests.Spawn
             Assert.Throws<System.InvalidOperationException>(() => service.PrepareResume());
             Assert.Throws<System.InvalidOperationException>(() => service.PrepareRespawn());
 
-            Assert.That(service.TryConsumeSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
+            Assert.That(service.TryGetSpawn(out Vector3 position, out bool startsOnGrace), Is.True);
             Assert.That(position, Is.EqualTo(new Vector3(1f, 2f, 3f)));
             Assert.That(startsOnGrace, Is.False);
+        }
+
+        [Test]
+        public void GraceSpawn_IsSavedAndUsedUpOnlyWhenCommitted()
+        {
+            var save = new FakeSaveService();
+            CharacterSpawnService service = CreateService(save);
+            service.PrepareGraceSpawn(GraceId.WorkshopGrace01);
+            service.ResolvePendingGrace(new Vector3(4f, 5f, 6f));
+
+            Assert.That(service.TryGetSpawn(out _, out _), Is.True);
+            Assert.That(service.TryGetSpawn(out _, out _), Is.True);
+            Assert.That(save.Data, Is.Null);
+
+            service.CommitSpawn();
+
+            Assert.That(save.Data.ResumesAtGrace, Is.True);
+            Assert.That(save.Data.LastGraceId, Is.EqualTo(GraceId.WorkshopGrace01));
+            Assert.That(save.Data.CurrentPosition, Is.EqualTo(new Vector3(4f, 5f, 6f)));
+            Assert.That(service.TryGetSpawn(out _, out _), Is.False);
+        }
+
+        [Test]
+        public void CommitSpawn_SavedPosition_IsUsedUpWithoutChangingTheSave()
+        {
+            var data = new CharacterSpawnData { HasCurrentPosition = true, CurrentPosition = new Vector3(1f, 2f, 3f) };
+            var save = new FakeSaveService { Data = data };
+            CharacterSpawnService service = CreateService(save);
+            service.PrepareResume();
+
+            service.CommitSpawn();
+
+            Assert.That(save.Data.ResumesAtGrace, Is.False);
+            Assert.That(service.TryGetSpawn(out _, out _), Is.False);
         }
 
         private CharacterSpawnService CreateService(FakeSaveService save)
