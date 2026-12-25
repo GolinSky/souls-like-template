@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SoulsLike;
 using SoulsLike.Entities.Character.Components.Equipment;
+using SoulsLike.Flow;
 using SoulsLike.Items;
 using SoulsLike.Services;
 using SoulsLike.Ui.Equipment;

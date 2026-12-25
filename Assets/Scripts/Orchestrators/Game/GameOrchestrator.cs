@@ -1,10 +1,11 @@
 ﻿using Cysharp.Threading.Tasks;
+using SoulsLike.Services;
 using SoulsLike.Services.Scenes;
 using SoulsLike.Services.Scenes.Data;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Flow
 {
     public class GameOrchestrator: IGameOrchestrator, IInitializable
     {

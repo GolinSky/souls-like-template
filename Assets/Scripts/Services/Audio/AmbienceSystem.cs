@@ -1,6 +1,6 @@
 using System;
 using DG.Tweening;
-using SoulsLike.Services;
+using SoulsLike.Flow;
 using SoulsLike.Services.Audio.Data;
 using SoulsLike.Services.Scenes;
 using SoulsLike.Services.Scenes.Data;

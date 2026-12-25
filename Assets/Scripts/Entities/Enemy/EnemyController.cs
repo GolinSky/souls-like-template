@@ -6,7 +6,7 @@ using SoulsLike.Entities.BaseEntity;
 using SoulsLike.Entities.Character.Components.Health;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Entities.Ladder;
-using SoulsLike.Services;
+using SoulsLike.Flow;
 using SoulsLike.Services.Navigation;
 using UnityEngine;
 using UnityEngine.AI;

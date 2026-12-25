@@ -1,7 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using SoulsLike.Services.Scenes.Data;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Flow
 {
     /// <summary>
     /// Main Orchestrator

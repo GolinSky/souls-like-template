@@ -1,4 +1,4 @@
-namespace SoulsLike.Services
+namespace SoulsLike.Flow
 {
     public interface ICombatStateNotifier
     {

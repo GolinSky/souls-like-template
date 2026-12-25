@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Flow
 {
     public sealed class CombatStateNotifier : ICombatStateNotifier
     {

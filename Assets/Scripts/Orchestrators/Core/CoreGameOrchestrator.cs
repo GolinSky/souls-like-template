@@ -9,7 +9,7 @@ using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Services
+namespace SoulsLike.Flow
 {
     public interface ICoreGameOrchestrator
     {

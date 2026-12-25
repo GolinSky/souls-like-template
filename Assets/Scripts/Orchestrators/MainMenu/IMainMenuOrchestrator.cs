@@ -1,4 +1,4 @@
-namespace SoulsLike.Orchestrators.MainMenu
+namespace SoulsLike.Flow
 {
     public interface IMainMenuOrchestrator
     {

@@ -1,11 +1,10 @@
 ﻿using Cysharp.Threading.Tasks;
-using SoulsLike.Services;
 using SoulsLike.Services.Spawn;
 using SoulsLike.Ui.Settings;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace SoulsLike.Orchestrators.MainMenu
+namespace SoulsLike.Flow
 {
     public class MainMenuOrchestrator: IMainMenuOrchestrator, IInitializable
     {
