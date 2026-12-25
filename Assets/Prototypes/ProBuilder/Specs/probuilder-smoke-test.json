@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "specId": "probuilder-smoke-test",
+  "materials": [
+    {
+      "role": "gray",
+      "path": "Assets/ThirdParty/Jorjouto/ACS/Sample/SampleCharacter/Materials/Mat_Gray_HDRP.mat"
+    }
+  ],
+  "entryId": "cube",
+  "exitId": "cube",
+  "connections": [],
+  "elements": [
+    {
+      "elementId": "cube",
+      "kind": "platform",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "yawDegrees": 0,
+      "dimensions": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "materialRole": "gray"
+    }
+  ]
+}

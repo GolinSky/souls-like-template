@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a97bcad17bf8d488851acc1f7d0ca8, type: 3}
+  m_Name: Combat Traversal Graybox
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::SoulsLike.Editor.Automation.ProBuilder.PrototypeLevelOwnership
+  specId: combat-traversal-graybox
+  rootGlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1850299146-0
+  records:
+  - ElementId: arena
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1390121031-0
+    SpecHash: 11b99dff33864feaeffafa5de85abf31
+    ContentHash: ec78527cb55b9e9905644595b341b4e0
+  - ElementId: arena-west
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1833932265-0
+    SpecHash: f0244260b3a845ea41133ab3e9a2fc1e
+    ContentHash: 4fcf8d78be23a7ac365936b903db0116
+  - ElementId: arena-south
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-104461615-0
+    SpecHash: 4269a51758fa892680d6644244e19862
+    ContentHash: d24f2f9e95363b03cf9e2a6ab8ee372b
+  - ElementId: arena-north-west
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-162452157-0
+    SpecHash: 5e5091ad421a532f950995cc85dca79f
+    ContentHash: ad9ed6031fdb8468cc27e39329671b9c
+  - ElementId: arena-north-east
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1872766319-0
+    SpecHash: ca3af58f7e1748b821438779d407ea1a
+    ContentHash: ad07addc2f88c407b311b52addfec8d2
+  - ElementId: arena-east-north
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-854933159-0
+    SpecHash: 0437ea5c3d476f1e183a52cb55126333
+    ContentHash: 2abec12d4f290f746e034ab1f71eda4f
+  - ElementId: arena-east-south
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-55839012-0
+    SpecHash: 6b811819b663f0a2a12cd9b02a6a4fc2
+    ContentHash: a8a25de75df286a17839dfbfe6021ce8
+  - ElementId: doorway
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-834288914-0
+    SpecHash: 995d3e0d03100222c3695365f9762384
+    ContentHash: 8a5a7d4b3339f4e0b324e0ec374b5f44
+  - ElementId: corridor
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-560868601-0
+    SpecHash: e98bf6509d1b71540d7bab33c3951812
+    ContentHash: a43be3752e0d5bb60e85b743068d26d6
+  - ElementId: corridor-west
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1353733430-0
+    SpecHash: 7c9ce4355119b26fb33484d828d68566
+    ContentHash: 781dc37f38d4dbbc57cfb056fef28349
+  - ElementId: corridor-east
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-471779530-0
+    SpecHash: 7da5e3c5cced251ef32d5171d8c66509
+    ContentHash: b58370bac49c97fb1b713b8a51c33c9f
+  - ElementId: stairs
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-651062373-0
+    SpecHash: 6cbdbd601acf281a543cdeca2e3ad7a8
+    ContentHash: fbe4af9eb437f75f811a670eac870f9e
+  - ElementId: upper-platform
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1074460644-0
+    SpecHash: 82a04210ae1f537587cf38f19492d7de
+    ContentHash: 5b4b19eb2551987cccc2d34b9c52b410
+  - ElementId: return-ramp
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1266384048-0
+    SpecHash: dc8cf822fae6fb78c185b26438bc5537
+    ContentHash: e67aef97426dc86085f8bb87ceb678f6
+  - ElementId: return-path
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1670594176-0
+    SpecHash: 9538241aae47136dfd37fa72a3d892e9
+    ContentHash: 1c1d136e35605deaaeb1ca2f48212fd5
+  - ElementId: arena-return
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1820471994-0
+    SpecHash: 68ddf7f4a902f5bcf9be99dce7c86240
+    ContentHash: 1c434777167d10610ecec910fa3493a5
+  - ElementId: spawn-placeholder
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-244808640-0
+    SpecHash: cbca27079e59379357f45dc09725102c
+    ContentHash: da70b70a4428f46c625c3cc521733b89
+  - ElementId: camera-placeholder
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-1882089549-0
+    SpecHash: 89ded1198d56fb0ba173fb3ed652bcf2
+    ContentHash: d5707f0e6a8d6a3ed1c31dc54bcca371
+  - ElementId: exit-placeholder
+    GlobalId: GlobalObjectId_V1-2-dab1387b6749bf34fae0d62cbca375f9-783121657-0
+    SpecHash: 4ca22d0fbfefc6565344b777e737cb36
+    ContentHash: 1cc3e00ba48a59479da8ab51009958c3
