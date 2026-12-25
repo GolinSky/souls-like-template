@@ -93,7 +93,7 @@ Existing UI may use project/third-party wrappers such as `CustomButton` and `MPU
 
 - The official Unity MCP can query status, scenes, hierarchy, console, assets, and prefabs.
 - It exposes Game/Scene screenshot capture.
-- `Assets/Editor/Automation/AgentTestSafetyCommands.cs` provides the required test readiness check.
+- `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs` provides the required test readiness check.
 - No dedicated UI screenshot comparison harness or UI test scene was found.
 
 Validation screenshots should be written under `Temp/UiValidation/`, not `Assets/`.

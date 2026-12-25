@@ -34,7 +34,6 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 | `Plugins/` | Core packages: `Demigiant` (DOTween), `DoubleL`, `TextMesh Pro`. |
 | `ThirdParty/` | Vendor assets (`MPUIKit`, `StarterAssets`, `Jorjouto`, `LeartesStudios`, `GabrielAguiarProductions`, `DoubleL`). Do not reorganize vendor layouts. |
 | `Resources/` | Bootstrap only: `DOTweenSettings.asset`. |
-| `Editor/` | `Automation/` (project editor automation outside `Scripts/`). |
 | `AddressableAssetsData/` | Addressables configuration; never change its structure. |
 
 ## Scripts (`Assets/Scripts`)
@@ -51,7 +50,7 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 | `Orchestrators/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
 | `Ui/` | One folder per screen (`Base/`, `Inventory/`, `PauseNavigation/`, …) per [[Knowledge/Guides/UI/UI Code Build Guide]]. |
 | `Rendering/` | Render settings helpers. |
-| `Editor/` | Editor tools; Edit Mode tests in `Editor/Tests/<Area>/`. |
+| `Editor/` | Editor tools; `Automation/` (project CLI commands); Edit Mode tests in `Editor/Tests/<Area>/`. |
 | `Tests/` | Runtime-assembly test suites: `CharacterRuntime/`, `EnemyRuntime/` (each with its own `.asmdef`). |
 
 ### Where a New File Goes (current layout)

@@ -23,7 +23,7 @@ The user explicitly approved execution from the dedicated worktree and requested
 
 - Starting commit: `c1e2385f`; initially clean detached worktree.
 - Integration branch: `feature/pro-builder-integration`.
-- Scope: `.agents/skills/`, attribution notices, narrow agent routing, `Packages/`, `Assets/Editor/Automation/ProBuilder/`, `Assets/Prototypes/ProBuilder/`, and canonical vault records.
+- Scope: `.agents/skills/`, attribution notices, narrow agent routing, `Packages/`, `Assets/Scripts/Editor/Automation/ProBuilder/`, `Assets/Prototypes/ProBuilder/`, and canonical vault records.
 - The existing running Editor belongs to the main checkout. All commands that mutate Unity must explicitly target this worktree's separate Editor.
 - Initial worktree compilation failed because binary assets were Git LFS pointers (including DOTween). Hydrate tracked `Assets/**` before establishing the compile baseline. This is workspace preparation, not a dependency upgrade.
 - Keep Unity `6000.3.11f1`, Pipeline `0.5.0-exp.1`, and HDRP `17.3.0`. ProBuilder `6.1.2` is available in Unity's package registry and requires Unity `6000.0` or newer; local resolution/compilation is still required.
@@ -58,7 +58,7 @@ The following was read from `GolinSky/souls-like-template` on its default `main`
 | Other relevant packages | Cinemachine `3.1.3`, Input System `1.19.0`, VContainer Git dependency pinned to `1.19.0` | Reuse existing player, camera, input, bootstrap, and DI conventions. No gameplay-framework migration. [R3] |
 | Tooling policy | `AGENTS.md` explicitly requires official `unity`, with `unity mcp` backed by Pipeline, and excludes legacy Coplay tooling | Do not use the similarly named `unity-cli` / `unity-mcp-cli` executables or substitute another MCP implementation. [R1] |
 | Skill ownership | `.agents/skills/` is canonical; existing `soulslike-context`, `soulslike-unity-assets`, and validation workflows already exist | Compose with the existing skills. Do not duplicate them under `.codex/skills/`. [R1][R4] |
-| Existing safety command | `Assets/Editor/Automation/AgentTestSafetyCommands.cs` registers `assert_test_ready` through `[CliCommand]` | Use this as a local extension example and preserve its behavior. [R7] |
+| Existing safety command | `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs` registers `assert_test_ready` through `[CliCommand]` | Use this as a local extension example and preserve its behavior. [R7] |
 | Test policy | Ordinary agent validation excludes Play Mode tests and requires dirty-scene preflight and asynchronous test polling | Split structural/Edit Mode validation from separately assigned gameplay validation. [R1] |
 
 One important implementation detail: the current `AssertTestReady()` returns `TEST_READY` when clean and throws `BLOCKED_DIRTY_SCENE` when dirty. Untitled scenes are identified with `[UNTITLED]` in the message. The policy's `BLOCKED_DIRTY_UNTITLED_SCENE` is a classification the agent should report; do not assume the existing method already returns that exact error code. [R7]
@@ -209,7 +209,7 @@ UPM changes should be recorded in `Packages/manifest.json` and `Packages/package
 
 **Owner:** `csharp_worker` for Editor code; `unity_operator` for serialized scene changes. One overlapping writer at a time.
 
-Use `Assets/Editor/Automation/AgentTestSafetyCommands.cs` as the existing local registration pattern. Add the smallest useful ProBuilder command class under the same tooling area, with separate files for separate top-level types. Inspect the installed Pipeline attribute/signature support before coding. Unity's upstream CLI reference documents project-defined `[CliCommand]` methods as the extension point. [R7][S9]
+Use `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs` as the existing local registration pattern. Add the smallest useful ProBuilder command class under the same tooling area, with separate files for separate top-level types. Inspect the installed Pipeline attribute/signature support before coding. Unity's upstream CLI reference documents project-defined `[CliCommand]` methods as the extension point. [R7][S9]
 
 - [ ] Discover whether suitable ProBuilder commands already exist. Reuse them when their behavior, scope, and persistence are acceptable.
 - [ ] Otherwise add a minimal Editor-only integration using the installed package's public API. Keep engine/scene operations on the main thread. Do not fork ProBuilder, use private reflection to patch it, or create a custom HTTP server.
@@ -232,7 +232,7 @@ Implement only the primitives and composition rules needed for the first prototy
 Suggested files, adjusted to existing project conventions during implementation:
 
 ```text
-Assets/Editor/Automation/ProBuilder/
+Assets/Scripts/Editor/Automation/ProBuilder/
   ProBuilderCommands.cs
   PrototypeLevelBuilder.cs
   PrototypeLevelSpec.cs
@@ -449,7 +449,7 @@ GEMINI.md
 ProjectSettings/ProjectVersion.txt
 Packages/manifest.json
 Packages/packages-lock.json
-Assets/Editor/Automation/AgentTestSafetyCommands.cs
+Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs
 .agents/skills/soulslike-context/SKILL.md
 .agents/skills/soulslike-unity-assets/SKILL.md
 .agents/skills/soulslike-validation/SKILL.md

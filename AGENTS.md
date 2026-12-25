@@ -160,7 +160,7 @@ Every parent handoff must name the required skill and only the conditional/domai
 
 Before calling any Unity test command:
 
-1. Run: `unity command scene list_open --json` (or `unity command assert_test_ready --json`, a project command in `Assets/Editor/Automation/AgentTestSafetyCommands.cs` that fails with `BLOCKED_DIRTY_SCENE` when any loaded scene is dirty).
+1. Run: `unity command scene list_open --json` (or `unity command assert_test_ready --json`, a project command in `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs` that fails with `BLOCKED_DIRTY_SCENE` when any loaded scene is dirty).
 2. Inspect every open scene:
    - If all scenes have `isDirty=false`, testing may continue.
    - If a dirty scene has a non-empty asset path and the task explicitly permits scene saving, save it with `unity command scene save --path <scene-path>`, then inspect again.

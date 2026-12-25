@@ -58,7 +58,7 @@ Verified live on 2026-12-15 against Unity `6000.4.7f1`, `unity` CLI `1.3.0`, `co
 
 ## Project Commands
 
-- `assert_test_ready` (group `global`; both `unity command assert_test_ready` and `unity command global assert_test_ready` work). Defined in `Assets/Editor/Automation/AgentTestSafetyCommands.cs`. Returns `TEST_READY`, or fails with `BLOCKED_DIRTY_SCENE: <scenes>` when any loaded scene is dirty.
+- `assert_test_ready` (group `global`; both `unity command assert_test_ready` and `unity command global assert_test_ready` work). Defined in `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs`. Returns `TEST_READY`, or fails with `BLOCKED_DIRTY_SCENE: <scenes>` when any loaded scene is dirty.
 
 ## Everyday Commands
 
@@ -88,5 +88,5 @@ unity command animation.animator get_controller --controller '{"path":"Assets/Ar
 
 ## Files
 
-- `Assets/Editor/Automation/AgentTestSafetyCommands.cs` — project CLI commands.
+- `Assets/Scripts/Editor/Automation/AgentTestSafetyCommands.cs` — project CLI commands.
 - `Library/PackageCache/com.unity.pipeline@*/Documentation~/` — package docs matching the installed version.
