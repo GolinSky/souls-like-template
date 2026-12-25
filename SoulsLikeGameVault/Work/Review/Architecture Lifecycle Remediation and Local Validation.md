@@ -17,7 +17,7 @@ tags: [work/plan]
 
 ### Goal
 
-Fix the remaining fade and scene/spawn ownership issues. The user approved execution on 2026-12-25 as item 1 of W8 in [[Work/Plans/Clean Architecture Refactor Waves]].
+Fix the remaining fade and scene/spawn ownership issues. The user approved execution on 2026-12-25 as item 1 of W8 in [[Work/Review/Clean Architecture Refactor Waves]].
 
 ### Source Research and Decisions
 

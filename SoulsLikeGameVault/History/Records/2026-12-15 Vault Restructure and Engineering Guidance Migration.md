@@ -28,7 +28,7 @@ The vault had architecture and UI guidance but no code rules, runtime-safety rul
 ### Changed Files and Assets
 
 - Repository: `CLAUDE.md` (new wrapper importing `AGENTS.md`), `.mcp.json` (new Claude mirror), `AGENTS.md` (Pipeline 1.1 commands, routing table, acceptance line), `Packages/manifest.json` (`com.unity.pipeline` 0.7.0-exp.1 → 1.1.0), Graphify MCP pin 0.9.54 → 0.9.125 in `.codex/config.toml`, `.codex/agents/graph-explorer.toml`, `.mcp.json`; `Tools/Tests/Run-EditModeTests.ps1` (new); skill references in `.agents/skills/soulslike-validation` and `soulslike-probuilder`.
-- Vault, new: `Knowledge/Rules/` (5 notes + index), `Knowledge/Guides/Performance/` (3), `Knowledge/Guides/Testing/Test Guidelines`, `Knowledge/Guides/Tooling/` (4), `Knowledge/Architecture/` (`VContainer Lifecycle`, `Project Overview`, `UI/UI Refactoring Playbook`, `Systems/Ladder System`), `Work/User Acceptance Queue`, `Work/Review/`, [[Work/Plans/Clean Architecture Refactor Waves]].
+- Vault, new: `Knowledge/Rules/` (5 notes + index), `Knowledge/Guides/Performance/` (3), `Knowledge/Guides/Testing/Test Guidelines`, `Knowledge/Guides/Tooling/` (4), `Knowledge/Architecture/` (`VContainer Lifecycle`, `Project Overview`, `UI/UI Refactoring Playbook`, `Systems/Ladder System`), `Work/User Acceptance Queue`, `Work/Review/`, [[Work/Review/Clean Architecture Refactor Waves]].
 - Vault, changed: `Meta/Vault Guide`, `Meta/Agent Context Registry` (13 rows added), `Work/Work Queue` + `.base`, `Home`, `Architecture Index`, `Vault Status Index`, `Project Organization` (rewritten), `Unity Test Framework Test Flow`.
 - Moved: four root notes → `History/Superseded/Root Docs/`; `Documentation/Ladders.md` → `Knowledge/Architecture/Systems/Ladder System.md`.
 
@@ -53,5 +53,5 @@ The vault had architecture and UI guidance but no code rules, runtime-safety rul
 
 ### Follow-Up
 
-- [[Work/Plans/Clean Architecture Refactor Waves]] (draft; open questions 1–4).
+- [[Work/Review/Clean Architecture Refactor Waves]] (draft; open questions 1–4).
 - Obsidian bearer token tracked in `.codex/config.toml` — needs an explicit user request ([[Knowledge/Guides/Tooling/MCP Setup]]).

@@ -14,7 +14,7 @@ tags:
 
 # Refactor Ownership Map
 
-Owner module of every production type today, its file size, and which other modules use it. Work product W0-f of [[Work/Plans/Clean Architecture Refactor Waves]].
+Owner module of every production type today, its file size, and which other modules use it. Work product W0-f of [[Work/Review/Clean Architecture Refactor Waves]].
 
 - Source: `Logs/DependencyCheck/types.csv`, written by every `DependencyDirectionTests` run from compiled IL. IL replaces the planned Graphify and Serena pass because it sees every type reference; inlined constants, `nameof` and prefab or scene references are not in it.
 - Rebuild from a fresh `types.csv` instead of editing by hand. "No code user" does not mean dead: Unity, prefabs or Editor code may use the type.

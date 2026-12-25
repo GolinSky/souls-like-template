@@ -42,7 +42,7 @@ Apply Martin's inward dependencies, policy/use-case separation, humble adapters,
 - Preserve gameplay, action priority, one-slot/one-second buffering, animation timing, serialized fields and asset GUIDs.
 - Keep `Entity`, `EntityLocator`, scoped identity, registration and target-owned commands unchanged. “Domain entities” in Martin's terminology do not mean replacing this project's `Entity`.
 - Prepare a control seam; do not implement networking, prediction, replication or multiplayer spawning. Reuse alone does not guarantee deterministic networking.
-  - Revised 2026-12-15 (user): the `IPlayerSession` seam, `PlayerSessionInput` and `CharacterActorTick` are scheduled for removal as simplification in [[Work/Plans/Clean Architecture Refactor Waves]] (Decisions 5). Reintroduce a session interface when a second controller exists.
+  - Revised 2026-12-15 (user): the `IPlayerSession` seam, `PlayerSessionInput` and `CharacterActorTick` are scheduled for removal as simplification in [[Work/Review/Clean Architecture Refactor Waves]] (Decisions 5). Reintroduce a session interface when a second controller exists.
 - Preserve the user-closed animation correlation/recovery decisions recorded in [[Work/Review/Architecture Lifecycle Remediation and Local Validation]]. No new tokens, watchdogs or recovery framework.
 - Coordinate registration changes with [[History/Completed Plans/Character Factory DI Refactor]]; preserve its existing scope topology and outstanding runtime validation.
 

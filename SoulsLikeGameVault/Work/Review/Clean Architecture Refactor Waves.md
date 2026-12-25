@@ -7,7 +7,8 @@ domains:
   - character
   - enemy
   - ui
-status: in-progress
+status: review
+acceptance: pending-user
 authority: advisory
 updated: 2026-12-26
 aliases:
@@ -288,12 +289,15 @@ Namespaces: `SoulsLike.<Module>` and `SoulsLike.Gameplay.<Feature>` (for example
     - `Assembly-CSharp` holds no type from `Assets/Scripts` any more, only third-party scripts.
     - Serialization: no asset holds a managed reference or an assembly-qualified name of a project type. The five `UnityEvent` listeners that name `Assembly-CSharp` belong to third-party demo types, which stay there. There is no `link.xml` and no VContainer source generator. `VContainerSettings` references `ProjectScope` by GUID. VContainer's `ParentReference` stores a type name without the assembly, so the split does not affect it.
     - Gaps: no player build and no Play Mode run. Each of the three assemblies also compiles without `UNITY_EDITOR` and the `UnityEditor` DLLs; this is an approximation of a player compile. Rebuild the Addressables content before a player build. The user checks are in [[Work/User Acceptance Queue]].
-  - **Known bug from W3 (found 2026-12-26, not fixed; needs asset edits):** the scopes lost their parent, so the main menu and gameplay scopes cannot resolve `IUiService`. Confirmed from the assets, the VContainer source and git history; not run in Play Mode.
+  - **Bug from W3 (found and fixed 2026-12-26, `ce00f82b`):** the scopes lost their parent, so the main menu and gameplay scopes could not resolve `IUiService`. Confirmed from the assets, the VContainer source and git history; not run in Play Mode.
     - Cause: `b560ca98` renamed the namespace `SoulsLike` to `SoulsLike.Composition`, but `parentReference.TypeName` stores the full type name as text. VContainer ignores a name it cannot find and uses the root `ProjectScope` instead.
-    - `MainMenuScope.prefab` still names `SoulsLike.SharedSceneScope`, and `CoreScope.prefab` names `SoulsLike.MainMenuScope`.
+    - `MainMenuScope.prefab` still named `SoulsLike.SharedSceneScope`, and `CoreScope.prefab` named `SoulsLike.MainMenuScope`.
     - In `DefaultLocation.unity`, `WorkShop.unity` and `ElevatorDemo.unity` the `CoreScope` value was `SoulsLike.SharedSceneScope`. The scene save in `e76deade` emptied it.
-    - Fix: set `SoulsLike.Composition.SharedSceneScope` in the three scenes and in `MainMenuScope.prefab`, and `SoulsLike.Composition.MainMenuScope` in `CoreScope.prefab`. Add a test that every non-empty parent name resolves and that `CoreScope` has a parent in these scenes.
-  - **Plan state:** all waves are done. The plan stays in `Work/Plans/`, because the Acceptance Stage does not accept a note with a known bug. After the fix it moves to `Work/Review/`.
+    - Fix: one `TypeName` line in each of the five assets, which restores the parents from before `b560ca98`. `CoreScope` in the three scenes and `MainMenuScope.prefab` name `SoulsLike.Composition.SharedSceneScope`; `CoreScope.prefab`, which no scene uses, names `SoulsLike.Composition.MainMenuScope`. Unity reserialized the five assets and changed nothing else.
+    - Evidence: the new `ScopeParentReferenceTests` failed 6/6 before the fix and passes 6/6 after it. 372/372 Edit Mode tests pass in batch mode: the selections of 64 (58 and the 6 new cases) and 308. The standalone scene loading harness passes 10/10. In the Editor both prefab parents resolve to types in the `SoulsLike.Composition` assembly.
+    - Gap: not run in Play Mode. The first user check in [[Work/User Acceptance Queue]] covers it.
+  - **Plan state:** all waves are done and no known bug is open. The plan waits for the user checks.
+  - **Guidance extracted:** [[Knowledge/Architecture/VContainer Lifecycle]] → Edge Cases (a renamed scope loses its children) and [[Knowledge/Architecture/Project Organization]] → Moving or Renaming Code.
 
 ## Risks and Rollback
 

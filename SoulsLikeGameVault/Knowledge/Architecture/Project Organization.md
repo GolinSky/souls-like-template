@@ -23,7 +23,7 @@ tags:
 - **Scripts are feature-first:** the folder is the module. A test enforces which module may use which.
 - **Assets are type-first:** the root folder is the asset type; sub-folders are the domain.
 
-Written from the live tree on 2026-12-25. History and evidence of the move: [[Work/Plans/Clean Architecture Refactor Waves]].
+Written from the live tree on 2026-12-25. History and evidence of the move: [[Work/Review/Clean Architecture Refactor Waves]].
 
 ## Module Map
 
@@ -120,7 +120,7 @@ Run it with `-TestName DependencyDirectionTests` ([[Knowledge/Guides/Tooling/Too
 ### Moving or Renaming Code
 
 - Move each file with its `.meta`, so its GUID and every prefab and scene reference survive. `Tools/Refactor/run_specs.sh` does this in bulk; it needs a closed Editor and a clean working tree.
-- Before renaming a type, check the places that find it by name: `AssetMappingData` UI keys, Addressables keys built with `nameof`, animator state names, Editor tools, and the parent of a VContainer scope (`parentReference.TypeName` in prefabs and scenes). `AssetKeyTests` covers the first two.
+- Before renaming a type, check the places that find it by name: `AssetMappingData` UI keys, Addressables keys built with `nameof`, animator state names, Editor tools, and the parent of a VContainer scope (`parentReference.TypeName` in prefabs and scenes). `AssetKeyTests` covers the first two and `ScopeParentReferenceTests` the last.
 - The scope parent is the full type name as text, so a new namespace breaks it too. VContainer reports no error, and the next save of the scene empties the field.
 
 ## Asset Folders

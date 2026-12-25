@@ -15,7 +15,7 @@ tags:
 # Project Organization Analysis & Remediation Plan
 
 > [!note] Superseded 2026-12-15
-> Asset and prefab moves (root `Tests`/`Shaders` removed, `Art/Shaders`, `Prefabs/{Models,Ui,View}`, `Settings/RenderPipelines`, `Ui/Base/UiController`) are done in source. Its type-first script targets contradict the approved feature-first tree; remaining items (`Settings/Enemy`, `Settings/Items`, root `Assets/Editor/Automation`, `Assets/Prototypes`) are W2 and the spec rewrite is W9 of [[Work/Plans/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
+> Asset and prefab moves (root `Tests`/`Shaders` removed, `Art/Shaders`, `Prefabs/{Models,Ui,View}`, `Settings/RenderPipelines`, `Ui/Base/UiController`) are done in source. Its type-first script targets contradict the approved feature-first tree; remaining items (`Settings/Enemy`, `Settings/Items`, root `Assets/Editor/Automation`, `Assets/Prototypes`) are W2 and the spec rewrite is W9 of [[Work/Review/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
 
 **Status**: Ready for Review / Staged  
 **Domain**: Project Architecture / Asset Pipeline  

@@ -7,7 +7,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-26
 context_keys:
   - vcontainer-lifecycle
 aliases:
@@ -49,6 +49,7 @@ Ported from the Empire at War vault on 2026-12-15 and rewritten for this project
 ## Edge Cases
 
 - A screen's scope is not optional: it runs the entry points of the screen's component (`BasePopup.Initialize` binds the buttons).
+- A renamed scope loses its children. Scope: any `LifetimeScope` whose type name or namespace changes. Cause (confirmed in `ParentReference.cs`): `parentReference.TypeName` in prefabs and scenes stores the parent's full type name as text, without the assembly. VContainer ignores a name it cannot find, uses the root `ProjectScope`, and clears the name at the next save. Fix: update every `parentReference.TypeName` in the same commit as the rename; an assembly move needs no change. Evidence: `ScopeParentReferenceTests` fails on a stale name and on a wrong parent of `MainMenuScope` or `CoreScope`. Remaining: the user check in [[Work/User Acceptance Queue]]. Plan: [[Work/Review/Clean Architecture Refactor Waves]].
 
 Open issues (`flag/issue`) found while writing this note; each needs its own fix and is not changed here:
 
@@ -61,4 +62,4 @@ Open issues (`flag/issue`) found while writing this note; each needs its own fix
 - `Assets/Scripts/Composition/Installers/` — `CharacterScopeInstaller`, `EnemyScopeInstaller`.
 - `Assets/Scripts/Composition/Factories/` — `CharacterFactory`, `EnemyFactory`, `UiFactory`, `BaseFactory`, `EnemyDespawnHandler`.
 - `Assets/Prefabs/View/VContainer/` — scope prefabs.
-- Tests: `Assets/Scripts/Editor/Tests/VContainer/` — `CharacterScopeInstallerTests`, `EntityFactoryFailureTests`, `UiFactoryTests`.
+- Tests: `Assets/Scripts/Editor/Tests/VContainer/` — `CharacterScopeInstallerTests`, `EntityFactoryFailureTests`, `ScopeParentReferenceTests`, `UiFactoryTests`.

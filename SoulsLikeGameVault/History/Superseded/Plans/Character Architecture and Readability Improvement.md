@@ -15,7 +15,7 @@ tags:
 # Character Architecture and Readability Improvement
 
 > [!note] Superseded 2026-12-15
-> Phases 2, 3 and 5 were completed by [[History/Completed Plans/Character Clean Architecture]]. Phase 1 (ownership map) is W0-f and phase 4 (`Character.cs` navigation) is W6 of [[Work/Plans/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
+> Phases 2, 3 and 5 were completed by [[History/Completed Plans/Character Clean Architecture]]. Phase 1 (ownership map) is W0-f and phase 4 (`Character.cs` navigation) is W6 of [[Work/Review/Clean Architecture Refactor Waves]]. Closed on user approval of that plan; unchecked boxes below are historical.
 
 ## Plan Contract
 
