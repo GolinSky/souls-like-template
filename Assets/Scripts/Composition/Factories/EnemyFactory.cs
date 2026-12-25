@@ -68,14 +68,22 @@ namespace SoulsLike.Composition
 
             EnemySpawnData spawnData = new(spawnHit.position, rotation, patrolPositions ?? Array.Empty<Vector3>(), randomSeedOffset);
             EnemyScopeInstaller scope = _parentScope.CreateChildFromPrefab(_enemyScopePrefab);
-
-            EnemyActor actor = UnityEngine.Object.Instantiate(prefab, scope.transform, true);
-            actor.name = $"{prefab.name}_Instance";
-            actor.StageSpawn(spawnData);
-            scope.ConfigureEnemy(definition, groupCoordinator);
-            scope.gameObject.SetActive(true);
-            scope.BuildOnce();
-            return actor;
+            try
+            {
+                EnemyActor actor = UnityEngine.Object.Instantiate(prefab, scope.transform, true);
+                actor.name = $"{prefab.name}_Instance";
+                actor.StageSpawn(spawnData);
+                scope.ConfigureEnemy(definition, groupCoordinator);
+                scope.gameObject.SetActive(true);
+                scope.BuildOnce();
+                return actor;
+            }
+            catch (Exception)
+            {
+                // Nobody owns the scope yet; remove the half-built enemy and let the failure propagate.
+                scope.Dispose();
+                throw;
+            }
         }
     }
 }

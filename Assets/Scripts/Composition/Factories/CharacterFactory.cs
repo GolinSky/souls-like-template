@@ -36,14 +36,23 @@ namespace SoulsLike.Composition
 
             GameObject prefab = _assetService.LoadPrefab(CHARACTER_PREFAB_KEY);
             CharacterScopeInstaller scope = _parentScope.CreateChildFromPrefab(_characterScopePrefab);
-            GameObject instance = UnityEngine.Object.Instantiate(prefab, scope.transform, true);
-            instance.name = $"{nameof(Character)}_Instance";
-            Character character = instance.GetComponent<Character>();
-            character.StageSpawn(spawnPosition);
-            scope.gameObject.SetActive(true);
-            scope.BuildOnce();
-            _characterScope = scope;
-            return character;
+            try
+            {
+                GameObject instance = UnityEngine.Object.Instantiate(prefab, scope.transform, true);
+                instance.name = $"{nameof(Character)}_Instance";
+                Character character = instance.GetComponent<Character>();
+                character.StageSpawn(spawnPosition);
+                scope.gameObject.SetActive(true);
+                scope.BuildOnce();
+                _characterScope = scope;
+                return character;
+            }
+            catch (Exception)
+            {
+                // Nobody owns the scope yet; remove the half-built character and let the failure propagate.
+                scope.Dispose();
+                throw;
+            }
         }
 
         public void Dispose()
