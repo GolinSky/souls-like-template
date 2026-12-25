@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Gameplay.Characters;
 
 namespace SoulsLike.Gameplay.Equipment
 {

@@ -1,6 +1,4 @@
-﻿using SoulsLike.Ui.Base;
-
-namespace SoulsLike.Ui.Base
+﻿namespace SoulsLike.Ui.Base
 {
     public abstract class UiController
     {

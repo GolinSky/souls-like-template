@@ -1,6 +1,5 @@
 using System;
 using SoulsLike.Ui.Base;
-using SoulsLike.Ui.Fade;
 
 namespace SoulsLike.Ui.Fade
 {

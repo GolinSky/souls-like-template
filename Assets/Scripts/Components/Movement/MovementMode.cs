@@ -1,5 +1,3 @@
-using SoulsLike.Gameplay.Characters;
-
 namespace SoulsLike.Gameplay.Movement
 {
     public enum MovementMode

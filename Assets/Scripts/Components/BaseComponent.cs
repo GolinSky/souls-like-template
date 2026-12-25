@@ -1,5 +1,4 @@
 using UnityEngine;
-using SoulsLike.Gameplay.Characters;
 using VContainer;
 
 namespace SoulsLike.Gameplay.Entities

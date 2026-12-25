@@ -1,5 +1,3 @@
-using SoulsLike.Gameplay.Characters;
-
 namespace SoulsLike.Gameplay.Equipment
 {
     public enum HandMode

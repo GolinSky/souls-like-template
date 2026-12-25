@@ -1,4 +1,3 @@
-using SoulsLike.Gameplay.Characters;
 
 
 namespace SoulsLike.Gameplay.Animation

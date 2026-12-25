@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using SoulsLike.Gameplay.Characters;
 using SoulsLike.Ui.Base;
 using TMPro;
 using UnityEngine;

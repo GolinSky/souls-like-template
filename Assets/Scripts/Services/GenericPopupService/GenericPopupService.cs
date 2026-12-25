@@ -1,6 +1,5 @@
 using System;
 using SoulsLike.Ui.Base;
-using SoulsLike.Ui.Popups;
 
 namespace SoulsLike.Ui.Popups
 {

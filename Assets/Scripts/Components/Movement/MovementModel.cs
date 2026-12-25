@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using SoulsLike.Gameplay.Characters;
 
 namespace SoulsLike.Gameplay.Movement
 {

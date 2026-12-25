@@ -1,6 +1,5 @@
 using System;
 using SoulsLike.Flow;
-using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Equipment;

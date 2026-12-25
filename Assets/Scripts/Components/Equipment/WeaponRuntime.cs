@@ -1,4 +1,3 @@
-using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Combat;
 using UnityEngine;
 

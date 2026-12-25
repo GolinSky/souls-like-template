@@ -1,5 +1,4 @@
 using UnityEngine;
-using SoulsLike.Gameplay.Characters;
 using SoulsLike.Gameplay.Entities;
 
 namespace SoulsLike.Gameplay.Combat
