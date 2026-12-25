@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using SoulsLike.Composition;
 using UnityEngine;
 using SoulsLike.Core;
 using VContainer;
@@ -14,7 +13,7 @@ namespace SoulsLike.Gameplay.Enemy
         private readonly Dictionary<EnemySpawnGroup, GroupState> _groups = new();
         private readonly List<EnemyActor> _dynamicEnemies = new();
         private IGameStateNotifier _gameStateNotifier;
-        private EnemyFactory _enemyFactory;
+        private IEnemyFactory _enemyFactory;
         private EnemyGroupCoordinator _dynamicCoordinator;
         private bool _isConstructed;
         private bool _isObserverRegistered;
@@ -25,7 +24,7 @@ namespace SoulsLike.Gameplay.Enemy
         public EnemyCatalog Catalog => catalog;
 
         [Inject]
-        public void Construct(IGameStateNotifier gameStateNotifier, EnemyFactory enemyFactory)
+        public void Construct(IGameStateNotifier gameStateNotifier, IEnemyFactory enemyFactory)
         {
             _gameStateNotifier = gameStateNotifier;
             _enemyFactory = enemyFactory;

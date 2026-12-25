@@ -76,7 +76,7 @@ Register<TravelUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitia
 Register<SettingsUiController>(Singleton) AsSelf AsImplementedInterfaces | IInitializable ITickable
 Register<CharacterFactory>(Singleton) As<ICharacterFactory> WithParameter<CharacterScopeInstaller>
 Register<NavMeshService>(Singleton) As<INavMeshService>
-Register<EnemyFactory>(Singleton) WithParameter<EnemyScopeInstaller>
+Register<EnemyFactory>(Singleton) As<IEnemyFactory> WithParameter<EnemyScopeInstaller>
 RegisterEntryPoint<CoreGameOrchestrator>(Singleton) | IInitializable IStartable
 [EnemyScopeInstaller]
 RegisterEntryPointExceptionHandler

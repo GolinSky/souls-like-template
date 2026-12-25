@@ -2,7 +2,6 @@
 # The test fails on a violation not listed here and on a stale line. This list only shrinks.
 SoulsLike.Gameplay.Combat.CombatDefenseModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
 SoulsLike.Gameplay.Combat.HealthModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
-SoulsLike.Gameplay.Enemy.EnemyService -> SoulsLike.Composition.EnemyFactory  # R2; Gameplay/Enemy -> Composition
 SoulsLike.Gameplay.Entities.GroundItemCollectionCommand -> SoulsLike.Ui.PlayerHud.PlayerHudUiController  # R3; Gameplay/Entities -> Ui/PlayerHud
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine

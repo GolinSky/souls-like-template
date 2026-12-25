@@ -7,7 +7,7 @@ using VContainer.Unity;
 
 namespace SoulsLike.Composition
 {
-    public sealed class EnemyFactory
+    public sealed class EnemyFactory : IEnemyFactory
     {
         private readonly LifetimeScope _parentScope;
         private readonly EnemyScopeInstaller _enemyScopePrefab;

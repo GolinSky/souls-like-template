@@ -53,7 +53,7 @@ namespace SoulsLike.Composition
             builder.Register<CharacterFactory>(Lifetime.Singleton).As<ICharacterFactory>()
                 .WithParameter(characterScopePrefab);
             builder.Register<NavMeshService>(Lifetime.Singleton).As<INavMeshService>();
-            builder.Register<EnemyFactory>(Lifetime.Singleton)
+            builder.Register<EnemyFactory>(Lifetime.Singleton).As<IEnemyFactory>()
                 .WithParameter(enemyScopePrefab);
             builder.RegisterEntryPoint<CoreGameOrchestrator>();
         }
