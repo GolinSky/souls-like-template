@@ -54,7 +54,7 @@ Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked 
 ## Time
 
 - Gameplay timers (cooldowns, recovery windows, reaction delays, memory forget times, leash checks) must read one time source, so pausing and loading cannot desync them.
-- Today that source is `Time.time`: `Timer` defaults to it and 24 call sites read it directly (`EnemyController`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
+- Today that source is `Time.time`: `Timer` defaults to it and 24 call sites read it directly (`EnemyController`, `EnemyCombatGoal`, `EnemyActionExecutor`, `Character`, `CriticalAttackController`, `LadderClimber`, `ElevatorEndpoint`). `Timer` already accepts a `Func<float>` clock, so tests and a future game clock can replace it.
 - New gameplay timing code takes its time from an injected clock or a passed-in `now`, not from `Time.time` inside the rule. `Time.deltaTime` stays for per-frame motion, and `Time.time` stays for visuals, audio cue spacing and frame budgets.
 
 Revisit (`flag/revisit`): a pause- and save-aware game clock does not exist yet. Introducing one is a behaviour change for its own plan; until then, do not mix `Time.time` with saved timestamps.

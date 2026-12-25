@@ -101,17 +101,17 @@ The legacy combat model assumed `one Animator state -> one active interval -> on
 ### Implementation Contract
 - **Elimination of `_waitUntil`**: Removed entirely from `EnemyController.cs`.
 - **Dedicated Timers**:
-  - `_patrolWaitUntil`: Exclusively tracks dwell waiting at patrol waypoints, configured via `PatrolWaitSeconds`.
-  - `_postActionDecisionUntil`: Exclusively gates combat decisions and attack initiation following action completion or interruption, configured via `PostActionDecisionDelaySeconds`.
-  - `_nextDecisionTime`: Continues to govern continuous decision tick evaluation (`DecisionIntervalSeconds`).
+  - `_patrolWaitUntil` (`EnemyPatrolGoal`): Exclusively tracks dwell waiting at patrol waypoints, configured via `PatrolWaitSeconds`.
+  - `_postActionDecisionUntil` (`EnemyCombatGoal`): Exclusively gates combat decisions and attack initiation following action completion or interruption, configured via `PostActionDecisionDelaySeconds`.
+  - `_nextDecisionTime` (`EnemyController`): Continues to govern continuous decision tick evaluation (`DecisionIntervalSeconds`).
 - **Elimination of Frame-by-Frame Timer Inflation**:
   - Removed `_waitUntil` assignment from defensive stun checks (`IsInCriticalState`, `IsParryStunned`, `IsGuardBroken`) and `_executor.BlocksDecisions`.
   - Blocked branches now stop the motor, zero locomotion, and return without modifying future decision delays.
 - **Single-Shot Post-Action Pacing**:
   - `OnActionCompleted` sets `_postActionDecisionUntil = Time.time + PostActionDecisionDelaySeconds` **only** when `_executor.Mode == EnemyExecutionMode.Locomotion`. Intermediate combo moves (where `Mode == Action`) do not incur recovery delays.
   - `OnActionInterrupted` sets `_postActionDecisionUntil` once upon interruption.
-- **Combat Decision Gates**:
-  - `DecideCombat` and `CanStartAttack` evaluate `now < _postActionDecisionUntil`.
+- **Combat Decision Gates** (`EnemyCombatGoal`):
+  - `Decide` and `CanStartAttack` evaluate `now < _postActionDecisionUntil`.
   - Retreat and `EnterGoal(Combat)` reset `_postActionDecisionUntil = 0f;`.
   - Circling (`CircleCombatTarget`) no longer modifies decision delays; strafing is evaluated naturally at decision ticks.
 - **Profile Migration**:

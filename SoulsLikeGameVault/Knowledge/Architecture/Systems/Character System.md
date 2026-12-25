@@ -171,14 +171,14 @@ VContainer phases establish order without depending on registration order within
 2. `CharacterActorTick.IPostTickable`: consume that frame once; apply existing death/input-block/pause/ladder gates; call Character.Tick.
 3. `PlayerController.ILateTickable`: update camera follow, then the existing Idle camera rotation/tracking path.
 
-Within Character.Tick, preserve strong-attack hold, state-machine advancement, critical eligibility, semantic submissions and buffer processing, guard/block decisions, movement/stamina charging, audio/recovery, then movement presentation. Animation callbacks may independently open a queue window and process the buffered action.
+Within Character.Tick, preserve strong-attack hold and the ladder branch, then the named steps in order: `TickActions` (state-machine advancement, critical eligibility, semantic submissions and buffer processing), `ResolveBlock` (guard/block decisions, before movement changes the grounded state), `TickMovement` (movement, audio, sprint stamina), `TickDefenseAndRecovery`, `ApplyMovementPresentation`. Animation callbacks may independently open a queue window and process the buffered action.
 
 Scripted control can submit semantic CharacterInput directly to CharacterActorTick without resolving the local controller or session. The actor adapter consumes each submitted frame once; a continuous scripted controller submits each frame. The existing factory still creates the complete local-player composition. Its topology, prefab GUIDs, and serialized component fields are unchanged.
 
 
 ## 8. Animation Feedback & Routing Matrix
 
-`Character.OnAnimationStateChanged(AnimatorStateMachineDto state)` dispatches incoming animation callbacks to exact subsystem owners:
+`Character.OnAnimationStateChanged(AnimatorStateMachineDto state)` dispatches incoming animation callbacks to exact subsystem owners, through one private `Handle*AnimationState` step per row group:
 
 | Animator State Machine Name | Signal State | Target Owner / Action |
 |---|---|---|

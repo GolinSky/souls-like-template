@@ -32,7 +32,7 @@ Ported from the Empire at War vault on 2026-12-15 and rewritten for this project
 | `MainMenuScope` | `Prefabs/View/VContainer/MainMenuScope.prefab`, parent `SharedSceneScope` | Main menu and settings UI; `MainMenuOrchestrator` entry point. |
 | `CoreScope` | `Prefabs/View/VContainer/CoreScope.prefab`; in `DefaultLocation.unity` its parent is overridden to `SharedSceneScope` | Gameplay scene services: camera, grace, enemies, targeting, travel, UI controllers, `CharacterFactory`, `EnemyFactory`; `CoreGameOrchestrator` entry point. |
 | `CharacterScopeInstaller : EntityLifetimeScope` | `CharacterFactory.CreateCharacter` → `CreateChildFromPrefab` | One player: commands, models, action state machine, HUD and menu UI controllers. |
-| `EnemyScopeInstaller : EntityLifetimeScope` | `EnemyFactory` → `CreateChildFromPrefab` | One enemy: health, defense, perception, selector, `EnemyController`. |
+| `EnemyScopeInstaller : EntityLifetimeScope` | `EnemyFactory` → `CreateChildFromPrefab` | One enemy: health, defense, perception, selector, goal owners, `EnemyController`. |
 | Per-screen child scope | `UiFactory.CreateUi<TUi>` → `RootScope.CreateChild` | The screen's `TUi` component, registered from the hierarchy. |
 
 ## Rules

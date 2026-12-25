@@ -40,7 +40,7 @@ A change that touches a unit or its contract surface applies the guard rails bel
 | H3 | `MovementComponent` ground probes | per movement step | `Physics.SphereCastNonAlloc` into `_groundProbeHits` (fixed capacity). |
 | H4 | `AnimatorComponent` | `LateUpdate` + per-action calls | `CharacterAnimatorParameters` hashes; CrossFade by short state names ([[Knowledge/Guides/Animation/Animator Sub-State Machine Guide]]). |
 | H5 | `EnemyService.Update` → `EnemyGroupCoordinator.Tick` | `Update` (MonoBehaviour) | Iterates every spawn group; passes `Time.time`. |
-| H6 | `EnemyController.Tick` | `Tick`, per enemy | Goal switch, death, dormant, ladder, defense recovery, motor and executor calls. Per-tick `TryGetComponent` lookups on the target. |
+| H6 | `EnemyController.Tick` → `EnemyCombatGoal`, `EnemySearchGoal`, `EnemyPatrolGoal` | `Tick`, per enemy | Goal switch, death, dormant, ladder, defense recovery, motor and executor calls. Per-tick `TryGetComponent` lookups on the target. |
 | H7 | `EnemyPerception` | per enemy tick | `Physics.Linecast` line-of-sight checks; `TryGetComponent<TargetingCommand>` on candidates. |
 | H8 | `EnemyNavigationMotor.Tick` | per enemy tick | NavMesh steering; `Physics.SphereCastNonAlloc` ground probe into a fixed buffer. |
 | H9 | `EnemyActionExecutor.Tick` | per enemy tick | Move phases driven by animator state behaviours. |

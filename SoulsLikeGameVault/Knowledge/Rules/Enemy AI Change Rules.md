@@ -6,8 +6,8 @@ domains:
   - architecture
 status: current
 authority: required
-verified: 2026-12-15
-updated: 2026-12-15
+verified: 2026-12-25
+updated: 2026-12-25
 context_keys:
   - enemy-ai-change
 aliases:
@@ -21,16 +21,17 @@ tags:
 
 How to tune, modify and extend enemy behaviour (`Assets/Scripts/Gameplay/Enemy`) without breaking its structure. Code style: [[Knowledge/Rules/Code Rules]]. Ownership and spawning: [[Knowledge/Architecture/Systems/Enemy System]]. Hits and defense: [[Knowledge/Architecture/Systems/Hitbox System]].
 
-Ported from the Empire at War vault on 2026-12-15 and translated from RTS fleet AI to per-enemy melee AI. Class names checked against live source on that date.
+Ported from the Empire at War vault on 2026-12-15 and translated from RTS fleet AI to per-enemy melee AI. Class names checked against live source on 2026-12-25.
 
 ## Current Shape
 
-- `EnemyController` is the per-enemy `ITickable`. It holds the current `EnemyGoal` (`Dormant`, `Idle`, `Patrol`, `Investigate`, `Combat`, `Search`, `ReturnHome`, `Dead`) and switches on it in its tick.
+- `EnemyController` is the per-enemy `ITickable`. It holds the current `EnemyGoal` (`Dormant`, `Idle`, `Patrol`, `Investigate`, `Combat`, `Search`, `ReturnHome`, `Dead`) and decides when it changes.
+- Goal owners do the work of their goal: `EnemyCombatGoal` (spacing, attack pacing, the running attack, ladder approach), `EnemySearchGoal`, `EnemyPatrolGoal` (also the idle stand without a route). `EnemySteering` applies the profile's stationary and locked-facing limits to every move and turn.
 - `EnemyPerception` and `EnemyMemory` turn `EnemyStimulus` into `TargetObservation`; `EnemyActionSelector` picks an `EnemyMove`; `EnemyActionExecutor` runs it through animator state behaviours.
 - Tuning data lives in `EnemyBehaviourProfile` (perception, forget times, reaction delays, leash, patrol and search) and `WeaponMovesetDefinition` (moves).
 - `EnemyGroupCoordinator` broadcasts ally alerts and hands out attack pressure slots (`TryAcquirePressureSlot`), which limit how many enemies press the player at once.
 
-Revisit (`flag/revisit`): goals are an enum switched inside `EnemyController`, not one class per goal. Rule 3 states the target shape; apply it to new goals and to any goal you split out, and do not add new `Goal ==` checks outside the goal's own code meanwhile.
+Revisit (`flag/revisit`): `Dormant`, `Investigate`, `ReturnHome` and `Dead` still live inside `EnemyController`, and it also decides every transition. Rule 3 states the target shape; apply it to new goals and to any goal you split out, and do not add new `Goal ==` checks outside the goal's own code meanwhile.
 
 ## Rules
 
@@ -51,7 +52,7 @@ Revisit (`flag/revisit`): goals are an enum switched inside `EnemyController`, n
 |---|---|
 | 1 | `EnemyBehaviourProfile` and `WeaponMovesetDefinition` assets |
 | 2 | The goal owner, `EnemyActionSelector`, or the profile; other classes read it through that owner |
-| 3–4 | `EnemyController` goal handling today; one class per goal after a split |
+| 3–4 | What: `EnemyCombatGoal`, `EnemySearchGoal`, `EnemyPatrolGoal`. When: `EnemyController`, except that a goal reports its own end by returning `false` |
 | 5 | `EnemyGroupCoordinator` |
 | 6 | `EnemyPerception`, `EnemyMemory`, `EnemyActionSelector`, `EnemyActionExecutor` |
 | 7 | Profile fields; the goal's exit rule |

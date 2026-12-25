@@ -31,6 +31,7 @@ Checks only the user can perform for plans and issues in `Work/Review/`. Agents 
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W3: open every menu screen once (main menu, pause, settings, system, inventory, equipment, status, level up, grace, travel, cheats); nothing should differ.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W4: main route, one enemy fight, ladder, elevator, grace rest, inventory; nothing should differ.
 - [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W5: move, sprint, roll, lock on, and move while paused; block, parry, stagger and critical-hit an enemy; pick up an item and runes (HUD shows both); use a ladder, elevator and grace; die in an elevator shaft and respawn; quit and resume at the saved position; nothing should differ.
+- [ ] [[Work/Plans/Clean Architecture Refactor Waves]] — W6: watch an enemy patrol and wait at its points; get seen, fight it (approach, circling, combos, turning), hide until it searches and returns home, pull it past its leash, climb a ladder so it follows, kill it by hit and by critical; fight a group. As the player: attack, charge, roll, jump, parry, block with shield and weapon, combat sprint, swap weapons, drink a flask and get hit while drinking, die and respawn. Nothing should differ, and GC per frame in the group fight should not rise.
 
 ### ProBuilder Integration and Agent Skills
 
