@@ -16,13 +16,13 @@ namespace SoulsLike.Ui.Fade
         public UniTask FadeIn(float duration)
         {
             BeginFade(0f);
-            return PlayFade(fadeImage.DOFade(1f, duration), false);
+            return PlayFade(CreateFade(1f, duration), false);
         }
 
         public UniTask FadeOut(float duration)
         {
             BeginFade(1f);
-            return PlayFade(fadeImage.DOFade(0f, duration), true);
+            return PlayFade(CreateFade(0f, duration), true);
         }
 
         public UniTask FadeInOut(float duration, float pauseDuration)
@@ -30,9 +30,9 @@ namespace SoulsLike.Ui.Fade
             BeginFade(0f);
             return PlayFade(
                 DOTween.Sequence()
-                    .Append(fadeImage.DOFade(1f, duration))
+                    .Append(CreateFade(1f, duration))
                     .AppendInterval(pauseDuration)
-                    .Append(fadeImage.DOFade(0f, duration)),
+                    .Append(CreateFade(0f, duration)),
                 true);
         }
 
@@ -46,6 +46,13 @@ namespace SoulsLike.Ui.Fade
             CancelFade();
             Show();
             SetFadeAlpha(startAlpha);
+        }
+
+        // Same tween as Image.DOFade; that shortcut has no asmdef, so an assembly cannot reference it.
+        private Tween CreateFade(float endAlpha, float duration)
+        {
+            return DOTween.ToAlpha(() => fadeImage.color, color => fadeImage.color = color, endAlpha, duration)
+                .SetTarget(fadeImage);
         }
 
         private UniTask PlayFade(Tween tween, bool hideOnComplete)

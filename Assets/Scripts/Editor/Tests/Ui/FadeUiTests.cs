@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using MPUIKIT;
 using NUnit.Framework;
 using SoulsLike.Ui.Fade;
 using UnityEditor;
@@ -49,6 +50,19 @@ namespace SoulsLike.Editor.Tests.Ui
             Assert.That(_fadeUi.IsHidden, Is.True);
             _ = _fadeUi.FadeIn(DURATION);
             Assert.That(completed.Status, Is.EqualTo(UniTaskStatus.Succeeded));
+        }
+
+        [Test]
+        public void FadeIn_TweensTheImageAlphaToOpaque()
+        {
+            MPImage image = _fadeUi.GetComponentInChildren<MPImage>(true);
+
+            _ = _fadeUi.FadeIn(DURATION);
+
+            Assert.That(image.color, Is.EqualTo(new Color(0f, 0f, 0f, 0f)));
+            Assert.That(DOTween.IsTweening(image), Is.True);
+            DOTween.CompleteAll();
+            Assert.That(image.color, Is.EqualTo(new Color(0f, 0f, 0f, 1f)));
         }
     }
 }
