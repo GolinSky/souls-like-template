@@ -30,7 +30,7 @@ This document details the architecture, state transitions, fading coordination, 
 The Grace Navigation System manages the UI and interactive choices available to the player while resting at a **Site of Grace** (bonfire checkpoint). It coordinates:
 1. **Grace Rest State & Cinematic Fading**: Synchronizes UI reveal with screen fade effects via `IFadeService`, declared in `Assets/Scripts/Services/Fade/FadeService.cs`.
 2. **Sub-Route Navigation**: Manages transitions to sub-screens such as **Fast Travel** ([`ITravelRoute`](../../../../Assets/Scripts/Ui/Travel/ITravelRoute.cs)) via [`UiRouteStack`](../../../../Assets/Scripts/Ui/Navigation/UiRouteStack.cs).
-3. **Grace Exit**: Coordinates with [`GraceSystem`](../../../../Assets/Scripts/Interactions/GraceSystem.cs) to return character control to gameplay.
+3. **Grace Exit**: Coordinates with [`GraceSystem`](../../../../Assets/Scripts/Gameplay/World/Grace/GraceSystem.cs) to return character control to gameplay.
 
 ---
 

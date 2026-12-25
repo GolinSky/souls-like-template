@@ -44,8 +44,8 @@ Medium: a rejected request can change the destination spawn intent consumed by t
 
 - `Assets/Scripts/Services/Scenes/SceneService.cs:35-60`: model-owned overlap gate.
 - `Assets/Scripts/Orchestrators/MainMenu/MainMenuOrchestrator.cs:32-35`: prepare resume before load admission.
-- `Assets/Scripts/Services/Travel/TravelService.cs:20-21`: prepare grace spawn before load admission.
-- `Assets/Scripts/Services/Spawn/CharacterSpawnService.cs:40-69`: shared pending intent mutation.
+- `Assets/Scripts/Gameplay/World/Travel/TravelService.cs:20-21`: prepare grace spawn before load admission.
+- `Assets/Scripts/Gameplay/World/Spawn/CharacterSpawnService.cs:40-69`: shared pending intent mutation.
 - Original audit: [[Research/Architecture and Systems Audit 2026-09-07]]. The former sequential-loading/rollback experiment is [[History/Records/DefaultLocation Memory Optimization Phase 6 Bounded Loading]].
 
 ### Open Questions

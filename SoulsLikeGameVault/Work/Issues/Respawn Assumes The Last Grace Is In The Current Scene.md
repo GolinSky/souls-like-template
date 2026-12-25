@@ -40,9 +40,9 @@ Conditional: start DefaultLocation or ElevatorDemo directly with fresh save data
 
 ### Evidence
 
-- Assets/Scripts/Services/Spawn/CharacterSpawnData.cs:9-12 — default current scene and last grace are Workshop.
+- Assets/Scripts/Gameplay/World/Spawn/CharacterSpawnData.cs:9-12 — default current scene and last grace are Workshop.
 - Assets/Scripts/Orchestrators/Core/CoreGameOrchestrator.cs:55-64,149-181 — fresh direct spawn is allowed; respawn has no cross-scene branch or failure fade cleanup.
-- Assets/Scripts/Services/Spawn/CharacterSpawnService.cs:137-154 — explicit different-scene exception.
+- Assets/Scripts/Gameplay/World/Spawn/CharacterSpawnService.cs:137-154 — explicit different-scene exception.
 - Assets/Scripts/Gameplay/Character/PlayerController.cs:176-183 — death completion invokes RespawnAtLastGrace.
 
 ### Hypotheses

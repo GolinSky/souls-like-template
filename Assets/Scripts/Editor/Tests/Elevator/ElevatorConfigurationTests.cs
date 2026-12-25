@@ -12,7 +12,7 @@ namespace SoulsLike.Editor.Tests.Elevator
 {
     public sealed class ElevatorConfigurationTests
     {
-        private const string ELEVATOR_SCRIPT_PATH = "Assets/Scripts/Entities/Elevator/ElevatorView.cs";
+        private const string ELEVATOR_SCRIPT_PATH = "Assets/Scripts/Gameplay/World/Elevator/ElevatorView.cs";
 
         [Test]
         public void SceneElevators_HaveUniqueSaveIdentifiersAndRequiredEntities()

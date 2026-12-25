@@ -9,12 +9,8 @@ Gameplay/Combat = Gameplay/Combat
 Gameplay/Character = Gameplay/Character
 Gameplay/Equipment = Gameplay/Equipment
 Gameplay/Movement = Gameplay/Movement
-Entities/Elevator = Gameplay/World
+Gameplay/World = Gameplay/World
 Gameplay/Enemy = Gameplay/Enemy
-Entities/Ladder = Gameplay/World
-Interactions = Gameplay/World
-Services/Spawn = Gameplay/World
-Services/Travel = Gameplay/World
 
 Orchestrators = Flow
 

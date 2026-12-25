@@ -39,9 +39,9 @@ MEDIUM — lifecycle correctness/availability. Evidence is static; failure-injec
 ### Evidence
 
 - `Assets/Scripts/Services/Scenes/SceneService.cs:45–48,69–122` — destructive loading precedes target validation; success path only.
-- `Assets/Scripts/Services/Travel/TravelService.cs:20–21` — prepare and load are separate operations.
-- `Assets/Scripts/Services/Spawn/CharacterSpawnService.cs:59–63,78–113` — mutable pending data, early persistence and consume.
-- `Assets/Scripts/Interactions/GraceSystem.cs:64–67` — resolution in construction.
+- `Assets/Scripts/Gameplay/World/Travel/TravelService.cs:20–21` — prepare and load are separate operations.
+- `Assets/Scripts/Gameplay/World/Spawn/CharacterSpawnService.cs:59–63,78–113` — mutable pending data, early persistence and consume.
+- `Assets/Scripts/Gameplay/World/Grace/GraceSystem.cs:64–67` — resolution in construction.
 - `Assets/Scripts/Orchestrators/Core/CoreGameOrchestrator.cs:55–64,149–179` — consume before creation; separate same-scene respawn/failure cleanup.
 
 ### Hypotheses
