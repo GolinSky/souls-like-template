@@ -1,0 +1,25 @@
+{
+  "name": "SoulsLike.Ui",
+  "rootNamespace": "SoulsLike.Ui",
+  "references": [
+    "MPUIKit",
+    "SoulsLike.Character.Runtime",
+    "SoulsLike.Core",
+    "SoulsLike.Gameplay",
+    "SoulsLike.Platform",
+    "UniTask",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

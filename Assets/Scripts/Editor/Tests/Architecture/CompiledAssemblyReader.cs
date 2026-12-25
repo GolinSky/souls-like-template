@@ -16,6 +16,7 @@ namespace SoulsLike.Editor.Tests.Architecture
             typeof(SoulsLike.Core.Model).Assembly,
             typeof(SoulsLike.Platform.Scenes.SceneModel).Assembly,
             typeof(SoulsLike.Gameplay.Combat.HealthModel).Assembly,
+            typeof(SoulsLike.Ui.Base.BaseUi).Assembly,
             typeof(SoulsLike.Composition.EntityLifetimeScope).Assembly,
             typeof(SoulsLike.Gameplay.Characters.CharacterActionStateMachine).Assembly
         };
