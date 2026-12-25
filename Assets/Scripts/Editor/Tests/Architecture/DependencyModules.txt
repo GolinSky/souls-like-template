@@ -39,7 +39,6 @@ Rendering = Platform/Rendering
 Services/AssetService = Platform/Assets
 Services/Audio = Platform/Audio
 Services/CameraService = Platform/Camera
-Services/Coroutines = Platform/Coroutines
 Services/Input = Platform/Input
 Services/Layer = Platform/Layer
 Services/Navigation = Platform/Navigation
