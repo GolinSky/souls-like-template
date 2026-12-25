@@ -73,7 +73,7 @@ namespace SoulsLike.Ui.Inventory
             return grade == SoulsLike.Gameplay.Equipment.ScalingGrade.None ? "-" : grade.ToString();
         }
 
-        private static void SetRequirementField(TMP_Text field, int requiredValue, int playerValue)
+        internal static void SetRequirementField(TMP_Text field, int requiredValue, int playerValue)
         {
             field.text = requiredValue > 0 ? requiredValue.ToString() : "-";
             field.color = playerValue < requiredValue

@@ -136,11 +136,11 @@ namespace SoulsLike.Ui.Equipment
                 ? $"FP {stats.SkillFocusCost}"
                 : "-";
             inspectorAttackSummary.text = $"Physical {stats.PhysicalAttack}";
-            SetRequirement(inspectorReqStr, stats.Requirements.Strength, attributes.Strength);
-            SetRequirement(inspectorReqDex, stats.Requirements.Dexterity, attributes.Dexterity);
-            SetRequirement(inspectorReqInt, stats.Requirements.Intelligence, attributes.Intelligence);
-            SetRequirement(inspectorReqFth, stats.Requirements.Faith, attributes.Faith);
-            SetRequirement(inspectorReqArc, stats.Requirements.Arcane, attributes.Arcane);
+            ItemDetailsUi.SetRequirementField(inspectorReqStr, stats.Requirements.Strength, attributes.Strength);
+            ItemDetailsUi.SetRequirementField(inspectorReqDex, stats.Requirements.Dexterity, attributes.Dexterity);
+            ItemDetailsUi.SetRequirementField(inspectorReqInt, stats.Requirements.Intelligence, attributes.Intelligence);
+            ItemDetailsUi.SetRequirementField(inspectorReqFth, stats.Requirements.Faith, attributes.Faith);
+            ItemDetailsUi.SetRequirementField(inspectorReqArc, stats.Requirements.Arcane, attributes.Arcane);
             inspectorScalingText.text = $"STR {ItemDetailsUi.FormatScaling(stats.Scaling.Strength)}  "
                 + $"DEX {ItemDetailsUi.FormatScaling(stats.Scaling.Dexterity)}";
             inspectorWeightText.text = $"Weight {item.Weight:F1}";
@@ -319,14 +319,6 @@ namespace SoulsLike.Ui.Equipment
             }
 
             _pickerSlots.Clear();
-        }
-
-        private static void SetRequirement(TMP_Text field, int requiredValue, int currentValue)
-        {
-            field.text = requiredValue > 0 ? requiredValue.ToString() : "-";
-            field.color = currentValue < requiredValue
-                ? InventoryUi.ColorUnmetRequirement
-                : InventoryUi.ColorParchmentPrimary;
         }
     }
 }

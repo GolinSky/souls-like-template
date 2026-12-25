@@ -59,8 +59,6 @@ namespace SoulsLike.Ui.Inventory
         public CharacterStatsUi CharacterStats => characterStatsUi;
         public ItemDetailsUi ItemDetails => itemDetailsUi;
         public LoreCardUi LoreCard => loreCardUi;
-        public static Color ColorParchmentPrimary => ItemDetailsUi.ColorParchmentPrimary;
-        public static Color ColorUnmetRequirement => ItemDetailsUi.ColorUnmetRequirement;
 
         public void AssignPresenter(IInventoryPresenter presenter)
         {
