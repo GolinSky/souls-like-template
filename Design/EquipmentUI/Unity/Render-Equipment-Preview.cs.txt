@@ -25,11 +25,11 @@ try
     var ui = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene); ui.transform.SetParent(canvasGo.transform,false);
     var rect = (UnityEngine.RectTransform)ui.transform; rect.anchorMin = UnityEngine.Vector2.zero; rect.anchorMax=UnityEngine.Vector2.one; rect.offsetMin=rect.offsetMax=UnityEngine.Vector2.zero;
     foreach(var group in ui.GetComponentsInChildren<UnityEngine.CanvasGroup>(true)) group.alpha=1;
-    var db = UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ItemDatabase>("Assets/Settings/Items/ItemDatabase.asset");
+    var db = UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ItemDatabase>("Assets/Settings/Data/Items/ItemDatabase.asset");
     var catalog = new SoulsLike.Items.ItemCatalog(db,
-        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.WeaponDatabase>("Assets/Settings/Items/WeaponDatabase.asset"),
-        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ShieldDatabase>("Assets/Settings/Items/ShieldDatabase.asset"),
-        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ConsumableDatabase>("Assets/Settings/Items/ConsumableDatabase.asset"));
+        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.WeaponDatabase>("Assets/Settings/Data/Items/WeaponDatabase.asset"),
+        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ShieldDatabase>("Assets/Settings/Data/Items/ShieldDatabase.asset"),
+        UnityEditor.AssetDatabase.LoadAssetAtPath<SoulsLike.Items.ConsumableDatabase>("Assets/Settings/Data/Items/ConsumableDatabase.asset"));
     var constructor = typeof(SoulsLike.Ui.Inventory.Data.InventoryItemViewData).GetConstructors(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Single();
     SoulsLike.Ui.Inventory.Data.InventoryItemViewData Item(SoulsLike.Items.ItemId id,int count) =>
         (SoulsLike.Ui.Inventory.Data.InventoryItemViewData)constructor.Invoke(new object[]{new SoulsLike.Entities.Character.Components.Inventory.InventoryEntry(SoulsLike.Entities.Character.Components.Inventory.InventoryEntryId.Create(),id,count),db.GetRequired(id),catalog.GetStats(id),catalog.GetSkillIcon(id),true,string.Empty,true});

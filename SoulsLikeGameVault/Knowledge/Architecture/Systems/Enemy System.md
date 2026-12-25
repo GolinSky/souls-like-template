@@ -42,7 +42,7 @@ An invalid catalog, unknown ID, or missing required definition fails visibly. Th
 | ElevatorDemo | Main encounter retains four inherited prefab spawners, all disabled in this scene. Startup spawning remains off. |
 | WorkShop | Empty encounter; startup, grace, and game-ended spawning remain off. |
 
-The main encounter prefab itself retains four enabled spawners. The shared catalog resides at `Assets/Settings/Enemy/EnemyCatalog.asset`.
+The main encounter prefab itself retains four enabled spawners. The shared catalog resides at `Assets/Settings/Data/Enemy/EnemyCatalog.asset`.
 
 ## Validation Boundary
 

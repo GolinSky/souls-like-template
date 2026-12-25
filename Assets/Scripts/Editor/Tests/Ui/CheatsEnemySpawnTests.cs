@@ -10,7 +10,7 @@ namespace SoulsLike.Editor.Tests.Ui
 {
     public sealed class CheatsEnemySpawnTests
     {
-        private const string CATALOG_PATH = "Assets/Settings/Enemy/EnemyCatalog.asset";
+        private const string CATALOG_PATH = "Assets/Settings/Data/Enemy/EnemyCatalog.asset";
 
         [Test]
         public void AvailableEnemyIds_FromCatalog_ExcludesUnassignedAndContainsConfiguredIds()

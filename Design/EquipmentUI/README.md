@@ -38,7 +38,7 @@ Empty icons use `opacity.equipment.empty-icon = 0.45`; occupied art uses full op
 
 Reuse sources include `Assets/Art/Textures/InventoryUI/InventoryAtmosphereOverlay.png`, `InventorySelectionGlow.png`, the approved inventory cell/panel treatment, `Assets/Art/Textures/MenuIcons/FlatIconFrame.png`, `FlatShieldIcon.png`, and the existing `ItemIcons` sword, shield and flask artwork.
 
-Long Sword, Wooden Shield and Crimson Flask descriptions/lore and weights come from `Assets/Settings/Items/ItemDatabase.asset`. Supplemental headings and empty-state instructions are design copy. Character Status retains the existing illustrative values; equipped flask quantity 5 is also illustrative.
+Long Sword, Wooden Shield and Crimson Flask descriptions/lore and weights come from `Assets/Settings/Data/Items/ItemDatabase.asset`. Supplemental headings and empty-state instructions are design copy. Character Status retains the existing illustrative values; equipped flask quantity 5 is also illustrative.
 
 ## Preview behavior
 

@@ -51,7 +51,7 @@ namespace SoulsLike.Editor.Tests.Items
 
         private static T LoadDatabase<T>() where T : ScriptableObject
         {
-            string path = $"Assets/Settings/Items/{typeof(T).Name}.asset";
+            string path = $"Assets/Settings/Data/Items/{typeof(T).Name}.asset";
             T database = AssetDatabase.LoadAssetAtPath<T>(path);
             Assert.That(database, Is.Not.Null, path);
             return database;

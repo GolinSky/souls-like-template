@@ -21,10 +21,10 @@ namespace SoulsLike.Editor.Tests.Animation
         private const string CHARACTER_PREFAB_PATH = "Assets/Prefabs/Models/Character/Character.prefab";
         private const string HEALTH_DATA_PATH = "Assets/Settings/Data/HealthData.asset";
         private const string MOVEMENT_DATA_PATH = "Assets/Settings/Player/MovementData.asset";
-        private const string ITEM_DATABASE_PATH = "Assets/Settings/Items/ItemDatabase.asset";
-        private const string WEAPON_DATABASE_PATH = "Assets/Settings/Items/WeaponDatabase.asset";
-        private const string SHIELD_DATABASE_PATH = "Assets/Settings/Items/ShieldDatabase.asset";
-        private const string CONSUMABLE_DATABASE_PATH = "Assets/Settings/Items/ConsumableDatabase.asset";
+        private const string ITEM_DATABASE_PATH = "Assets/Settings/Data/Items/ItemDatabase.asset";
+        private const string WEAPON_DATABASE_PATH = "Assets/Settings/Data/Items/WeaponDatabase.asset";
+        private const string SHIELD_DATABASE_PATH = "Assets/Settings/Data/Items/ShieldDatabase.asset";
+        private const string CONSUMABLE_DATABASE_PATH = "Assets/Settings/Data/Items/ConsumableDatabase.asset";
         private const string ONE_HANDED_LAYER = "OneHandedLayer";
 
         private GameObject _instance;

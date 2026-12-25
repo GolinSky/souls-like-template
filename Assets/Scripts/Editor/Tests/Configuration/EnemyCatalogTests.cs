@@ -12,7 +12,7 @@ namespace SoulsLike.Editor.Tests.Configuration
 {
     public sealed class EnemyCatalogTests
     {
-        private const string CATALOG_PATH = "Assets/Settings/Enemy/EnemyCatalog.asset";
+        private const string CATALOG_PATH = "Assets/Settings/Data/Enemy/EnemyCatalog.asset";
 
         [Test]
         public void SharedCatalog_PreservesExistingEnemyVariants()

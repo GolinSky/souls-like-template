@@ -20,7 +20,7 @@ namespace SoulsLike.Editor.Tests.Architecture
         private const string SNAPSHOT_PATH = "Assets/Scripts/Editor/Tests/Architecture/ScopeRegistrations.txt";
         private const string CURRENT_PATH = "Logs/DependencyCheck/ScopeRegistrations.current.txt";
         private const string CHARACTER_PREFAB_PATH = "Assets/Prefabs/Models/Character/Character.prefab";
-        private const string ENEMY_CATALOG_PATH = "Assets/Settings/Enemy/EnemyCatalog.asset";
+        private const string ENEMY_CATALOG_PATH = "Assets/Settings/Data/Enemy/EnemyCatalog.asset";
 
         private AssemblyDefinition _assembly;
 

@@ -19,7 +19,7 @@ namespace SoulsLike.Editor
 {
     public static class InventoryEquipmentBootstrap
     {
-        private const string ITEM_FOLDER = "Assets/Settings/Items";
+        private const string ITEM_FOLDER = "Assets/Settings/Data/Items";
         private const string ITEM_DATABASE_PATH = ITEM_FOLDER + "/ItemDatabase.asset";
         private const string WEAPON_DATABASE_PATH = ITEM_FOLDER + "/WeaponDatabase.asset";
         private const string SHIELD_DATABASE_PATH = ITEM_FOLDER + "/ShieldDatabase.asset";
