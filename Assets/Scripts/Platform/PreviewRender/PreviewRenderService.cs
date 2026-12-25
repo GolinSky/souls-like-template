@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using SoulsLike.Gameplay.Animation;
 using SoulsLike.Platform.Layer;
 using VContainer;
 
@@ -67,7 +66,7 @@ namespace SoulsLike.Platform.PreviewRender
             }
         }
 
-        public void SetupPreview(RawImage targetImage, AnimatorComponent animatorComponent)
+        public void SetupPreview<T>(RawImage targetImage, T previewSource) where T : Component, IPreviewTarget
         {
             if (previewCamera == null) InitializeComponents();
             if (targetImage == null)
@@ -75,9 +74,9 @@ namespace SoulsLike.Platform.PreviewRender
                 Debug.LogError("[PreviewRenderService] targetImage is null in SetupPreview!");
                 return;
             }
-            if (animatorComponent == null)
+            if (previewSource == null)
             {
-                Debug.LogError("[PreviewRenderService] animatorComponent is null in SetupPreview!");
+                Debug.LogError("[PreviewRenderService] previewSource is null in SetupPreview!");
                 return;
             }
 
@@ -107,13 +106,13 @@ namespace SoulsLike.Platform.PreviewRender
             targetImage.texture = _renderTexture;
             previewCamera.targetTexture = _renderTexture;
 
-            AnimatorComponent animatorComponentInstance = Instantiate(animatorComponent, previewRoot);
-            _layerService.SetLayer(animatorComponentInstance.gameObject, LayerName.Preview, recursive: true);
-            
+            T previewInstance = Instantiate(previewSource, previewRoot);
+            _layerService.SetLayer(previewInstance.gameObject, LayerName.Preview, recursive: true);
+
             previewCamera.enabled = true;
 
-            Transform previewTarget = animatorComponentInstance.transform;
-            animatorComponentInstance.SetGrounded(true);
+            Transform previewTarget = previewInstance.transform;
+            previewInstance.SetGrounded(true);
 
             Renderer[] renderers = previewTarget.GetComponentsInChildren<Renderer>();
             if (renderers == null || renderers.Length == 0) return;
@@ -121,7 +120,7 @@ namespace SoulsLike.Platform.PreviewRender
             Bounds combinedBounds = new Bounds();
             bool boundsInitialized = false;
             System.Collections.Generic.List<GameObject> newObjects = new System.Collections.Generic.List<GameObject>();
-            newObjects.Add(animatorComponentInstance.gameObject);
+            newObjects.Add(previewInstance.gameObject);
 
             foreach (Renderer renderer in renderers)
             {

@@ -5,6 +5,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.Movement;
 using SoulsLike.Gameplay.World;
+using SoulsLike.Platform.PreviewRender;
 using UnityEngine;
 using static SoulsLike.Gameplay.Animation.CharacterAnimatorParameters;
 
@@ -15,7 +16,8 @@ namespace SoulsLike.Gameplay.Animation
     /// </summary>
     public class AnimatorComponent : BaseComponent<AnimatorModel>,
         Core.IObserver<AnimatorStateMachineDto>,
-        ILadderAnimator
+        ILadderAnimator,
+        IPreviewTarget
     {
         [SerializeField] private Animator animator;
         [SerializeField] private AnimatorStateMachineReceiver stateMachineReceiver;

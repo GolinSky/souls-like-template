@@ -1,11 +1,11 @@
+using UnityEngine;
 using UnityEngine.UI;
-using SoulsLike.Gameplay.Animation;
 
 namespace SoulsLike.Platform.PreviewRender
 {
     public interface IPreviewRenderService
     {
-        void SetupPreview(RawImage targetImage, AnimatorComponent animatorComponent);
+        void SetupPreview<T>(RawImage targetImage, T previewSource) where T : Component, IPreviewTarget;
 
         /// <summary>
         /// Clears the current preview.
