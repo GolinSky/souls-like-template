@@ -18,6 +18,7 @@ namespace SoulsLike.Editor.Tests.Architecture
             "SoulsLike.Platform.asmdef",
             "SoulsLike.Gameplay.asmdef",
             "SoulsLike.Ui.asmdef",
+            "SoulsLike.Flow.asmdef",
             "SoulsLike.Character.Runtime.asmdef"
         };
 

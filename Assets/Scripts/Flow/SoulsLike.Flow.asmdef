@@ -1,0 +1,21 @@
+{
+  "name": "SoulsLike.Flow",
+  "rootNamespace": "SoulsLike.Flow",
+  "references": [
+    "SoulsLike.Core",
+    "SoulsLike.Gameplay",
+    "SoulsLike.Platform",
+    "SoulsLike.Ui",
+    "UniTask",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
