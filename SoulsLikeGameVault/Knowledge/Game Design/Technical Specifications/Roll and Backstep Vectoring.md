@@ -110,7 +110,7 @@ flowchart LR
 
 ### 4.2 Queue Windows & Sprint Interrupt
 - **Queue Window**: When the roll animation reaches `StateMachineState.QueueCheck`, buffered attacks or equipment actions are admitted.
-- **Roll-to-Sprint Interrupt**: If `Sprint` is held while rolling, [`CharacterActionStateMachine`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs) triggers `InterruptRollForSprint()` at `QueueCheck`, breaking immediately into sprint.
+- **Roll-to-Sprint Interrupt**: If `Sprint` is held while rolling, [`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) triggers `InterruptRollForSprint()` at `QueueCheck`, breaking immediately into sprint.
 
 ### 4.3 Contextual Attack Follow-ups
 In [`AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs):
@@ -125,8 +125,8 @@ In [`AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackCom
 | System Subsystem | Primary Class Authority | File Path |
 |---|---|---|
 | Roll & Backstep Motor | `MovementComponent` | [`Assets/Scripts/Components/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs) |
-| Roll/Sprint Gesture Detection | `PlayerInputReader` | [`Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs) |
-| Action Buffering & Interrupts | `CharacterActionStateMachine` | [`Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs) |
+| Roll/Sprint Gesture Detection | `PlayerInputReader` | [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs) |
+| Action Buffering & Interrupts | `CharacterActionStateMachine` | [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) |
 | Root Motion Tag Interception | `AnimatorRootMotionRelay` | [`Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs) |
 | Contextual Follow-up Attacks | `AttackComponent` | [`Assets/Scripts/Components/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs) |
 | Movement Data & Tuning | `MovementData` (SO Asset) | [`Assets/Settings/Player/MovementData.asset`](../../../../Assets/Settings/Player/MovementData.asset) |

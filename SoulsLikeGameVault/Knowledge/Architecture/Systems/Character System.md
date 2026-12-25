@@ -75,7 +75,7 @@ The path is `PlayerInputReader -> PlayerController -> IPlayerSession -> PlayerSe
 
 `PlayerSessionInput` carries axes, button edges, and held values. The session translates it into `CharacterInputFrame`; the coordinator produces `CharacterInput` with at most two semantic actions. `PlayerSessionSnapshot` exposes only camera and control information to the local controller.
 
-### 3.1 PlayerInputReader (`Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs`)
+### 3.1 PlayerInputReader (`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`)
 
 The reader owns the 0.30-second sprint hold and short-release roll gesture. It resets physical gesture state when control is disabled. The runtime coordinator owns state-dependent arbitration: heavy/special suppression during rolls, heavy/light suppression, and ItemUse restrictions.
 

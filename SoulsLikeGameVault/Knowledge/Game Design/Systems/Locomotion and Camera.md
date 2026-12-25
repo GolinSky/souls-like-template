@@ -124,7 +124,7 @@ To keep jumping and landing readable without jarring camera snaps, [`CameraServi
 ## 5. Transition Logic & Break Conditions
 
 ### 5.1 Lock-On Acquisition (`OnLockOnButtonPressed`)
-1. [`PlayerController.HandleLockOnInput`](../../../../Assets/Scripts/Entities/Character/PlayerController.cs) invokes [`TargetingService.TryAcquireTarget`](../../../../Assets/Scripts/Services/Targeting/TargetingService.cs).
+1. [`PlayerController.HandleLockOnInput`](../../../../Assets/Scripts/Gameplay/Character/PlayerController.cs) invokes [`TargetingService.TryAcquireTarget`](../../../../Assets/Scripts/Services/Targeting/TargetingService.cs).
 2. `TargetingService` iterates all registered `EntityType.Enemy` candidates within `MAX_LOCK_ON_DISTANCE = 20.0m` and selects the closest alive entity.
 3. **On Success**:
    - `Character.SetLockOnTarget(true, entityId)` engages locked movement and target-facing orientation.

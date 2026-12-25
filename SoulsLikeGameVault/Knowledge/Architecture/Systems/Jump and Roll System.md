@@ -28,9 +28,9 @@ aliases:
 
 - **Movement Authority**: [`Assets/Scripts/Components/Movement/MovementComponent.cs`](../../../../Assets/Scripts/Components/Movement/MovementComponent.cs)
 - **Movement Tuning**: [`Assets/Scripts/Components/Movement/MovementData.cs`](../../../../Assets/Scripts/Components/Movement/MovementData.cs) and [`Assets/Settings/Player/MovementData.asset`](../../../../Assets/Settings/Player/MovementData.asset)
-- **Character Aggregate Facade**: [`Assets/Scripts/Entities/Character/Character.cs`](../../../../Assets/Scripts/Entities/Character/Character.cs)
-- **Input Adapter**: [`Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs)
-- **Action State Machine & Buffer**: [`Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs) and [`CharacterAction.cs`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterAction.cs)
+- **Character Aggregate Facade**: [`Assets/Scripts/Gameplay/Character/Character.cs`](../../../../Assets/Scripts/Gameplay/Character/Character.cs)
+- **Input Adapter**: [`Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs)
+- **Action State Machine & Buffer**: [`Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) and [`CharacterAction.cs`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs)
 - **Animation Presentation Bridge**: [`Assets/Scripts/Components/Animator/AnimatorComponent.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorComponent.cs) and [`AnimatorRootMotionRelay.cs`](../../../../Assets/Scripts/Components/Animator/AnimatorRootMotionRelay.cs)
 - **Locomotion State Definitions**: [`Assets/Scripts/Components/Movement/LocomotionState.cs`](../../../../Assets/Scripts/Components/Movement/LocomotionState.cs)
 - **Contextual Attack Follow-ups**: [`Assets/Scripts/Components/Attack/AttackComponent.cs`](../../../../Assets/Scripts/Components/Attack/AttackComponent.cs)
@@ -60,7 +60,7 @@ flowchart TD
     C -->|State Updates| CASM
 ```
 
-1. `PlayerInputReader.Read` parses raw Unity Input System presses and camera yaw into a semantic [`CharacterInput`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterInput.cs) struct.
+1. `PlayerInputReader.Read` parses raw Unity Input System presses and camera yaw into a semantic [`CharacterInput`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterInput.cs) struct.
 2. `PlayerController.Tick` delivers `CharacterInput` to `Character.Tick`.
 3. `CharacterActionStateMachine` holds and dispatches actions (Roll, Jump, Attack, Equipment) with a 1-slot buffer.
 4. `MovementComponent` owns the `CharacterController`, horizontal and vertical velocity, gravity, ground probing, collision resolution, jump state, and roll state.
@@ -87,7 +87,7 @@ If support is lost without a jump request (e.g. running off a ledge), the charac
 
 ### Jump Acceptance and Trajectory
 
-- **Buffer Execution**: Jump is submitted as [`CharacterAction.Jump`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterAction.cs) into `CharacterActionStateMachine`.
+- **Buffer Execution**: Jump is submitted as [`CharacterAction.Jump`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs) into `CharacterActionStateMachine`.
 - **Preconditions**: `TryStartJump` requires grounded status (`Model.Grounded == true`), unblocked movement (`_movementLockReasons == MovementLockReason.None`), enough stamina (`JumpStaminaCost = 10`), and completed jump cooldown (`JumpTimeout = 0.5s`).
 - **Takeoff Velocity**: Physics-calculated:
   $$v_{\text{takeoff}} = \sqrt{2 \cdot \text{JumpHeight} \cdot |\text{Gravity}|} = \sqrt{2 \cdot 1.2 \cdot 15} \approx 6.0\text{ m/s}$$
@@ -133,10 +133,10 @@ The live controllers use these values to drive jump takeoff, the airborne loop, 
 
 ## Roll and Sprint Input
 
-In [`PlayerInputReader.cs`](../../../../Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs), `Sprint` and `Roll` share the same physical button binding:
+In [`PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs), `Sprint` and `Roll` share the same physical button binding:
 - **Press**: Starts the hold timer (`_sprintHoldTime = 0`).
 - **Hold ($\ge 0.30\text{ s}$)**: Qualifies input as `SprintHeld = true`.
-- **Release ($< 0.30\text{ s}$)**: Dispatches [`CharacterAction.Roll(moveInput, cameraYaw)`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterAction.cs).
+- **Release ($< 0.30\text{ s}$)**: Dispatches [`CharacterAction.Roll(moveInput, cameraYaw)`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs).
 
 ### Roll Execution
 
@@ -160,7 +160,7 @@ In [`PlayerInputReader.cs`](../../../../Assets/Scripts/Entities/Character/Input/
 
 ## Action Buffering and Queue Windows
 
-[`CharacterActionStateMachine`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs) implements a deterministic 1-slot action buffer:
+[`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) implements a deterministic 1-slot action buffer:
 - **Buffer Retention**: 1-slot with `BUFFER_DURATION_SECONDS = 1.0s`. Latest input overwrites any previously buffered action.
 - **Queue Check Window**: When an animation reaches its `QueueCheck` normalized frame (via `AnimatorStateMachine` SMB), `Character` calls `TryExecuteBufferedAction(now)`.
 - **Roll-to-Sprint Interrupt**: Holding sprint while rolling triggers `InterruptRollForSprint()` as soon as the `QueueCheck` window opens, breaking into a sprint without completing full recovery.

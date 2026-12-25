@@ -59,13 +59,13 @@ flowchart TD
 ## 2. Input Handling & Button Buffer Engine
 
 ### 2.1 Roll vs. Sprint Disambiguation
-Because **Roll** and **Sprint** share a single physical input binding (Space on keyboard / B on gamepad), [`PlayerInputReader.cs`](../../../../Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs) disambiguates user intent through hold duration:
+Because **Roll** and **Sprint** share a single physical input binding (Space on keyboard / B on gamepad), [`PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs) disambiguates user intent through hold duration:
 - **Button Down**: Starts the internal timer (`_sprintHoldTime = 0`).
 - **Button Held ($\ge 0.30\text{ s}$)**: Qualifies the gesture as `SprintHeld = true`.
 - **Button Released ($< 0.30\text{ s}$)**: Triggers a `Roll` action on release.
 
 ### 2.2 Action Queuing & Buffer Window
-- **1-Slot Action Buffer**: The state machine holds the latest actionable input in [`CharacterActionStateMachine`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs).
+- **1-Slot Action Buffer**: The state machine holds the latest actionable input in [`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs).
 - **Buffer Expiration**: Cached actions expire after $1.0\text{ s}$ (`BUFFER_DURATION_SECONDS`), but expiration is only evaluated during `Neutral`.
 - **Queue Window Execution**: Animations tag their cancelable recovery frames with `StateMachineState.QueueCheck`. When reached, the buffered command is immediately executed.
 - **Roll-to-Sprint Early Exit**: Holding Sprint during a Roll triggers `InterruptRollForSprint()` on the first frame of `QueueCheck`, allowing immediate transition to sprinting without waiting for the full roll recovery animation.
@@ -193,7 +193,7 @@ Handling uneven terrain, slopes, and stairs without capsule snagging relies on n
 
 ## 9. Movement Blocking & Action Locking (`MovementLockReason`)
 
-In [`Character.cs`](../../../../Assets/Scripts/Entities/Character/Character.cs), movement and control locks are managed through a unified bitmask enum:
+In [`Character.cs`](../../../../Assets/Scripts/Gameplay/Character/Character.cs), movement and control locks are managed through a unified bitmask enum:
 
 ```csharp
 [Flags]

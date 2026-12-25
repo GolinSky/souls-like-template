@@ -44,13 +44,13 @@ flowchart TD
 ```
 
 ### 1.1 Key-Release Action Mapping (Sprint vs. Roll)
-- **Input Sharing**: Sprint and Roll share the primary dodge keybinding in [`PlayerInputReader.cs`](../../../../Assets/Scripts/Entities/Character/Input/PlayerInputReader.cs).
+- **Input Sharing**: Sprint and Roll share the primary dodge keybinding in [`PlayerInputReader.cs`](../../../../Assets/Scripts/Gameplay/Character/Input/PlayerInputReader.cs).
 - **Key-Down Event**: Starts an internal hold timer (`_sprintHoldTime = 0.0s`).
 - **Hold Qualification ($t_{\text{hold}} \ge 0.30\text{ s}$)**: Qualifies the gesture as `SprintHeld = true` when directional movement input exists.
-- **Key-Release Event ($t_{\text{hold}} < 0.30\text{ s}$)**: Dispatches [`CharacterAction.Roll(moveInput, cameraYaw)`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterAction.cs).
+- **Key-Release Event ($t_{\text{hold}} < 0.30\text{ s}$)**: Dispatches [`CharacterAction.Roll(moveInput, cameraYaw)`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterAction.cs).
 
 ### 1.2 Action State Machine & 1-Slot Buffer
-- **Buffer Model**: [`CharacterActionStateMachine`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs) implements a deterministic 1-slot buffer (`_bufferedAction`).
+- **Buffer Model**: [`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) implements a deterministic 1-slot buffer (`_bufferedAction`).
 - **Buffer Lifetime**: `1.0s` (`BUFFER_DURATION_SECONDS`).
 - **Replacement Policy**: The newest actionable command overwrites any previous entry.
 - **Pruning Rule**: Buffer expiration is evaluated and pruned only when in `CharacterAction.State.Neutral`.
@@ -86,7 +86,7 @@ flowchart LR
 
 ## 3. Movement Blocking & Capability Gating
 
-Capability locks are unified under a bitmask enum in [`Character.cs`](../../../../Assets/Scripts/Entities/Character/Character.cs):
+Capability locks are unified under a bitmask enum in [`Character.cs`](../../../../Assets/Scripts/Gameplay/Character/Character.cs):
 
 ```csharp
 [Flags]
@@ -230,8 +230,8 @@ Values authored in [`Assets/Settings/Player/MovementData.asset`](../../../../Ass
 
 | Design Feature | Theoretical FromSoftware Specification | SoulsLikeTemplate C# Reality |
 |---|---|---|
-| **Input Buffer** | 15–30 frame sliding queue ($250\text{--}500\text{ms}$) | 1-slot buffer with 1.0s retention in [`CharacterActionStateMachine`](../../../../Assets/Scripts/Entities/Character/Runtime/CharacterActionStateMachine.cs) |
-| **Movement Locking** | Bitwise hex flags (`0x01, 0x02, 0x04, 0x08`) | [`MovementLockReason`](../../../../Assets/Scripts/Entities/Character/Character.cs) bitmask + Animator Tags (`"RootMotion"`, `"MovementBlocked"`) |
+| **Input Buffer** | 15–30 frame sliding queue ($250\text{--}500\text{ms}$) | 1-slot buffer with 1.0s retention in [`CharacterActionStateMachine`](../../../../Assets/Scripts/Gameplay/Character/Runtime/CharacterActionStateMachine.cs) |
+| **Movement Locking** | Bitwise hex flags (`0x01, 0x02, 0x04, 0x08`) | [`MovementLockReason`](../../../../Assets/Scripts/Gameplay/Character/Character.cs) bitmask + Animator Tags (`"RootMotion"`, `"MovementBlocked"`) |
 | **Stairs & Ground Alignment** | 2-Bone Inverse Kinematics (IK) & Pelvis adaptation | Pure kinematic downward snap ([`GroundSnapDistance = 0.35m`](../../../../Assets/Scripts/Components/Movement/MovementData.cs)) and `SphereCastNonAlloc` |
 | **Roll Direction (Locked)** | 8-directional roll with variant clips | 4-cardinal quantized roll with dynamic orbital math (`CalculateLockedRollDelta`) |
 | **Weight Tiers & i-Frames** | Light/Med/Heavy/Overloaded i-frame tables | Not yet segmented by weight load; invulnerability managed by [`CombatDefenseComponent`](../../../../Assets/Scripts/Entities/Combat/CombatDefenseComponent.cs) |
