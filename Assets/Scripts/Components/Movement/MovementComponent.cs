@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Core;
+using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Entities.Character.Components.Movement
+namespace SoulsLike.Gameplay.Movement
 {
     public class MovementComponent : BaseComponent<MovementModel>
     {

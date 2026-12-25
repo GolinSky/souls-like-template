@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Movement
+namespace SoulsLike.Gameplay.Movement
 {
     public class MovementModel: SoulsLike.Core.Model,IMovementData
     {

@@ -5,10 +5,10 @@ using SoulsLike.Entities.Character;
 using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Components.Inventory;
-using SoulsLike.Entities.Character.Components.Movement;
 using SoulsLike.Entities.Ladder;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
+using SoulsLike.Gameplay.Movement;
 using UnityEditor;
 using UnityEngine;
 

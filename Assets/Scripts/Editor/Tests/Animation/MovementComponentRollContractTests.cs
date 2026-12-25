@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
-using SoulsLike.Entities.Character.Components.Movement;
 using UnityEditor;
 using UnityEngine;
+using SoulsLike.Gameplay.Movement;
 
 namespace SoulsLike.Editor.Tests.Animation
 {
