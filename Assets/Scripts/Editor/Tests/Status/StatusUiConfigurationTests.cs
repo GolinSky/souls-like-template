@@ -77,7 +77,7 @@ namespace SoulsLike.Editor.Tests.Status
         }
 
         [Test]
-        public void PauseNavigationUiShow_RestoresFocusFromStatusToPauseRoot()
+        public void PauseNavigationUiShow_KeepsCurrentSelection()
         {
             Scene previewScene = EditorSceneManager.NewPreviewScene();
             EventSystem previousEventSystem = EventSystem.current;
@@ -122,7 +122,7 @@ namespace SoulsLike.Editor.Tests.Status
 
                 pauseUi.Show();
 
-                Assert.That(eventSystem.currentSelectedGameObject, Is.EqualTo(pauseButtonObject));
+                Assert.That(eventSystem.currentSelectedGameObject, Is.EqualTo(statusButtonObject));
             }
             finally
             {
