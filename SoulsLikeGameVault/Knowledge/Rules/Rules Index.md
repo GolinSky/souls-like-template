@@ -6,7 +6,7 @@ domains:
   - documentation
 status: current
 authority: advisory
-updated: 2026-12-15
+updated: 2026-12-25
 aliases:
   - Agent Instructions Index
 tags:
@@ -21,7 +21,7 @@ Navigation only. Root `AGENTS.md` is the policy source; this note copies no rule
 - Authority and Configuration Ownership; Obsidian Configuration Protection; Vault Context Discovery.
 - Unity Tooling; Code Navigation: Serena and Graphify; Subagent orchestration and Project skill routing.
 - UI Workflow; Animation Workflow.
-- Dependency Injection; Code Simplicity; Naming; C# File Organization.
+- Module Map and Rules; Dependency Injection; Code Simplicity; Naming; C# File Organization.
 - Test Execution; Unity Test Safety; Unity Asset Persistence; Unity CLI Argument Rules.
 
 ## Engineering Rules
@@ -29,6 +29,7 @@ Navigation only. Root `AGENTS.md` is the policy source; this note copies no rule
 | Note | Use it when | Authority |
 |---|---|---|
 | [[Knowledge/Rules/Code Rules]] | Writing or reviewing any C#: naming roles, strings and loading, entry points, time, errors, design, conventions. | required |
+| [[Knowledge/Architecture/Project Organization]] | Adding, placing or moving a file, or referencing another module (R1–R7). | required |
 | [[Knowledge/Rules/Clean Architecture Checklist]] | Designing a change or reviewing structure. | required |
 | [[Knowledge/Rules/Clean Architecture Rules]] | Looking up a rule ID cited by the checklist or a review. | advisory |
 | [[Knowledge/Rules/Runtime State Safety]] | Adding state next to a reference, or writing a per-frame batch. | required |

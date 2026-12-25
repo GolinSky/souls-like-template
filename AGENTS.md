@@ -39,6 +39,7 @@ Resolve these context keys through `$soulslike-context` when the task matches; t
 | Task | Context keys |
 |---|---|
 | Any C# change or review | `code-rules`, `clean-architecture` |
+| New file, folder or namespace, file move, reference between modules | `module-rules` |
 | State next to a reference, per-frame batches | `runtime-state` |
 | Enemy behaviour or tuning | `enemy-ai-change`, `enemy-architecture` |
 | Scopes, installers, factories, entry points | `vcontainer-lifecycle` |
@@ -114,6 +115,29 @@ Project skills are sibling packages under `.agents/skills`; the role hierarchy i
 | `unity_test_runner` | `$soulslike-validation` | The same domain skill used by the validation target |
 
 Every parent handoff must name the required skill and only the conditional/domain skills applicable to that assignment. Use `$soulslike-context` with an exact key or explicit task signals from `SoulsLikeGameVault/Meta/Agent Context Registry.md`; do not ask a child to search the vault broadly.
+
+## Module Map and Rules
+
+`Assets/Scripts` is feature-first: the folder is the module.
+
+| Folder | Holds |
+|---|---|
+| `Core/` | Base types, helpers and shared contracts with no feature |
+| `Gameplay/<Feature>/` | `Entities`, `Character`, `Enemy`, `Combat`, `Movement`, `Animation`, `Equipment`, `World` |
+| `Platform/<Service>/` | Engine-facing services: assets, audio, camera, input, save, scenes, settings, … |
+| `Ui/<Screen>/` | Screens, presenters, UI controllers |
+| `Flow/` | Scene entry points |
+| `Composition/` | Scopes, installers, factories, VContainer extensions |
+
+- **R1** `Core` names no other project module.
+- **R2** Only `Composition` names `Composition` types.
+- **R3** `Gameplay` names no `Ui`, `Flow`, `Platform/Save` or `Platform/Storage` type. Gameplay owns the interface; the outer module implements it.
+- **R4** `Platform` names no `Ui`, `Flow` or `Gameplay` type.
+- **R5** Only `Composition` and `Flow` name `Flow` types.
+- **R6** Outside `Composition`, VContainer appears only as entry-point interfaces and `[Inject]`.
+- **R7** Types deriving from `Model` name no `UnityEngine` type.
+
+`DependencyDirectionTests` enforces the rules. Its data is in `Assets/Scripts/Editor/Tests/Architecture/`: `DependencyModules.txt` maps folders to modules, `DependencyExceptions.txt` lists the known violations. The exception list only shrinks; adding a line needs the user's approval. Namespaces, placement and moves: context key `module-rules`.
 
 ## Dependency Injection
 

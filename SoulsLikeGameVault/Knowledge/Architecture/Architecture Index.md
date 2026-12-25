@@ -6,7 +6,7 @@ domains:
 status: current
 authority: advisory
 verified: 2026-09-07
-updated: 2026-12-15
+updated: 2026-12-25
 tags:
   - vault/index
 ---
@@ -43,7 +43,7 @@ Architecture notes describe the implementation that exists now. Their frontmatte
 
 - [[Knowledge/Architecture/Project Overview]] — package versions and entry points; verified 2026-12-15.
 
-- [[Knowledge/Architecture/Project Organization]] — asset and script placement; rewritten 2026-12-15, needs review until the scripts layout is decided.
-- [[Knowledge/Architecture/Codebase Statistics]] — metrics on classes, types, lines of code, and module distributions.
+- [[Knowledge/Architecture/Project Organization]] — module map, rules R1–R7, script and asset placement; verified 2026-12-25; required (`module-rules`).
+- [[Knowledge/Architecture/Codebase Statistics]] — code metrics; snapshot of 2026-09-08, before the feature-first move.
 
 Engineering rules live in [[Knowledge/Rules/Rules Index]]. Interaction and enemy encounter documents currently live in [[Research/Research Index|Research]] because they are audits or proposed migrations, not verified current architecture.

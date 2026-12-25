@@ -41,6 +41,7 @@ Read from `ProjectSettings/ProjectVersion.txt` and `Packages/manifest.json` on 2
 
 - Re-check the table after any package upgrade; it is a snapshot, not a lock.
 - Dependency injection: VContainer only; scope rules in [[Knowledge/Architecture/VContainer Lifecycle]].
+- Scripts are feature-first with one-way module rules: [[Knowledge/Architecture/Project Organization]].
 - UI follows the presenter / view / controller split in [[Knowledge/Guides/UI/UI Code Build Guide]].
 - Entities talk to each other through [[Knowledge/Architecture/Systems/Entity Locator System]].
 - Agent Unity automation uses the official `unity` CLI and the `com.unity.pipeline` bridge (root `AGENTS.md` → Unity Tooling).

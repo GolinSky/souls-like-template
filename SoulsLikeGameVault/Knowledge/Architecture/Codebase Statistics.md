@@ -4,7 +4,7 @@ type: architecture
 domains:
   - project-structure
   - code-metrics
-status: current
+status: needs-review
 authority: advisory
 updated: 2026-09-08
 aliases:
@@ -12,10 +12,13 @@ aliases:
   - CODE_METRICS
 tags:
   - architecture/metrics
-  - status/current
+  - status/needs-review
 ---
 
 # Codebase Statistics & Metrics
+
+> [!warning] Snapshot of 2026-09-08
+> Counts and folder names predate the feature-first move of `Assets/Scripts` in December 2026. Current folders: [[Knowledge/Architecture/Project Organization]].
 
 This note documents the codebase size, class counts, type definitions, and line-of-code distributions across the **SoulsLikeTemplate** project.
 
@@ -31,7 +34,7 @@ This note documents the codebase size, class counts, type definitions, and line-
 
 ## 1. Project Scripts Breakdown (`Assets/Scripts`)
 
-The primary source code is modularized by architectural domain:
+Folders as they were on 2026-09-08:
 
 | Module Folder | Files | Classes | Interfaces | Structs | Enums | Raw LOC | Code SLOC | Comments | Blank Lines |
 |---|---|---|---|---|---|---|---|---|---|

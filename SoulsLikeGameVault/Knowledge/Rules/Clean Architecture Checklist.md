@@ -5,7 +5,7 @@ domains:
   - architecture
 status: current
 authority: required
-updated: 2026-12-15
+updated: 2026-12-25
 context_keys:
   - clean-architecture
 aliases:
@@ -28,6 +28,8 @@ Translate the book's layers before applying the checklist:
 | Use case | One gameplay flow: an action's lifecycle, a hit resolution, an enemy goal change, a menu route. |
 | Adapter | MonoBehaviour components, UI views and presenters, animator bridges, input translation. |
 | Detail | Unity engine APIs, VContainer, Addressables, Animator assets, physics queries, save storage. |
+
+Folders, the allowed direction between them, and the test that checks it: [[Knowledge/Architecture/Project Organization]].
 
 ## Before Writing Code
 
