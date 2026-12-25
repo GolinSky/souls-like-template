@@ -141,8 +141,8 @@ namespace SoulsLike.Ui.Equipment
             SetRequirement(inspectorReqInt, stats.Requirements.Intelligence, attributes.Intelligence);
             SetRequirement(inspectorReqFth, stats.Requirements.Faith, attributes.Faith);
             SetRequirement(inspectorReqArc, stats.Requirements.Arcane, attributes.Arcane);
-            inspectorScalingText.text = $"STR {FormatScaling(stats.Scaling.Strength)}  "
-                + $"DEX {FormatScaling(stats.Scaling.Dexterity)}";
+            inspectorScalingText.text = $"STR {ItemDetailsUi.FormatScaling(stats.Scaling.Strength)}  "
+                + $"DEX {ItemDetailsUi.FormatScaling(stats.Scaling.Dexterity)}";
             inspectorWeightText.text = $"Weight {item.Weight:F1}";
         }
 
@@ -319,11 +319,6 @@ namespace SoulsLike.Ui.Equipment
             }
 
             _pickerSlots.Clear();
-        }
-
-        private static string FormatScaling(SoulsLike.Gameplay.Equipment.ScalingGrade grade)
-        {
-            return grade == SoulsLike.Gameplay.Equipment.ScalingGrade.None ? "-" : grade.ToString();
         }
 
         private static void SetRequirement(TMP_Text field, int requiredValue, int currentValue)

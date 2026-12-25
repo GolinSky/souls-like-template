@@ -68,7 +68,7 @@ namespace SoulsLike.Ui.Inventory
             detailEffectDescription.text = item.Description;
         }
 
-        private static string FormatScaling(SoulsLike.Gameplay.Equipment.ScalingGrade grade)
+        internal static string FormatScaling(SoulsLike.Gameplay.Equipment.ScalingGrade grade)
         {
             return grade == SoulsLike.Gameplay.Equipment.ScalingGrade.None ? "-" : grade.ToString();
         }
