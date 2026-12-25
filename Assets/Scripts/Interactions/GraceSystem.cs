@@ -7,13 +7,11 @@ using SoulsLike.Core;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Storage;
-using SoulsLike.Services.Spawn;
-using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Interactions
+namespace SoulsLike.Gameplay.World
 {
     public sealed class GraceSystem : MonoBehaviour, IGracePresenter, IInitializable, IDisposable
     {

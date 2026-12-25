@@ -1,10 +1,9 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Interactions;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Ladder
+namespace SoulsLike.Gameplay.World
 {
     public sealed class LadderEndpoint : MonoBehaviour, IInteractable
     {

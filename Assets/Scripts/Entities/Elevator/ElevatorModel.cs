@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public sealed class ElevatorModel
     {

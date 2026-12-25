@@ -1,8 +1,7 @@
 using NUnit.Framework;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Save;
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services.Spawn;
-using SoulsLike.Services.Travel.Data;
 using UnityEditor;
 using UnityEngine;
 

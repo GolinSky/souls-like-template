@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using UnityEngine;
 
 namespace SoulsLike.Gameplay.Equipment

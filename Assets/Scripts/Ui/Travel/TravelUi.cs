@@ -1,6 +1,6 @@
 using System.Collections.Generic;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services.Travel.Data;
 using SoulsLike.Ui.Base;
 using TMPro;
 using UnityEngine;

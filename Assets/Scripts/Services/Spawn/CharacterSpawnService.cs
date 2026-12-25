@@ -2,10 +2,9 @@ using System;
 using System.Collections.Generic;
 using SoulsLike.Platform.Save;
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 
-namespace SoulsLike.Services.Spawn
+namespace SoulsLike.Gameplay.World
 {
     public sealed class CharacterSpawnService
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using SoulsLike.Platform.Scenes;
 
-namespace SoulsLike.Services.Travel.Data
+namespace SoulsLike.Gameplay.World
 {
     [Serializable]
     public sealed class LocationEntry

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public readonly struct ElevatorMotion
     {

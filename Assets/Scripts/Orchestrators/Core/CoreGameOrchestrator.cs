@@ -3,9 +3,8 @@ using Cysharp.Threading.Tasks;
 using System.Threading;
 using SoulsLike.Composition;
 using SoulsLike.Entities.Character;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Services.Fade;
-using SoulsLike.Services.Spawn;
-using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 using VContainer.Unity;
 

@@ -1,7 +1,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 
-namespace SoulsLike.Interactions
+namespace SoulsLike.Gameplay.World
 {
     public interface IGracePresenter
     {

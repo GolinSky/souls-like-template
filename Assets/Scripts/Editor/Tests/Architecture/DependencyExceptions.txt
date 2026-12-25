@@ -10,7 +10,7 @@ SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.AnimationCurve  # R7; G
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.LayerMask  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Movement.MovementModel -> UnityEngine.Mathf  # R7; Gameplay/Movement -> UnityEngine
 SoulsLike.Gameplay.Combat.CombatDefenseModel -> UnityEngine.Mathf  # R7; Gameplay/Combat -> UnityEngine
-SoulsLike.Entities.Elevator.ElevatorSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
+SoulsLike.Gameplay.World.ElevatorSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
 SoulsLike.Gameplay.Enemy.EnemyController -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Enemy -> Flow
 SoulsLike.Gameplay.Enemy.EnemyController -> SoulsLike.Flow.ICombatStateNotifier  # R3,R5; Gameplay/Enemy -> Flow
 SoulsLike.Gameplay.Enemy.EnemyController -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Enemy -> Flow
@@ -19,9 +19,9 @@ SoulsLike.Gameplay.Enemy.EnemyService -> SoulsLike.Composition.EnemyFactory  # R
 SoulsLike.Gameplay.Enemy.EnemyService -> SoulsLike.Flow.GameState  # R3,R5; Gameplay/Enemy -> Flow
 SoulsLike.Gameplay.Enemy.EnemyService -> SoulsLike.Flow.IGameStateNotifier  # R3,R5; Gameplay/Enemy -> Flow
 SoulsLike.Gameplay.Enemy.EnemyService -> SoulsLike.Flow.IGameStateObserver  # R3,R5; Gameplay/Enemy -> Flow
-SoulsLike.Entities.Ladder.LadderSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
-SoulsLike.Interactions.GraceSystem -> SoulsLike.Flow.ICoreGameOrchestrator  # R3,R5; Gameplay/World -> Flow
-SoulsLike.Interactions.GraceSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
+SoulsLike.Gameplay.World.LadderSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
+SoulsLike.Gameplay.World.GraceSystem -> SoulsLike.Flow.ICoreGameOrchestrator  # R3,R5; Gameplay/World -> Flow
+SoulsLike.Gameplay.World.GraceSystem -> SoulsLike.Platform.Storage.IStorageRegistry  # R3; Gameplay/World -> Platform/Storage
 SoulsLike.Platform.Audio.AmbienceSystem -> SoulsLike.Flow.CombatState  # R4,R5; Platform/Audio -> Flow
 SoulsLike.Platform.Audio.AmbienceSystem -> SoulsLike.Flow.ICombatStateNotifier  # R4,R5; Platform/Audio -> Flow
 SoulsLike.Platform.Audio.AmbienceSystem -> SoulsLike.Flow.ICombatStateObserver  # R4,R5; Platform/Audio -> Flow
@@ -38,9 +38,9 @@ SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.IGam
 SoulsLike.Services.PlayerSession.PlayerSessionCoordinator -> SoulsLike.Flow.IGameStateObserver  # R3,R5; Gameplay/Character -> Flow
 SoulsLike.Platform.PreviewRender.PreviewRenderService -> SoulsLike.Gameplay.Animation.AnimatorComponent  # R4; Platform/PreviewRender -> Gameplay/Animation
 SoulsLike.Platform.Scenes.SceneModel -> UnityEngine.SceneManagement.Scene  # R7; Platform/Scenes -> UnityEngine
-SoulsLike.Services.Spawn.CharacterSpawnService -> SoulsLike.Platform.Save.ISaveService  # R3; Gameplay/World -> Platform/Save
-SoulsLike.Services.Spawn.CharacterSpawnService -> SoulsLike.Platform.Save.SaveStore`1  # R3; Gameplay/World -> Platform/Save
-SoulsLike.Services.Travel.TravelService -> SoulsLike.Flow.IGameOrchestrator  # R3,R5; Gameplay/World -> Flow
+SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.ISaveService  # R3; Gameplay/World -> Platform/Save
+SoulsLike.Gameplay.World.CharacterSpawnService -> SoulsLike.Platform.Save.SaveStore`1  # R3; Gameplay/World -> Platform/Save
+SoulsLike.Gameplay.World.TravelService -> SoulsLike.Flow.IGameOrchestrator  # R3,R5; Gameplay/World -> Flow
 SoulsLike.Services.UiService -> SoulsLike.Composition.UiFactory  # R2; Ui/Base -> Composition
 SoulsLike.SystemUiController -> SoulsLike.Flow.ICoreGameOrchestrator  # R5; Ui/System -> Flow
 SoulsLike.Ui.Cheats.CheatsUiController -> SoulsLike.Flow.GameState  # R5; Ui/Cheats -> Flow

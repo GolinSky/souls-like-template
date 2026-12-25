@@ -4,7 +4,7 @@ using SoulsLike.Flow;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Input;
 using SoulsLike.Services;
 using UnityEngine;

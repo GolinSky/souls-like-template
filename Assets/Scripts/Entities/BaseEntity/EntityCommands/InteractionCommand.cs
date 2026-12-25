@@ -1,6 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 
 namespace SoulsLike.Gameplay.Entities
 {

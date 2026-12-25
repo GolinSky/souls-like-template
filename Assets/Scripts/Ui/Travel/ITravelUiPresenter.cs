@@ -1,5 +1,5 @@
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services.Travel.Data;
 
 namespace SoulsLike.Ui.Travel
 {

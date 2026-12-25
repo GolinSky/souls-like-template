@@ -1,5 +1,5 @@
 using System;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Services;
 using VContainer.Unity;
 

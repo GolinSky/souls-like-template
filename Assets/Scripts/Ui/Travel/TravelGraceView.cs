@@ -1,7 +1,7 @@
 using System;
-using SoulsLike.Services.Travel.Data;
 using System.Ui.Base;
 using UnityEngine;
+using SoulsLike.Gameplay.World;
 
 namespace SoulsLike.Ui.Travel
 {

@@ -5,7 +5,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public sealed class ElevatorEndpoint : MonoBehaviour
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace SoulsLike.Interactions
+namespace SoulsLike.Gameplay.World
 {
     public readonly struct InteractionPrompt : IEquatable<InteractionPrompt>
     {

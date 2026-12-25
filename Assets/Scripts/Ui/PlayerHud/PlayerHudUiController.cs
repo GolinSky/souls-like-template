@@ -2,7 +2,7 @@ using System;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Equipment;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Services;
 using UnityEngine;
 using VContainer.Unity;

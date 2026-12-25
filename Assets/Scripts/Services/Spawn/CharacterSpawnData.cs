@@ -1,8 +1,7 @@
 using SoulsLike.Platform.Scenes;
-using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 
-namespace SoulsLike.Services.Spawn
+namespace SoulsLike.Gameplay.World
 {
     public class CharacterSpawnData
     {

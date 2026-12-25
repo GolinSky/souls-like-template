@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public enum ElevatorEndpointType
     {

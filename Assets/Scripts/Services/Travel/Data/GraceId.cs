@@ -1,4 +1,4 @@
-namespace SoulsLike.Services.Travel.Data
+namespace SoulsLike.Gameplay.World
 {
     public enum GraceId
     {

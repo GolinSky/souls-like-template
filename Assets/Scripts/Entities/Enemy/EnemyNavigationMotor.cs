@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
-using SoulsLike.Entities.Elevator;
+using SoulsLike.Gameplay.World;
 using VContainer.Unity;
 
 namespace SoulsLike.Gameplay.Enemy

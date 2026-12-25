@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Layer;
 using UnityEngine;
 

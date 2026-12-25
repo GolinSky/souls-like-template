@@ -1,5 +1,5 @@
-using SoulsLike.Entities.Elevator;
 using UnityEngine;
+using SoulsLike.Gameplay.World;
 
 namespace SoulsLike.Gameplay.Entities
 {

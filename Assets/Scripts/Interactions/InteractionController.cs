@@ -8,7 +8,7 @@ using SoulsLike.Platform.Input;
 using SoulsLike.Platform.Layer;
 using VContainer.Unity;
 
-namespace SoulsLike.Interactions
+namespace SoulsLike.Gameplay.World
 {
     public sealed class InteractionController : IInitializable, IDisposable
     {

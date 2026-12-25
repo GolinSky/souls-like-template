@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.Entities;
 
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public interface IElevatorPresenter
     {

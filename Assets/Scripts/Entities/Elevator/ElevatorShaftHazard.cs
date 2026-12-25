@@ -3,7 +3,7 @@ using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using UnityEngine;
 
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public sealed class ElevatorShaftHazard : MonoBehaviour
     {

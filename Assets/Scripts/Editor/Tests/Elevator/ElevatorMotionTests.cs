@@ -1,6 +1,6 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
-using SoulsLike.Entities.Elevator;
+using SoulsLike.Gameplay.World;
 
 namespace SoulsLike.Editor.Tests.Elevator
 {

@@ -10,7 +10,7 @@ using SoulsLike.Platform.Storage;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Elevator
+namespace SoulsLike.Gameplay.World
 {
     public sealed class ElevatorSystem : MonoBehaviour, IElevatorPresenter, ILateTickable, IDisposable
     {

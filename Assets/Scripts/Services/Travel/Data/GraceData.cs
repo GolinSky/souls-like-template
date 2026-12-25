@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SoulsLike.Services.Travel.Data
+namespace SoulsLike.Gameplay.World
 {
     [Serializable]
     public sealed class GraceData

@@ -1,9 +1,9 @@
-using SoulsLike.Entities.Ladder;
 using SoulsLike.Entities.Combat;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using UnityEngine;
 using SoulsLike.Gameplay.Equipment;
+using SoulsLike.Gameplay.World;
 using VContainer;
 using VContainer.Unity;
 

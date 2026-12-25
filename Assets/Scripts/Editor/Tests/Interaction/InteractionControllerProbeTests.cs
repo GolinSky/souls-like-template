@@ -6,7 +6,7 @@ using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Layer;
 using UnityEngine;
 

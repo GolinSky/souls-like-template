@@ -3,10 +3,9 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Platform.Layer;
-using SoulsLike.Services.Travel.Data;
 using UnityEngine;
 
-namespace SoulsLike.Interactions
+namespace SoulsLike.Gameplay.World
 {
     public sealed class GraceView : MonoBehaviour, IInteractable
     {

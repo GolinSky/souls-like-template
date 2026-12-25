@@ -1,6 +1,6 @@
 using NUnit.Framework;
-using SoulsLike.Entities.Ladder;
 using SoulsLike.Gameplay.Animation;
+using SoulsLike.Gameplay.World;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;

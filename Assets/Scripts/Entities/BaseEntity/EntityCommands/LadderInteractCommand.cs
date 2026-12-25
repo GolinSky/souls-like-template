@@ -1,8 +1,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SoulsLike.Entities.Ladder;
-using SoulsLike.Interactions;
 using UnityEngine;
+using SoulsLike.Gameplay.World;
 
 namespace SoulsLike.Gameplay.Entities
 {

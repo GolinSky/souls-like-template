@@ -4,8 +4,6 @@ using Cysharp.Threading.Tasks;
 using SoulsLike.Core;
 using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Runtime;
-using SoulsLike.Entities.Ladder;
-using SoulsLike.Entities.Elevator;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Combat;
@@ -13,6 +11,7 @@ using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.Movement;
 using UnityEngine;
+using SoulsLike.Gameplay.World;
 using VContainer;
 using VContainer.Unity;
 

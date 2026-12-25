@@ -1,11 +1,10 @@
 using System;
 using Cysharp.Threading.Tasks;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Input;
 using SoulsLike.Platform.Scenes;
 using SoulsLike.Services;
 using SoulsLike.Services.GenericPopupService;
-using SoulsLike.Services.Travel;
-using SoulsLike.Services.Travel.Data;
 using VContainer.Unity;
 
 namespace SoulsLike.Ui.Travel

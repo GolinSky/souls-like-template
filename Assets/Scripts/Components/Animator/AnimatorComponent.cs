@@ -1,10 +1,10 @@
 using System;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Ladder;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.Movement;
+using SoulsLike.Gameplay.World;
 using UnityEngine;
 using static SoulsLike.Gameplay.Animation.CharacterAnimatorParameters;
 

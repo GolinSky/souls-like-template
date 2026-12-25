@@ -1,8 +1,8 @@
-using SoulsLike.Entities.Ladder;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Ui.EnemyHealth;
 using VContainer;
 using VContainer.Unity;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Enemy;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Layer;
 using UnityEditor;
 using UnityEngine;

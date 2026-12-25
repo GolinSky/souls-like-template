@@ -5,7 +5,7 @@ using SoulsLike.Entities.Character.Runtime;
 using SoulsLike.Flow;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Entities;
-using SoulsLike.Interactions;
+using SoulsLike.Gameplay.World;
 using SoulsLike.Platform.Cameras;
 using SoulsLike.Platform.Input;
 using VContainer.Unity;

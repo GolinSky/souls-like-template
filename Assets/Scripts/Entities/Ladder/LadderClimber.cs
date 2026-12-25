@@ -13,7 +13,7 @@ using SoulsLike.Gameplay.Equipment;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Ladder
+namespace SoulsLike.Gameplay.World
 {
     /// <summary>Owns ladder traversal and consumes character input through the runtime contract.</summary>
     public sealed class LadderClimber : MonoBehaviour, IEntityComponent, IInitializable, IDisposable

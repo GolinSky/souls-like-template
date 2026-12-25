@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using SoulsLike.Platform.Scenes;
 
-namespace SoulsLike.Services.Travel.Data
+namespace SoulsLike.Gameplay.World
 {
     [CreateAssetMenu(fileName = "LocationData", menuName = "Data/LocationData")]
     public sealed class LocationData : SoulsLike.Core.Data

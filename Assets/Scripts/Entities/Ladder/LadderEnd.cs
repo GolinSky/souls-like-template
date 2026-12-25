@@ -1,4 +1,4 @@
-namespace SoulsLike.Entities.Ladder
+namespace SoulsLike.Gameplay.World
 {
     public enum LadderEnd
     {

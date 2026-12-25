@@ -11,7 +11,7 @@ using SoulsLike.Platform.Storage;
 using VContainer;
 using VContainer.Unity;
 
-namespace SoulsLike.Entities.Ladder
+namespace SoulsLike.Gameplay.World
 {
     public sealed class LadderSystem : MonoBehaviour, IInitializable, IDisposable
     {
