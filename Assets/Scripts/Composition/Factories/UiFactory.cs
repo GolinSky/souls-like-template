@@ -19,10 +19,12 @@ namespace SoulsLike.Composition
         {
             var uiInstance = CreateUiInstance<TUi>(parent);
 
-            RootScope.CreateChild(builder =>
+            LifetimeScope screenScope = RootScope.CreateChild(builder =>
             {
-                builder.RegisterComponentInHierarchy<TUi>().AsImplementedInterfaces(); 
+                builder.RegisterComponentInHierarchy<TUi>().AsImplementedInterfaces();
             });
+            // The screen owns its scope: destroying the screen destroys and disposes the scope.
+            screenScope.transform.SetParent(((Component)(object)uiInstance).transform, false);
 
             return uiInstance;
         }
