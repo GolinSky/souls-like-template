@@ -1,6 +1,7 @@
 using System;
 using SoulsLike.Core;
 using SoulsLike.Gameplay.Combat;
+using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
 using SoulsLike.Gameplay.World;
 using UnityEngine;
@@ -9,7 +10,7 @@ using VContainer.Unity;
 
 namespace SoulsLike.Ui.PlayerHud
 {
-    public class PlayerHudUiController : UiController, IInitializable, ITickable, IPlayerHudPresenter, IGameStateObserver, IDisposable
+    public class PlayerHudUiController : UiController, IInitializable, ITickable, IPlayerHudPresenter, IItemAcquisitionHud, IGameStateObserver, IDisposable
     {
         private readonly HealthModel _healthModel;
         private readonly EquipmentComponent _equipmentComponent;

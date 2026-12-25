@@ -1,5 +1,4 @@
 using SoulsLike.Gameplay.Equipment;
-using SoulsLike.Ui.PlayerHud;
 using PlayerCharacter = SoulsLike.Gameplay.Characters.Character;
 
 namespace SoulsLike.Gameplay.Entities
@@ -9,14 +8,14 @@ namespace SoulsLike.Gameplay.Entities
         private readonly PlayerCharacter _character;
         private readonly InventoryComponent _inventory;
         private readonly ItemCatalog _itemCatalog;
-        private readonly PlayerHudUiController _playerHud;
+        private readonly IItemAcquisitionHud _playerHud;
 
         public GroundItemCollectionCommand(
             Entity actor,
             PlayerCharacter character,
             InventoryComponent inventory,
             ItemCatalog itemCatalog,
-            PlayerHudUiController playerHud)
+            IItemAcquisitionHud playerHud)
             : base(actor)
         {
             _character = character;
