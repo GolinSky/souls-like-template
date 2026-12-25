@@ -308,6 +308,8 @@ def main():
                  for t, (o, n) in moved_types.items() if o != n]
     # partial qualification from inside SoulsLike.*: Entities.Combat.HitDirection
     for t, (o, n) in moved_types.items():
+        if o == n:
+            continue
         parts = o.split(".")
         for k in range(1, len(parts)):
             suffix = ".".join(parts[k:])
