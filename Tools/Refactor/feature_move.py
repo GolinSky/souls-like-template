@@ -90,6 +90,8 @@ class SourceFile:
         # strings kept: interpolation holes ($"{BattleClock.Now}") reference types too
         no_comments = re.sub(r"/\*.*?\*/", " ", self.text, flags=re.S)
         no_comments = re.sub(r"(?m)^\s*//.*$", " ", no_comments)
+        # a namespace segment is not a type use: "SoulsLike.Entities.Character" must not count as Character
+        no_comments = re.sub(r"(?m)^\s*(?:namespace\s+[\w.]+|using\s+[\w.]+\s*;)", " ", no_comments)
         self.ids = set(IDENT.findall(no_comments))
         self.ids |= {i + "Attribute" for i in self.ids}  # [Foo] refers to FooAttribute
 
