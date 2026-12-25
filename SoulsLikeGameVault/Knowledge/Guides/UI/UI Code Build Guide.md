@@ -117,7 +117,7 @@ namespace SoulsLike.Ui.MainMenu
 ```
 
 ### D. Register Controller in VContainer Scope
-In the corresponding `LifetimeScope` (e.g. [`MainMenuScope.cs`](../../../../Assets/Scripts/Services/VContainer/MainMenuScope.cs)), register the UI Controller:
+In the corresponding `LifetimeScope` (e.g. [`MainMenuScope.cs`](../../../../Assets/Scripts/Composition/Scopes/MainMenuScope.cs)), register the UI Controller:
 
 ```csharp
 builder.Register<MainMenuUiController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();

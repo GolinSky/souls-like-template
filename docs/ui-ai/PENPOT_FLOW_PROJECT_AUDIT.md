@@ -42,10 +42,10 @@ Primary implementation points:
 - `Assets/Scripts/Ui/Base/BaseUi.cs` owns `CanvasGroup` visibility and active state.
 - `Assets/Scripts/Ui/Base/UiController.cs` delegates creation to `IUiService`.
 - `Assets/Scripts/Services/Ui/UiService.cs` owns the normal UI parent and overlay canvas.
-- `Assets/Scripts/Services/Ui/UiFactory.cs` resolves, loads, instantiates, validates, and scopes UI prefabs.
+- `Assets/Scripts/Composition/Factories/UiFactory.cs` resolves, loads, instantiates, validates, and scopes UI prefabs.
 - `Assets/Scripts/Services/AssetService/Data/AssetMappingData.cs` maps UI class names to Addressable prefab references.
-- `Assets/Scripts/Services/VContainer/SharedSceneScope.cs` registers `UiFactory` and `UiService`.
-- `Assets/Scripts/Services/VContainer/CoreScope.cs`, `CharacterFactory.cs`, and `MainMenuScope.cs` register feature controllers according to lifetime/ownership.
+- `Assets/Scripts/Composition/Scopes/SharedSceneScope.cs` registers `UiFactory` and `UiService`.
+- `Assets/Scripts/Composition/Scopes/CoreScope.cs`, `CharacterFactory.cs`, and `MainMenuScope.cs` register feature controllers according to lifetime/ownership.
 
 `InventoryUi` and `EquipmentUi` are the closest medium-complexity references. They already demonstrate TMP, item grids, icons, selected state, controller navigation, details panels, and presenter/controller separation.
 

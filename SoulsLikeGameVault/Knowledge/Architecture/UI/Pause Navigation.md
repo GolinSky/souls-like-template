@@ -235,7 +235,7 @@ private static IReadOnlyCollection<ItemType> GetItemTypes(EquipmentSlotId slotId
 
 ## 5. VContainer DI Registration
 
-Registered in [`CharacterFactory.cs`](../../../../Assets/Scripts/Entities/Character/CharacterFactory.cs):
+Registered in [`CharacterFactory.cs`](../../../../Assets/Scripts/Composition/Factories/CharacterFactory.cs):
 
 ```csharp
 builder.Register<EquipmentUiController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();

@@ -50,14 +50,15 @@ Ported from the Empire at War vault on 2026-12-15 and rewritten for this project
 
 Open issues (`flag/issue`) found while writing this note; each needs its own fix and is not changed here:
 
-- `UiFactory.CreateUi<TUi>` discards the scope returned by `RootScope.CreateChild`, so nothing disposes it. Evidence: `Services/Ui/UiFactory.cs`. VContainer's docs state a code-created child must be disposed manually to avoid leaks. Next action: return or track the scope with its screen and dispose it with the screen.
+- `UiFactory.CreateUi<TUi>` discards the scope returned by `RootScope.CreateChild`, so nothing disposes it. Evidence: `Composition/Factories/UiFactory.cs`. VContainer's docs state a code-created child must be disposed manually to avoid leaks. Next action: return or track the scope with its screen and dispose it with the screen.
 - `CharacterFactory.CreateCharacter` and `EnemyFactory` create the child scope before staging and `BuildOnce`; an exception in between leaves the scope alive. Next action: dispose the scope on failure.
 - `UiFactory` loads `AssetMappingData` by the literal key `"AssetMappingData"` (magic string, [[Knowledge/Rules/Code Rules]] → Strings and Loading).
 - `CoreScope.prefab` names `MainMenuScope` as its parent; `DefaultLocation.unity` overrides it to `SharedSceneScope`. Another scene using the prefab without the override would parent gameplay to the main menu. Confirm in Unity before relying on the prefab default.
 
 ## Files
 
-- `Assets/Scripts/Services/VContainer/` — `ProjectScope`, `SharedSceneScope`, `LoadingScope`, `MainMenuScope`, `CoreScope`, `EntityLifetimeScope`, `CharacterScopeInstaller`, `EnemyScopeInstaller`, `EnemyDespawnHandler`.
-- `Assets/Scripts/Entities/Character/CharacterFactory.cs`, `Assets/Scripts/Entities/Enemy/EnemyFactory.cs`, `Assets/Scripts/Services/Ui/UiFactory.cs`.
+- `Assets/Scripts/Composition/Scopes/` — `ProjectScope`, `SharedSceneScope`, `LoadingScope`, `MainMenuScope`, `CoreScope`, `EntityLifetimeScope`.
+- `Assets/Scripts/Composition/Installers/` — `CharacterScopeInstaller`, `EnemyScopeInstaller`.
+- `Assets/Scripts/Composition/Factories/` — `CharacterFactory`, `EnemyFactory`, `UiFactory`, `BaseFactory`, `EnemyDespawnHandler`.
 - `Assets/Prefabs/View/VContainer/` — scope prefabs.
 - Tests: `Assets/Scripts/Editor/Tests/VContainer/CharacterScopeInstallerTests.cs`.

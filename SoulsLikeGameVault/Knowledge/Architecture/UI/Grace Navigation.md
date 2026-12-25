@@ -196,7 +196,7 @@ sequenceDiagram
 
 ## 6. VContainer DI Registration
 
-Registered in [`CoreScope.cs`](../../../../Assets/Scripts/Services/VContainer/CoreScope.cs):
+Registered in [`CoreScope.cs`](../../../../Assets/Scripts/Composition/Scopes/CoreScope.cs):
 
 ```csharp
 builder.Register<TravelUiController>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();

@@ -45,8 +45,9 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 | `Components/` | Reusable components by capability: `Movement`, `Attack`, `Health`, `Inventory`, `Equipment`, `Targeting`, `Animator`, `Animations`, `Audio`, `Visibility`. |
 | `Interactions/` | `IInteractable`, `InteractionController`, prompts, `GraceSystem` / `GraceView`. |
 | `Items/` | Item, weapon, shield and consumable definitions and databases; ground items. |
+| `Composition/` | `Scopes/`, `Installers/`, `Factories/` (character, enemy, UI, base) and VContainer `Extensions/`. |
 | `Core/` | `Model` and `Data` base types, `IObserver`, `Extensions/`, `Timer/`, `EditorSerialization/`, `IdGeneration/`. |
-| `Services/` | Project and scene services (assets, audio, camera, input, save, scenes, settings, UI service, …) and `VContainer/` scopes and installers. |
+| `Services/` | Project and scene services (assets, audio, camera, input, save, scenes, settings, UI service, …). |
 | `Orchestrators/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
 | `Ui/` | One folder per screen (`Base/`, `Inventory/`, `PauseNavigation/`, …) per [[Knowledge/Guides/UI/UI Code Build Guide]]. |
 | `Rendering/` | Render settings helpers. |
@@ -59,7 +60,7 @@ Rewritten on 2026-12-15 from live folders; it replaces a version that listed Mir
 |---|---|
 | Part of one entity (its component, model, data, state) | `Entities/<Entity>/`, or `Components/<Capability>/` when several entities share it |
 | Scene or project service | `Services/<Area>/` |
-| Scope, installer, registration | `Services/VContainer/` |
+| Scope, installer, factory, registration | `Composition/` |
 | Scene entry point | `Orchestrators/<Scene>/` |
 | Screen, presenter, UI controller | `Ui/<Feature>/` |
 | Item or equipment definition | `Items/` |
