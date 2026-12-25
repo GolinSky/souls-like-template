@@ -56,6 +56,7 @@ namespace SoulsLike.Gameplay.Combat
         private WeaponRuntime _rightWeaponRuntime;
         private WeaponRuntime _leftWeaponRuntime;
         private ItemCatalog _itemCatalog;
+        private IGameplayClock _clock;
 
         public ItemId? ActiveWeaponId { get; private set; }
         public ItemId? RightWeaponId => _rightWeaponId;
@@ -66,13 +67,15 @@ namespace SoulsLike.Gameplay.Combat
         public void Initialize()
         {
             _contextualAttackTimer = TimerFactory.ConstructTimer(
-                CONTEXTUAL_ATTACK_WINDOW);
+                CONTEXTUAL_ATTACK_WINDOW,
+                () => _clock.Now);
         }
 
         [Inject]
-        public void InjectDependencies(ItemCatalog itemCatalog)
+        public void InjectDependencies(ItemCatalog itemCatalog, IGameplayClock clock)
         {
             _itemCatalog = itemCatalog;
+            _clock = clock;
         }
 
         public void SetActiveWeapons(

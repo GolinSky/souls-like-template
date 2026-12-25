@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using SoulsLike.Core;
 using SoulsLike.Gameplay.Entities;
+using VContainer;
 
 namespace SoulsLike.Gameplay.Movement
 {
@@ -37,6 +38,7 @@ namespace SoulsLike.Gameplay.Movement
         private float _jumpTime;
         private float _airborneTime;
         private float _lowestVerticalVelocity;
+        private IGameplayClock _clock;
         private ITimer _jumpTimer;
         private ITimer _rollTimer;
         private ITimer _fallGraceTimer;
@@ -76,11 +78,17 @@ namespace SoulsLike.Gameplay.Movement
         public bool TryConsumeBackStepStarted() => Consume(ref _backStepStarted);
         public bool TryConsumeLanded() => Consume(ref _landed);
 
+        [Inject]
+        public void InjectDependencies(IGameplayClock clock)
+        {
+            _clock = clock;
+        }
+
         public void Initialize()
         {
-            _jumpTimer = TimerFactory.ConstructTimer(Model.JumpTimeout);
-            _rollTimer = TimerFactory.ConstructTimer(Model.RollCooldown);
-            _fallGraceTimer = TimerFactory.ConstructTimer(Model.FallTimeout);
+            _jumpTimer = TimerFactory.ConstructTimer(Model.JumpTimeout, () => _clock.Now);
+            _rollTimer = TimerFactory.ConstructTimer(Model.RollCooldown, () => _clock.Now);
+            _fallGraceTimer = TimerFactory.ConstructTimer(Model.FallTimeout, () => _clock.Now);
             _defaultControllerHeight = controller.height;
             _defaultControllerCenter = controller.center;
             SynchronizeGroundedState();

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SoulsLike.Core;
 using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Gameplay.Equipment;
@@ -30,6 +31,7 @@ namespace SoulsLike.Gameplay.Combat
         private MovementComponent _movement;
         private AnimatorComponent _animator;
         private PlayerMeleeCombatRelay _meleeCombatRelay;
+        private IGameplayClock _clock;
         private float _neutralSince;
         private bool _wasNeutral;
         private CriticalTargetCommand _activeTarget;
@@ -51,7 +53,8 @@ namespace SoulsLike.Gameplay.Combat
             CombatDefenseComponent defense,
             MovementComponent movement,
             AnimatorComponent animator,
-            PlayerMeleeCombatRelay meleeCombatRelay)
+            PlayerMeleeCombatRelay meleeCombatRelay,
+            IGameplayClock clock)
         {
             _entity = entity;
             _entityLocator = entityLocator;
@@ -62,18 +65,19 @@ namespace SoulsLike.Gameplay.Combat
             _movement = movement;
             _animator = animator;
             _meleeCombatRelay = meleeCombatRelay;
+            _clock = clock;
         }
 
         public void Initialize()
         {
-            _neutralSince = Time.time;
+            _neutralSince = _clock.Now;
         }
 
         public void UpdateNeutralEligibility(bool isNeutral)
         {
             if (isNeutral && !_wasNeutral)
             {
-                _neutralSince = Time.time;
+                _neutralSince = _clock.Now;
             }
 
             _wasNeutral = isNeutral;
@@ -206,7 +210,7 @@ namespace SoulsLike.Gameplay.Combat
 
         private bool IsBackstabEligible(CriticalTargetCommand target)
         {
-            if (Time.time - _neutralSince < requiredNeutralSeconds
+            if (_clock.Now - _neutralSince < requiredNeutralSeconds
                 || !target.IsBackstabEligible)
             {
                 return false;

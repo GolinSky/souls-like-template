@@ -48,6 +48,7 @@ namespace SoulsLike.Gameplay.Characters
         private ItemCatalog _itemCatalog;//todo: naming. we need have strict numbers of classes 
         
         private PlayerMeleeCombatRelay _meleeCombatRelay;
+        private IGameplayClock _clock;
         private CriticalAttackController _criticalAttackController;
         private CharacterAttributeStats _attributes;
         private InventoryEntryId _activeItemEntryId;
@@ -95,7 +96,8 @@ namespace SoulsLike.Gameplay.Characters
             AttackComponent attackComponent,
             CombatDefenseComponent combatDefense,
             CriticalAttackController criticalAttackController,
-            PlayerMeleeCombatRelay meleeCombatRelay)
+            PlayerMeleeCombatRelay meleeCombatRelay,
+            IGameplayClock clock)
         {
             _entityLocator = entityLocator;
             _combatStateNotifier = combatStateNotifier;
@@ -109,6 +111,7 @@ namespace SoulsLike.Gameplay.Characters
             _combatDefense = combatDefense;
             _criticalAttackController = criticalAttackController;
             _meleeCombatRelay = meleeCombatRelay;
+            _clock = clock;
             animatorComponent.ConfigureCharacter(this, movementComponent);
         }
 
@@ -191,7 +194,7 @@ namespace SoulsLike.Gameplay.Characters
                 && !_combatDefense.IsInHitReaction
                 && !_combatDefense.IsParryStunned
                 && !_combatDefense.IsInCriticalState);
-            _actionCoordinator.Process(input, Time.time, this);
+            _actionCoordinator.Process(input, _clock.Now, this);
             ApplyActionStateMachineRequests();
         }
 

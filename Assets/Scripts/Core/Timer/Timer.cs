@@ -17,6 +17,7 @@ namespace SoulsLike.Core
         
         public float TimeLeft => _isRunning ? Mathf.Max(0f, _endTime - CurrentTime) : 0f;
 
+        // Presentation only (audio cue spacing). Gameplay timers pass IGameplayClock.
         public Timer(float delay) : this(delay, () => Time.time)
         {
         }

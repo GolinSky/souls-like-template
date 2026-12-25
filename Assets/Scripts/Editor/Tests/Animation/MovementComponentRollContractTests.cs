@@ -12,6 +12,7 @@ namespace SoulsLike.Editor.Tests.Animation
         private const string MOVEMENT_DATA_PATH = "Assets/Settings/Player/MovementData.asset";
 
         private readonly List<Object> _createdObjects = new List<Object>();
+        private FakeGameplayClock _clock;
 
         [TearDown]
         public void TearDown()
@@ -78,8 +79,21 @@ namespace SoulsLike.Editor.Tests.Animation
             Assert.That(GetPrivateField<Vector3>(movement, "_horizontalVelocity"), Is.EqualTo(Vector3.zero));
         }
 
+        [Test]
+        public void TryStartRoll_CooldownRunsOnTheGameplayClock()
+        {
+            MovementComponent movement = CreateLockedRoll();
+            Assert.That(movement.Model.RollCooldown, Is.GreaterThan(0f));
+
+            Assert.That(movement.TryStartRoll(Vector2.right, 0f, true, false), Is.False);
+
+            _clock.Now += movement.Model.RollCooldown;
+            Assert.That(movement.TryStartRoll(Vector2.right, 0f, true, false), Is.True);
+        }
+
         private MovementComponent CreateLockedRoll()
         {
+            _clock = new FakeGameplayClock();
             GameObject characterObject = new GameObject("MovementComponentRollContractTestCharacter");
             _createdObjects.Add(characterObject);
             CharacterController controller = characterObject.AddComponent<CharacterController>();
@@ -89,6 +103,7 @@ namespace SoulsLike.Editor.Tests.Animation
             Assert.That(movementData, Is.Not.Null, $"Missing movement data at {MOVEMENT_DATA_PATH}.");
             SetPrivateField(movement, "controller", controller);
             movement.Model = new MovementModel(movementData);
+            movement.InjectDependencies(_clock);
             movement.Initialize();
             movement.Model.Grounded = true;
 

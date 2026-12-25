@@ -104,7 +104,9 @@ namespace SoulsLike.Editor.Tests.Animation
             health.Model = new HealthModel(AssetDatabase.LoadAssetAtPath<HealthData>(HEALTH_DATA_PATH));
             combatDefense.Model = new CombatDefenseModel(combatDefense.Data);
             equipment.Model = new EquipmentModel();
-            attack.InjectDependencies(itemCatalog);
+            var clock = new FakeGameplayClock();
+            movement.InjectDependencies(clock);
+            attack.InjectDependencies(itemCatalog, clock);
             presentation.InjectDependencies(itemCatalog);
             SetPrivateField(character, "_attackComponent", attack);
             SetPrivateField(character, "_itemCatalog", itemCatalog);
