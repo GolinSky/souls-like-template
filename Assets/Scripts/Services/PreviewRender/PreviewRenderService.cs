@@ -1,6 +1,6 @@
-using SoulsLike.Entities.Character.Components;
 using UnityEngine;
 using UnityEngine.UI;
+using SoulsLike.Gameplay.Animation;
 using SoulsLike.Platform.Layer;
 using VContainer;
 

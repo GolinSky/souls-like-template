@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Movement;
 
-namespace SoulsLike.Entities.Character.Components
+namespace SoulsLike.Gameplay.Animation
 {
     [RequireComponent(typeof(Animator))]
     public sealed class AnimatorRootMotionRelay : MonoBehaviour

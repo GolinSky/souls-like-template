@@ -6,6 +6,7 @@ using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Components.Inventory;
 using SoulsLike.Entities.Ladder;
+using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Enemy;
 using SoulsLike.Gameplay.Movement;

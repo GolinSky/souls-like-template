@@ -1,16 +1,15 @@
 using System.Reflection;
 using NUnit.Framework;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Components.Animations;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Runtime;
+using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Combat;
 using SoulsLike.Gameplay.Movement;
 using SoulsLike.Items;
 using UnityEditor;
 using UnityEngine;
-using StateMachineName = SoulsLike.Entities.Character.Components.Animations.StateMachineName;
+using StateMachineName = SoulsLike.Gameplay.Animation.StateMachineName;
 
 namespace SoulsLike.Editor.Tests.Animation
 {

@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Gameplay.Animation;
 using SoulsLike.Gameplay.Entities;
 using SoulsLike.Items;
 using VContainer;
 using VContainer.Unity;
-using SoulsLike.Entities.Character.Components.Animations;
 using SoulsLike.Entities.Character.Runtime;
 
 namespace SoulsLike.Entities.Character.Components.Equipment

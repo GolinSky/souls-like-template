@@ -1,9 +1,9 @@
 #if UNITY_EDITOR
 using System;
 using SoulsLike.Entities.Character;
-using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Character.Components.Equipment;
 using SoulsLike.Entities.Character.Components.Inventory;
+using SoulsLike.Gameplay.Animation;
 using SoulsLike.Items;
 using SoulsLike.Platform.Assets;
 using SoulsLike.Ui.Equipment;

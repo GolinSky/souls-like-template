@@ -1,5 +1,5 @@
-using SoulsLike.Entities.Character.Components;
 using UnityEngine.UI;
+using SoulsLike.Gameplay.Animation;
 
 namespace SoulsLike.Platform.PreviewRender
 {

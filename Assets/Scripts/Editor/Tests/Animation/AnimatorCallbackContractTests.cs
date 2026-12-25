@@ -6,8 +6,8 @@ using SoulsLike.Items;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
-using AnimatorStateMachineBehaviour = SoulsLike.Entities.Character.Components.Animations.AnimatorStateMachine;
-using StateMachineName = SoulsLike.Entities.Character.Components.Animations.StateMachineName;
+using AnimatorStateMachineBehaviour = SoulsLike.Gameplay.Animation.AnimatorStateMachine;
+using StateMachineName = SoulsLike.Gameplay.Animation.StateMachineName;
 
 namespace SoulsLike.Editor.Tests.Animation
 {

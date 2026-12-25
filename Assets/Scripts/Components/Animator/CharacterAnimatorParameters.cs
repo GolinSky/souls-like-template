@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 using SoulsLike.Gameplay.Combat;
 
-namespace SoulsLike.Entities.Character.Components
+namespace SoulsLike.Gameplay.Animation
 {
     /// <summary>Stores Character animator hashes and layer names.</summary>
     internal static class CharacterAnimatorParameters

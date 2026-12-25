@@ -1,6 +1,6 @@
 using NUnit.Framework;
-using SoulsLike.Entities.Character.Components;
 using SoulsLike.Entities.Ladder;
+using SoulsLike.Gameplay.Animation;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -71,11 +71,11 @@ namespace SoulsLike.Editor.Tests.Animation
             AnimatorControllerLayer ladderLayer = System.Array.Find(controller.layers, l => l.name == "Ladder");
             Assert.That(ladderLayer, Is.Not.Null);
 
-            AnimatorStateMachine rootSm = ladderLayer.stateMachine;
+            UnityEditor.Animations.AnimatorStateMachine rootSm = ladderLayer.stateMachine;
             Assert.That(rootSm.anyStateTransitions.Length, Is.GreaterThanOrEqualTo(10),
                 $"Ladder root state machine in '{controllerPath}' should have at least 10 AnyState transitions");
 
-            AnimatorStateMachine subSm = rootSm.stateMachines[0].stateMachine;
+            UnityEditor.Animations.AnimatorStateMachine subSm = rootSm.stateMachines[0].stateMachine;
             Assert.That(subSm, Is.Not.Null);
 
             int subStateTransitionCount = 0;

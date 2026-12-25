@@ -1,7 +1,6 @@
 using NUnit.Framework;
-using SoulsLike.Entities.Character.Components;
-using SoulsLike.Entities.Character.Components.Animations;
 using SoulsLike.Entities.Character.Components.Equipment;
+using SoulsLike.Gameplay.Animation;
 using UnityEngine;
 
 namespace SoulsLike.Editor.Tests.Animation

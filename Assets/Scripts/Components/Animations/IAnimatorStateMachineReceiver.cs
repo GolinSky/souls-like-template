@@ -1,6 +1,7 @@
 using UnityEngine;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Animations
+namespace SoulsLike.Gameplay.Animation
 {
     public interface IAnimatorStateMachineReceiver
     {

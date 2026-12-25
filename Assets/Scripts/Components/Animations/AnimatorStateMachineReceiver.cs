@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using SoulsLike.Entities.Character;
 
-namespace SoulsLike.Entities.Character.Components.Animations
+namespace SoulsLike.Gameplay.Animation
 {
     public class AnimatorStateMachineReceiver : MonoBehaviour, IAnimatorStateMachineReceiver
     {

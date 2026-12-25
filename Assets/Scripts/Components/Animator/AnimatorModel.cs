@@ -1,6 +1,7 @@
+using SoulsLike.Entities.Character;
 
 
-namespace SoulsLike.Entities.Character.Components
+namespace SoulsLike.Gameplay.Animation
 {
     public class AnimatorModel: SoulsLike.Core.Model
     {

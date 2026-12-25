@@ -1,4 +1,6 @@
-namespace SoulsLike.Entities.Character.Components.Animations
+using SoulsLike.Entities.Character;
+
+namespace SoulsLike.Gameplay.Animation
 {
     public enum StateMachineState
     {
