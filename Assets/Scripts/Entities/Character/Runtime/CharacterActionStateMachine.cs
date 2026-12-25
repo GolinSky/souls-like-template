@@ -143,12 +143,6 @@ namespace SoulsLike.Entities.Character.Runtime
             else if (result == CharacterAction.Result.Invalid) _bufferedAction = null;
         }
 
-        public void EnterCritical()
-        {
-            _bufferedAction = null;
-            Enter(CharacterAction.State.Critical);
-        }
-
         public void CompleteCritical()
         {
             if (_currentState == CharacterAction.State.Critical)

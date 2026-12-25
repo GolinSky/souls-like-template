@@ -71,7 +71,6 @@ namespace SoulsLike.Entities.Character
         public Transform CameraTarget => cameraTarget;
         public bool IsGrounded => movementComponent.Model.Grounded;
         public float VerticalVelocity => movementComponent.VerticalVelocity;
-        public InventoryComponent InventoryComponent => inventoryComponent;
         public HealthStats HealthStats => healthComponent.Stats;
         public int HeldCurrency => _heldCurrency;
         public CharacterAttributeStats Attributes => _attributes;

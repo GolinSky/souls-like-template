@@ -8,6 +8,5 @@ namespace SoulsLike.Entities.Character.Components.Animations
         public int LayerIndex { get; set; }
         public StateMachineName StateMachineName { get; set; }
         public StateMachineState State { get; set; }
-        public readonly int LoopIndex => Mathf.FloorToInt(StateInfo.normalizedTime);
     }
 }

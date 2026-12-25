@@ -215,11 +215,6 @@ namespace SoulsLike.Entities.Enemy
             return true;
         }
 
-        public void CompleteTurn()
-        {
-            CompleteTurn(Time.time);
-        }
-
         private void CompleteTurn(float now)
         {
             if (Mode == EnemyExecutionMode.Turn)

@@ -120,28 +120,6 @@ namespace SoulsLike.Entities.Character.Components.Equipment
             };
         }
 
-        public static EquipmentSlotGroup GetGroup(EquipmentSlotId slotId)
-        {
-            return slotId switch
-            {
-                >= EquipmentSlotId.RightHand1 and <= EquipmentSlotId.RightHand3
-                    => EquipmentSlotGroup.RightHandArmament,
-                >= EquipmentSlotId.LeftHand1 and <= EquipmentSlotId.LeftHand3
-                    => EquipmentSlotGroup.LeftHandArmament,
-                EquipmentSlotId.Arrow1 or EquipmentSlotId.Arrow2
-                    => EquipmentSlotGroup.Arrow,
-                EquipmentSlotId.Bolt1 or EquipmentSlotId.Bolt2
-                    => EquipmentSlotGroup.Bolt,
-                >= EquipmentSlotId.Head and <= EquipmentSlotId.Legs
-                    => EquipmentSlotGroup.Armor,
-                >= EquipmentSlotId.Talisman1 and <= EquipmentSlotId.Talisman4
-                    => EquipmentSlotGroup.Talisman,
-                >= EquipmentSlotId.QuickItem1 and <= EquipmentSlotId.QuickItem10
-                    => EquipmentSlotGroup.QuickItem,
-                _ => throw new ArgumentOutOfRangeException(nameof(slotId), slotId, null)
-            };
-        }
-
         public static EquipmentGroup GetCompatibilityGroup(EquipmentSlotId slotId)
         {
             return slotId switch

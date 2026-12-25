@@ -58,11 +58,6 @@ namespace SoulsLike.Entities.Character.Components.Inventory
             Changed?.Invoke(new InventoryChange(InventoryChangeType.Removed, entry));
         }
 
-        public bool TryGetEntry(InventoryEntryId entryId, out InventoryEntry entry)
-        {
-            return _entriesById.TryGetValue(entryId, out entry);
-        }
-
         public InventoryEntry GetRequiredEntry(InventoryEntryId entryId)
         {
             return _entriesById[entryId];

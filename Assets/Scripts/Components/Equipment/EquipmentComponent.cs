@@ -164,19 +164,6 @@ namespace SoulsLike.Entities.Character.Components.Equipment
             return Model.GetAssignedEntryId(slotId);
         }
 
-        public bool IsEquipped(InventoryEntryId entryId)
-        {
-            foreach (EquipmentSlotId slotId in Enum.GetValues(typeof(EquipmentSlotId)))
-            {
-                if (Model.GetAssignedEntryId(slotId) == entryId)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
         public bool TryGetFirstAssignedSlot(
             InventoryEntryId entryId,
             out EquipmentSlotId slotId)

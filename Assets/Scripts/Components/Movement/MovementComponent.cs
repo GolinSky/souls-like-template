@@ -62,9 +62,7 @@ namespace SoulsLike.Entities.Character.Components.Movement
         public LandingType CurrentLandingType { get; private set; } = LandingType.None;
         public bool IsMoving => Model.Grounded
             && _horizontalVelocity.sqrMagnitude > INPUT_DEAD_ZONE * INPUT_DEAD_ZONE;
-        public float HorizontalSpeed => _horizontalVelocity.magnitude;
         public float VerticalVelocity => _verticalVelocity;
-        public float JumpTime => _jumpTime;
         public bool WasSprintingAtTakeoff => _wasSprintingAtTakeoff;
         public MovementPresentation Presentation => new MovementPresentation(_animationBlend, _animationBlendDirection, _turnAmount, _verticalVelocity, CurrentLandingType, Model.Grounded, _isCrouching);
 

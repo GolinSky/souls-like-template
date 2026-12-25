@@ -139,11 +139,6 @@ namespace SoulsLike.Entities.Character.Components.Inventory
             Add(itemId, maxCharges);
         }
 
-        public bool TryGetEntry(InventoryEntryId entryId, out InventoryEntry entry)
-        {
-            return Model.TryGetEntry(entryId, out entry);
-        }
-
         public InventoryEntry GetRequiredEntry(InventoryEntryId entryId)
         {
             return Model.GetRequiredEntry(entryId);

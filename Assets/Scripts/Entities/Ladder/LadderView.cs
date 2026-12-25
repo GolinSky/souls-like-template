@@ -40,7 +40,6 @@ namespace SoulsLike.Entities.Ladder
         public bool IsUnlocked => !startsLocked || _isUnlocked;
         public bool IsDeploying => _isDeploying;
         public float Length => Vector3.Distance(bottomMount.position, topMount.position);
-        public Entity Entity => _entity;
 
         public void Construct(Entity entity)
         {

@@ -35,14 +35,11 @@ namespace SoulsLike.Entities.Character.Components
         private HandMode _targetHandMode;
         private Vector2 _targetLocomotion;
         private Vector2 _currentLocomotion;
-        private Vector3 _targetAimPosition;
         private float _currentTurnAmount;
         private float _targetSpeed;
         private float _currentSpeed;
         private float _targetTurnAmount;
-        private float _targetRiffleLayerWeight;
         private float _targetChargedAttackSpeed = 1.0f;
-        private bool _aimTargetInitialized;
         private bool _observingStateMachine;
         private bool _supportsLeftHandAttacks;
         private bool _isDeathAnimationPlaying;
@@ -501,47 +498,6 @@ namespace SoulsLike.Entities.Character.Components
         public void SetTurn(float turnAmount)
         {
             _targetTurnAmount = turnAmount;
-        }
-
-        public void CopyStateFrom(AnimatorComponent source)
-        {
-            if (source.animator != null && animator != null)
-            {
-                CopyAnimatorValues(source.animator, animator);
-            }
-        }
-
-        private void CopyAnimatorValues(Animator source, Animator target)
-        {
-            int layerCount = Mathf.Min(source.layerCount, target.layerCount);
-            for (int i = 0; i < layerCount; i++)
-            {
-                target.SetLayerWeight(i, source.GetLayerWeight(i));
-                if (source.enabled && target.enabled)
-                {
-                    AnimatorStateInfo stateInfo = source.GetCurrentAnimatorStateInfo(i);
-                    target.Play(stateInfo.fullPathHash, i, stateInfo.normalizedTime);
-                }
-            }
-
-            foreach (AnimatorControllerParameter param in source.parameters)
-            {
-                if (source.IsParameterControlledByCurve(param.nameHash))
-                    continue;
-
-                switch (param.type)
-                {
-                    case AnimatorControllerParameterType.Float:
-                        target.SetFloat(param.nameHash, source.GetFloat(param.nameHash));
-                        break;
-                    case AnimatorControllerParameterType.Int:
-                        target.SetInteger(param.nameHash, source.GetInteger(param.nameHash));
-                        break;
-                    case AnimatorControllerParameterType.Bool:
-                        target.SetBool(param.nameHash, source.GetBool(param.nameHash));
-                        break;
-                }
-            }
         }
 
         private int GetRequiredLayerIndex(string layerName)
