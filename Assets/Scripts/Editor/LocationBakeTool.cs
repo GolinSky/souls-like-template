@@ -1352,7 +1352,11 @@ namespace SoulsLike.Editor
             {
                 File.AppendAllText(LogFilePath, formatted + Environment.NewLine);
             }
-            catch { }
+            catch (IOException exception)
+            {
+                // The file only mirrors the Console; a locked file must not stop a long bake.
+                Debug.LogWarning($"[LocationBakeTool] Could not write to '{LogFilePath}': {exception.Message}");
+            }
         }
     }
 }
