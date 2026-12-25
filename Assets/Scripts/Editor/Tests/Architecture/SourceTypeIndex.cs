@@ -12,7 +12,7 @@ namespace SoulsLike.Editor.Tests.Architecture
     {
         public const string PROJECT_FOLDER = "Scripts/";
 
-        private const string PROJECT_ASMDEF = "SoulsLike.Character.Runtime.asmdef";
+        private static readonly string[] PROJECT_ASMDEFS = { "SoulsLike.Core.asmdef", "SoulsLike.Character.Runtime.asmdef" };
 
         public static Dictionary<string, string> Build(string assetsPath)
         {
@@ -25,7 +25,7 @@ namespace SoulsLike.Editor.Tests.Architecture
         {
             string name = Path.GetFileName(folder);
             bool isForeignAssembly = Directory.EnumerateFiles(folder, "*.asm?ef")
-                .Any(file => Path.GetFileName(file) != PROJECT_ASMDEF);
+                .Any(file => !PROJECT_ASMDEFS.Contains(Path.GetFileName(file)));
             if (name == "Editor" || isForeignAssembly)
                 return;
 
