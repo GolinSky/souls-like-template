@@ -148,11 +148,19 @@ namespace SoulsLike.Flow
             _isRespawning = true;
             try
             {
+                if (!_characterSpawnService.IsLastGraceInCurrentScene)
+                {
+                    await _fadeService.FadeIn(RESPAWN_FADE_DURATION);
+                    await _gameOrchestrator.LoadLevel(_characterSpawnService.PrepareRespawn());
+                    return;
+                }
+
+                // Read before the fade, so a missing grace fails on a visible screen instead of a black one.
+                Vector3 lastGracePosition = _characterSpawnService.GetLastGracePosition();
                 await _fadeService.FadeIn(RESPAWN_FADE_DURATION);
 
                 _character.CompleteDeathAnimation();
                 SetGameState(GameState.Ended);
-                Vector3 lastGracePosition = _characterSpawnService.GetLastGracePosition();
                 _character.SetPosition(lastGracePosition);
                 _characterSpawnService.SaveCurrentPosition(lastGracePosition);
 

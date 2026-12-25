@@ -150,6 +150,9 @@ namespace SoulsLike.Gameplay.World
             _gracePositions[graceId] = position;
         }
 
+        public bool IsLastGraceInCurrentScene =>
+            _locationData.GetLocation(_store.LoadOrCreate().LastGraceId).Id == _sceneService.CurrentScene;
+
         public Vector3 GetLastGracePosition()
         {
             CharacterSpawnData data = _store.LoadOrCreate();
