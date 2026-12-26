@@ -1,5 +1,4 @@
-﻿using SoulsLike.Platform.PreviewRender;
-using UnityEngine;
+﻿using UnityEngine;
 using SoulsLike.Ui.Base;
 using SoulsLike.Ui.Fade;
 using SoulsLike.Ui.Popups;
@@ -12,7 +11,6 @@ namespace SoulsLike.Composition
     {
         [Header("Can be null")]
         [SerializeField] private UiService uiService;
-        [SerializeField] private PreviewRenderService previewRenderService;
 
         protected override void Configure(IContainerBuilder builder)
         {

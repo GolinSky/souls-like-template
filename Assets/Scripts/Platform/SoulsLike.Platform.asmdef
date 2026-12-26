@@ -10,7 +10,6 @@
     "Unity.InputSystem",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.ResourceManager",
-    "UnityEngine.UI",
     "VContainer"
   ],
   "includePlatforms": [],
