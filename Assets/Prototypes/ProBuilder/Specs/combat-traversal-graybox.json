@@ -267,7 +267,7 @@
       "elementId": "return-ramp",
       "kind": "ramp",
       "position": {
-        "x": 4.2,
+        "x": 5.1,
         "y": 0,
         "z": 18
       },
@@ -275,7 +275,7 @@
       "dimensions": {
         "x": 2.4,
         "y": 1.5,
-        "z": 6
+        "z": 4.2
       },
       "materialRole": "gray"
     },
