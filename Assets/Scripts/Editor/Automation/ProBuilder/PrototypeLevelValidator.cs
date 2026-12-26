@@ -14,6 +14,12 @@ namespace SoulsLike.Editor.Automation.ProBuilder
         private const float OPENING_INSET = 0.05f;
         private const int OPENING_PROBES = 5;
 
+        // The player's CharacterController in Character.prefab. Its step is lower than the enemies'.
+        private const float MAX_STEP = 0.3f;
+        private const float BODY_HEIGHT = 1.8f;
+        private const float RAMP_END_MARGIN = 0.1f;
+        private const float RAMP_PROBE_SPACING = 0.02f;
+
         private readonly PrototypeSpecValidator _specValidator = new();
         private readonly PrototypeContentHasher _hasher = new();
 
@@ -64,6 +70,8 @@ namespace SoulsLike.Editor.Automation.ProBuilder
                 instance.GetComponentsInChildren<MonoBehaviour>(true).All(script => script is ProBuilderMesh)));
             result.Checks.Add(Check("doorway-open", built, (element, instance) =>
                 element.Kind != PrototypeElementKind.Doorway || IsOpen(element, instance, level)));
+            result.Checks.Add(Check("ramp-step", built, (element, instance) =>
+                element.Kind != PrototypeElementKind.Ramp || HasWalkableEnds(element, instance, level)));
             return result;
         }
 
@@ -138,9 +146,7 @@ namespace SoulsLike.Editor.Automation.ProBuilder
         // Rays against this scene's own colliders, so other loaded scenes cannot affect the answer.
         private static bool IsOpen(PrototypeElementSpec element, Transform doorway, PrototypeLevelScene level)
         {
-            Collider[] colliders = level.Scene.GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<Collider>())
-                .ToArray();
+            Collider[] colliders = GetColliders(level);
             float halfWidth = element.OpeningWidth / 2f - OPENING_INSET;
             float distance = element.Dimensions.z + 2f * OPENING_INSET;
             for (int column = 0; column < OPENING_PROBES; column++)
@@ -159,6 +165,56 @@ namespace SoulsLike.Editor.Automation.ProBuilder
             }
 
             return true;
+        }
+
+        // Follows the ramp's centre line past both ends and compares neighbouring surface heights.
+        // An end that joins nothing has no surface to compare.
+        private static bool HasWalkableEnds(PrototypeElementSpec element, Transform ramp, PrototypeLevelScene level)
+        {
+            Collider[] colliders = GetColliders(level);
+            float length = element.Dimensions.z;
+            float probedLength = length + 2f * RAMP_END_MARGIN;
+            int probes = Mathf.CeilToInt(probedLength / RAMP_PROBE_SPACING);
+            float? previousHeight = null;
+            for (int probe = 0; probe <= probes; probe++)
+            {
+                float z = Mathf.Lerp(-probedLength / 2f, probedLength / 2f, probe / (float)probes);
+                float rampHeight = element.Dimensions.y * Mathf.Clamp01(z / length + 0.5f);
+                var start = new Vector3(0f, rampHeight + BODY_HEIGHT, z);
+                var ray = new Ray(ramp.TransformPoint(start), Vector3.down);
+                float? height = FindSurfaceHeight(colliders, ray);
+                if (height.HasValue && previousHeight.HasValue
+                    && Mathf.Abs(height.Value - previousHeight.Value) > MAX_STEP)
+                {
+                    return false;
+                }
+
+                previousHeight = height ?? previousHeight;
+            }
+
+            return true;
+        }
+
+        private static float? FindSurfaceHeight(Collider[] colliders, Ray ray)
+        {
+            float? height = null;
+            foreach (Collider collider in colliders)
+            {
+                if (collider.Raycast(ray, out UnityEngine.RaycastHit hit, float.PositiveInfinity)
+                    && (!height.HasValue || hit.point.y > height.Value))
+                {
+                    height = hit.point.y;
+                }
+            }
+
+            return height;
+        }
+
+        private static Collider[] GetColliders(PrototypeLevelScene level)
+        {
+            return level.Scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Collider>())
+                .ToArray();
         }
     }
 }

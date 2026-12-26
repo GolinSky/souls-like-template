@@ -61,6 +61,9 @@ fields, duplicate IDs and unknown references are rejected.
 Every mesh part is an editable `ProBuilderMesh` with a non-convex static
 `MeshCollider` on the Default layer. Materials must target the active render
 pipeline. `connections` are checked for known IDs only, not for walkability.
+`validate` → `ramp-step` fails a ramp when the surface at either end, up to 0.1 m
+beyond it, is more than the player's 0.30 m step above or below. It probes the centre
+line only, and an end that joins nothing passes.
 
 ## Build behaviour
 

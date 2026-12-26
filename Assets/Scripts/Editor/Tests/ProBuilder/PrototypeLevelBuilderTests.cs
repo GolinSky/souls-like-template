@@ -144,6 +144,33 @@ namespace SoulsLike.Editor.Tests.ProBuilder
                 part.FaceCount > 0 && part.ColliderEnabled && part.Collider == nameof(MeshCollider)), Is.True);
         }
 
+        // The ramp is 1 m high and its top edge is at x 28. The platform is 4 m wide.
+        [TestCase(26f, 1f, true, TestName = "Validate_RampFlushWithThePlatform_Passes")]
+        [TestCase(26f, 1.2f, true, TestName = "Validate_RampBelowThePlatformByOneStep_Passes")]
+        [TestCase(27.8f, 1f, false, TestName = "Validate_RampInsideThePlatform_FailsRampStep")]
+        [TestCase(26f, 1.5f, false, TestName = "Validate_RampBelowThePlatform_FailsRampStep")]
+        [TestCase(26f, 0.5f, false, TestName = "Validate_RampAboveThePlatform_FailsRampStep")]
+        public void Validate_RampJoiningAPlatform(float platformX, float platformHeight, bool passes)
+        {
+            var platform = new PrototypeElementSpec
+            {
+                ElementId = "platform",
+                Kind = PrototypeElementKind.Platform,
+                Position = new Vector3(platformX, 0f, 0f),
+                Dimensions = new Vector3(4f, platformHeight, 2f),
+                MaterialRole = "gray"
+            };
+            _spec.Elements = _spec.Elements.Append(platform).ToArray();
+            Build();
+
+            PrototypeValidationResult validation = new PrototypeLevelValidator().Validate(_spec, _scenePath);
+
+            Assert.That(validation.Checks.Where(check => !check.Passed).Select(check => check.Name),
+                Is.EqualTo(passes ? Array.Empty<string>() : new[] { "ramp-step" }));
+            Assert.That(validation.Checks.SelectMany(check => check.Failures),
+                Is.EqualTo(passes ? Array.Empty<string>() : new[] { "ramp" }));
+        }
+
         [Test]
         public void Build_Unchanged_IsANoOpWithTheSameObjects()
         {
