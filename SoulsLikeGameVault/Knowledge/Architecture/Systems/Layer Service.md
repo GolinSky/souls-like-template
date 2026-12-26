@@ -9,7 +9,7 @@ status: current
 authority: advisory
 verified: 2026-09-07
 source_commit: fcaf410d
-updated: 2026-12-25
+updated: 2026-12-26
 context_keys:
   - layer-architecture
 aliases:
@@ -49,7 +49,7 @@ The **SoulsLikeTemplate** project adopts a centralized, fail-fast layer manageme
 |---|---|---|
 | Unity project settings | `TagManager.asset`, `DynamicsManager.asset` | Define physical layer indices and the collision matrix. |
 | Shared serialized registry | `LayerData.asset` through `LayerData` | Maps `LayerName` to one assignable layer and `LayerMaskName` to shared query masks. |
-| Runtime API | `LayerService : ILayerService` | Validates the registry and serves `PreviewRenderService` and `InteractionController`. |
+| Runtime API | `LayerService : ILayerService` | Validates the registry and serves `InteractionController`. |
 | Feature-owned physics | `MovementData`, `EnemyBehaviourProfile` | Own ground-probe and line-of-sight masks; these are intentionally not global service keys. |
 | Editor access | `LayerDataEditorProvider` | Supplies the NavMesh bake tool, configuration validator, and EditMode tests. |
 
@@ -72,7 +72,7 @@ The project uses the following layer configuration:
 | `7` | `Enemy` | `128` (`1 << 7`) | Enemy roots and physics / hurtbox nodes |
 | `8` | `Walkable` | `256` (`1 << 8`) | Explicitly walkable terrain and floors |
 | `9` | `Stairs` | `512` (`1 << 9`) | Staircase geometry with specific step locomotion rules |
-| `10` | `Preview` | `1024` (`1 << 10`) | Inventory and equipment 3D model render previews |
+| `10` | `Preview` | `1024` (`1 << 10`) | Reserved for 3D model previews; nothing uses it since the preview service was removed (`41c7f351`) |
 | `11` | `Interaction` | `2048` (`1 << 11`) | Dedicated interactable trigger volumes and probe colliders |
 
 ### 3.2 Shared Composite Masks (`LayerMaskName`)
@@ -81,7 +81,7 @@ Composite masks used across subsystems are registered under `LayerMaskName`:
 
 | Mask Name | Value | Components | Purpose |
 |---|---:|---|---|
-| `PreviewCamera` | `1024` | `Preview` | Culling mask for the isolated preview camera in `PreviewRenderService` |
+| `PreviewCamera` | `1024` | `Preview` | No runtime user since the preview service was removed (`41c7f351`) |
 | `InteractionProbe` | `2049` | `Default \| Interaction` | Probe sphere query mask in `InteractionController` (includes `Default` for backward compatibility with existing interactable prefabs) |
 | `NavigationBake` | `769` | `Default \| Walkable \| Stairs` | Surface collection mask for `DefaultLocationNavMeshBakeTool` |
 

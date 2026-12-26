@@ -40,7 +40,7 @@ All paths are under `Assets/Scripts`.
 | `Gameplay/Animation/` | `AnimatorComponent`, animator parameters, state behaviours. |
 | `Gameplay/Equipment/` | Equipment, `Inventory/`, `Items/`. |
 | `Gameplay/World/` | `Interactions/`, `Grace/`, `GroundItems/`, `Ladder/`, `Elevator/`, `Travel/`, `Spawn/`. |
-| `Platform/<Service>/` | Engine-facing services: `Assets`, `Audio`, `Camera`, `Input`, `Layer`, `Navigation`, `PreviewRender`, `Rendering`, `Save`, `Scenes`, `Settings`, `Storage`. |
+| `Platform/<Service>/` | Engine-facing services: `Assets`, `Audio`, `Camera`, `Input`, `Layer`, `Navigation`, `Rendering`, `Save`, `Scenes`, `Settings`, `Storage`. |
 | `Ui/<Screen>/` | One folder per screen, plus `Base`, `Navigation`, `Popups` and `Fade`. Structure of a screen: [[Knowledge/Guides/UI/UI Code Build Guide]]. |
 | `Flow/` | Scene entry points: `Core/`, `Game/`, `MainMenu/`. |
 | `Composition/` | `Scopes/`, `Installers/`, `Factories/`, and the VContainer `Extensions/`. |

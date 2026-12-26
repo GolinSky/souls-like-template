@@ -7,7 +7,7 @@ domains:
 status: current
 authority: required
 verified: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-26
 context_keys:
   - code-rules
 aliases:
@@ -28,7 +28,7 @@ Ported from the Empire at War `CODE_RULES` note on 2026-12-15; examples checked 
 - `*Orchestrator` = a scene's entry point only: `CoreGameOrchestrator`, `GameOrchestrator`, `MainMenuOrchestrator`.
 - `*System` = scene MonoBehaviour that owns many scene objects of one kind: `ElevatorSystem`, `LadderSystem`, `GraceSystem`, `GroundItemSystem`.
 - `*Service` = plain C# class behind an interface, stateless or stateful, may tick: `LayerService`, `SaveService`, `SceneService`, `FadeService`.
-  - Existing names that break these two roles: `CameraService`, `UiService`, `EnemyService` and `PreviewRenderService` are MonoBehaviours; `AmbienceSystem` is a plain class. Do not copy them; renaming needs the user.
+  - Existing names that break these two roles: `CameraService`, `UiService` and `EnemyService` are MonoBehaviours; `AmbienceSystem` is a plain class. Do not copy them; renaming needs the user.
 - Screens are `XUi` + `XUiController` (`InventoryUi` / `InventoryUiController`); widgets inside a screen are `XView` (`AttributeRowView`). UI rules: [[Knowledge/Guides/UI/UI Code Build Guide]].
 - A namespace segment must not equal a type name that code inside it uses: `Character`, `Camera` and `System` hid the type, so those namespaces are `Characters`, `Cameras` and `SystemMenu` ([[Knowledge/Architecture/Project Organization]] → Namespaces).
 - Enemy classes keep the `Enemy` prefix; character classes keep `Character`.

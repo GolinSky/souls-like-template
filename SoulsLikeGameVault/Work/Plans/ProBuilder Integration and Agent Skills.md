@@ -7,7 +7,7 @@ domains:
   - agent-skills
 status: in-progress
 authority: advisory
-updated: 2026-12-25
+updated: 2026-12-26
 aliases:
   - ProBuilder AI Level Prototyping Plan
 tags:
@@ -21,7 +21,7 @@ tags:
 
 ## Local Execution — 2026-12-25
 
-Phases 3, 4 and 6 are done and the Phase 2 smoke scene exists. The plan stays in `Work/Plans/`: skill discovery in a real client and Phase 7 are `NOT_RUN`, and one layout decision is open.
+Phases 3, 4 and 6 are done and the Phase 2 smoke scene exists. The plan stays in `Work/Plans/`: skill discovery in a real client and Phase 7 are `NOT_RUN`. The return ramp was fixed on 2026-12-26 (below).
 
 - Branch `fix/character-architecture`, started at `c46761d7`. Unity `6000.4.7f1`, `unity` CLI `1.3.0`, Pipeline `1.1.0`, HDRP `17.4.0`, ProBuilder `6.1.2`. The flat `pb_*` names and version pins below are historical.
 - Commits: `28799854` builder, commands and tests; `c966a41c` generated scenes and metadata; `7f3895a9` keeps a generated scene saved after its undo records flush.
@@ -30,15 +30,28 @@ Phases 3, 4 and 6 are done and the Phase 2 smoke scene exists. The plan stays in
 - Edit Mode tests, batch mode: 29/29 passed (`PrototypeLevelBuilderTests` 19, `DependencyDirectionTests` 4, `AssetKeyTests` 3, `ScopeRegistrationTests` 3).
 - The existing spec works as written and was not edited. Added `Specs/probuilder-smoke-test.json`.
 
-**Open decision — the spec against measured values:**
+**The spec against measured values, 2026-12-25** (the ramp row is fixed; the other two are open):
 
 | Finding | Spec | Measured | Source |
 |---|---|---|---|
-| Return ramp overlaps the platform by 1.8 m, so the ramp meets the platform edge 0.45 m below its top. Walking down is a drop; walking up should be blocked (not play-tested). | `return-ramp` centre x 4.2, length 6 | step offset 0.30 (player), 0.40 (enemy) | `Assets/Prefabs/Models/Character/Character.prefab`, `Assets/Prefabs/Models/Enemy/ErikaMeleeEnemy.prefab` |
+| Fixed in `f5501862`. Return ramp overlapped the platform by 1.8 m, so the ramp met the platform edge 0.45 m below its top. Walking down is a drop; walking up should be blocked (not play-tested). | `return-ramp` centre x 4.2, length 6 | step offset 0.30 (player), 0.40 (enemy) | `Assets/Prefabs/Models/Character/Character.prefab`, `Assets/Prefabs/Models/Enemy/ErikaMeleeEnemy.prefab` |
 | Camera marker uses the old 3 m camera. The real camera would sit at about (0, 1.67, -6) for this spawn, which is inside the south wall. | `camera-placeholder` (1, 1.545, -5), spawn z -2 | distance 4.0, shoulder (0, 0.29, 0), follow target height 1.375 | `Assets/Prefabs/View/Camera/Gameplay Camera.prefab`, `Character.prefab` |
 | Ramp foot is wider than the path: z 18 to 19.2 has no floor beyond x 7.2. | `return-path` ends at z 18 | — | the spec |
 
-Other measured values: player and enemy capsule height 1.8; radius 0.28 and 0.32; slope limit 45 degrees. Steps rise 0.25, below both step offsets. The ramp slope is 14 degrees.
+Other measured values: player and enemy capsule height 1.8; radius 0.28 and 0.32; slope limit 45 degrees. Steps rise 0.25, below both step offsets. The ramp slope was 14 degrees.
+
+**Return ramp fix — 2026-12-26** (user decision: fix the spec):
+
+| | Before | After |
+|---|---|---|
+| `return-ramp` centre x, length | 4.2, 6 | 5.1, 4.2 |
+| Ramp x range (platform edge at 3.0) | 1.2 to 7.2 | 3.0 to 7.2 |
+| Ramp height at the platform edge (platform top 1.5) | 1.05, lip 0.45 | 1.5, lip 0 |
+| Slope (limit 45 degrees) | 14.0 degrees | 19.7 degrees |
+
+- `f99ee6d0`: `validate` gained the `ramp-step` check. It failed `return-ramp` on the old spec and passes on the new one. Three of its five new test cases failed before the check existed.
+- `f5501862`: `ProBuilderBatch.BuildAndValidate` updated only `return-ramp`; 11/11 checks pass. A second build reports `HasChanges` false and leaves both files byte-identical. `PrototypeLevelBuilderTests`: 24/24.
+- Not run: walking the ramp in Play Mode. The user check is in [[Work/User Acceptance Queue]].
 
 | Test | Result | Evidence |
 |---|---|---|
